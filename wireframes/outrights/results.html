@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>冠軍盤賽果 wireframe</title>
+<link rel="stylesheet" href="../wireframe.css">
+</head>
+<body>
+<div class="doc">
+
+<h1>冠軍盤賽果（Outrights › Results）</h1>
+<p class="meta"><b>日期</b>：2026-11-22 · <b>選單</b>：Outrights › Results · <b>對應 PRD</b>：<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/01-sports-and-markets-catalog.md">01 目錄</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/03-sources-and-connectors.md">03 資料來源</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/04-event-data-and-mapping.md">04 賽事資料與對應</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/07-settlement-and-payout.md">07 結算與派彩</a> · <a href="../index.html">畫面索引</a></p>
+<nav class="jump" aria-label="本頁段落"><a href="#features">功能清單</a><span>畫面</span><a href="#s1">1 賽果清單</a><a href="#s2">2 更新結果</a><a href="#s3">3 覆核</a><a href="#s4">4 標記淘汰</a><a href="#s5">5 玩法紀錄</a></nav>
+
+<table class="doc-t">
+  <tr><th>服務的工作</th><td>冠軍盤（Outright）的賽果不會自動穩定。Ops 依玩法對照各來源回報哪些投注項贏，依官方結果更新每個玩法的結果，由另一人覆核後供結算；比賽進行中依官方資料標記被淘汰的參賽方。</td></tr>
+  <tr><th>不在本頁</th><td><ul class="tight">
+    <li>冠軍盤的事件、期間、參賽方名單與對應：<a href="schedule.html">冠軍盤賽程</a>、<a href="outright-detail.html">冠軍盤明細</a>、<a href="outright-mapping.html">冠軍盤對應</a>（R01-13、R04-18）。</li>
+    <li>來源的原始名次、數量、識別與回報時間：<a href="../provider/outrights/results.html">來源冠軍盤賽果</a>（R03-08）。</li>
+    <li>冠軍盤的統一狀態與取消（R04-12）；人工作廢，包括未開始競賽的參賽方與官方未宣布結果的競賽（R07-15、R07-17；OTR-03～04、OTR-07）。</li>
+    <li>派彩、並列倍率、回滾與重新結算：PRD 07（R07-12、R07-19～20）。</li>
+  </ul></td></tr>
+</table>
+
+<p class="disclaimer">本頁是需求示意，用來說明畫面要提供哪些資訊與操作，不約束版面、元件或資料模型（見 <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/README.md#prd-與-spec-的分工">PRD 與 SPEC 的分工</a>）。畫面中的名稱與數字都是範例，各畫面可能是同一筆資料在不同時間的快照；時間皆為 UTC。畫面只畫主內容區，側邊主選單見<a href="../layout.html">共用版面</a>。</p>
+
+<!-- ============================================================ -->
+<h2 id="features">功能清單</h2>
+<table class="doc-t">
+  <thead><tr><th scope="col">#</th><th scope="col">功能</th><th scope="col">對應規則</th><th scope="col">畫面</th></tr></thead>
+  <tbody>
+  <tr><td>1</td><td>依運動與關鍵字篩選；依冠軍盤賽事（競賽加期間）分組，每個玩法一列，列出開始日期、排名依據與狀態（Result Confirmed、Need Review）；依狀態篩選（Awaiting、Need Review、Result Confirmed）</td><td>R01-12、R01-22；R04-12、R04-14、R04-18～19</td><td><a href="#s1">畫面 1</a></td></tr>
+  <tr><td>2</td><td>列出建立者名單的每個投注項，含其他參賽方；被淘汰的投注項加上標示</td><td>R01-13、R01-21；R04-18；R07-14</td><td><a href="#s1">畫面 1</a></td></tr>
+  <tr><td>3</td><td>各來源一欄，列出該來源是否回報此投注項為贏，只供參考；來源未對應到該玩法時灰底</td><td>R04-02、R04-14、R04-18</td><td><a href="#s1">畫面 1</a>、<a href="#s2">畫面 2</a>、<a href="#s3">畫面 3</a></td></tr>
+  <tr><td>4</td><td>依官方結果勾選贏的投注項並附依據，送出待覆核；勾選兩名以上為並列</td><td>R01-14、R01-22；R04-14、R04-19；OTR-01～02、OTR-05</td><td><a href="#s2">畫面 2</a></td></tr>
+  <tr><td>5</td><td>由提案者以外的另一人核准或駁回；核准後成為官方結果，供結算。已確認的結果可更正，核准後重新結算</td><td>R04-14、R04-19；R07-01～02、R07-19～20</td><td><a href="#s2">畫面 2</a>、<a href="#s3">畫面 3</a></td></tr>
+  <tr><td>6</td><td>依官方資料標記開始競賽後被淘汰、退賽或被取消資格的參賽方，一人即可生效，該投注項的注單立即結算為輸</td><td>R07-14；OTR-03</td><td><a href="#s1">畫面 1</a>、<a href="#s4">畫面 4</a></td></tr>
+  <tr><td>7</td><td>逐筆查閱每個玩法的來源回報、淘汰標記、提案、覆核與確認，附人員、時間與依據</td><td>R04-19；非功能需求「稽核軌跡」</td><td><a href="#s5">畫面 5</a></td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="s1">畫面 1：賽果清單</h2>
+
+<div lang="en" class="frame">
+  <header class="top"><span>Home › Outrights › Results</span><span>Language: English ▾ &nbsp; · &nbsp; ops.lin ▾</span></header>
+  <main class="main">
+    <div class="page-head">
+      <div><h3>Outright Results</h3><div class="sub">Results by market</div></div>
+    </div>
+    <div class="filters result-filters">
+      <div class="f"><label>Sport</label><span class="box caret">Soccer</span></div>
+      <div class="f"><label>Status <span class="n">1</span></label><span class="box caret">All Statuses</span></div>
+      <div class="f"><label>Search</label><span class="box wide">Event, outcome or ID</span></div>
+      <span class="btn">Clear Filter</span>
+    </div>
+    <table class="grid result-outright-grid result-bordered">
+      <thead>
+        <tr><th scope="col" rowspan="2" class="result-date">Start Date</th><th scope="col" rowspan="2" class="result-event">Event</th><th scope="col" rowspan="2">Outcome</th><th scope="colgroup" colspan="4">Result <span class="n">2</span></th></tr>
+        <tr><th scope="col" class="result-src"><a class="src-logo" href="../provider/outrights/results.html" title="Saba" aria-label="Saba">SA</a></th><th scope="col" class="result-src"><a class="src-logo" href="../provider/outrights/results.html" title="Pinnacle" aria-label="Pinnacle">PN</a></th><th scope="col" class="result-src"><a class="src-logo" href="../provider/outrights/results.html" title="Sofascore" aria-label="Sofascore">SF</a> <span class="n">7</span></th><th scope="col" class="result-src">Official</th></tr>
+      </thead>
+      <tbody>
+        <tr class="result-band"><td colspan="7">▾ <a href="outright-detail.html#s1">ENGLAND PREMIER LEAGUE 2025/26</a> · O-60301 <span class="n">4</span></td></tr>
+        <tr><td rowspan="5">2025-08-15 <span class="n">3</span></td><td rowspan="5" class="result-market"><b>Winner</b> <span class="n">5</span><div class="l2">Official placing</div><div class="mt-12"><a class="btn" href="#s2">Update Result</a> <a class="btn" href="#s5">Log</a></div><div class="mt-12"><span class="pill confirmed">Result Confirmed</span></div></td><td>Arsenal <span class="n">6</span><div class="l2">C-60311</div></td><td class="result-src">Won</td><td class="result-src">Won</td><td class="result-src">Won</td><td class="result-official">Won <span class="n">8</span></td></tr>
+        <tr><td>Manchester City<div class="l2">C-60312</div></td><td class="result-src">—</td><td class="result-src">—</td><td class="result-src">—</td><td class="result-official">—</td></tr>
+        <tr><td>Liverpool<div class="l2">C-60313</div></td><td class="result-src">—</td><td class="result-src">—</td><td class="result-src">—</td><td class="result-official">—</td></tr>
+        <tr><td>Any Other<div class="l2">Unlisted competitors</div></td><td class="result-src">—</td><td class="result-src">—</td><td class="result-src">—</td><td class="result-official">—</td></tr>
+        <tr><td colspan="5" class="l2">17 more outcomes</td></tr>
+        <tr><td rowspan="6">2025-08-15</td><td rowspan="6" class="result-market"><b>Top 4</b><div class="l2">Official placing · N = 4</div><div class="mt-12"><a class="btn" href="#s2">Update Result</a> <a class="btn" href="#s5">Log</a></div></td><td><span class="result-outcome-menu">⋮</span>Arsenal<div class="l2">C-60311</div></td><td class="result-src">Won</td><td class="result-src">Won</td><td class="result-src">Won</td><td class="result-official">—</td></tr>
+        <tr><td><span class="result-outcome-menu">⋮</span>Manchester City<div class="l2">C-60312</div></td><td class="result-src">Won</td><td class="result-src">Won</td><td class="result-src">Won</td><td class="result-official">—</td></tr>
+        <tr><td><span class="result-outcome-menu">⋮</span>Liverpool<div class="l2">C-60313</div></td><td class="result-src">Won</td><td class="result-src">Won</td><td class="result-src">Won</td><td class="result-official">—</td></tr>
+        <tr><td><span class="result-outcome-menu">⋮</span>Chelsea<div class="l2">C-60314</div></td><td class="result-src">Won</td><td class="result-src">—</td><td class="result-src">Won</td><td class="result-official">—</td></tr>
+        <tr><td><span class="result-outcome-menu">⋮</span>Newcastle United<div class="l2">C-60315</div></td><td class="result-src">—</td><td class="result-src">Won</td><td class="result-src">—</td><td class="result-official">—</td></tr>
+        <tr><td colspan="5" class="l2">15 more outcomes</td></tr>
+        <tr><td rowspan="4">2025-08-15</td><td rowspan="4" class="result-market"><b>Relegation</b><div class="l2">Official placing</div><div class="mt-12"><a class="btn" href="#s2">Update Result</a> <a class="btn" href="#s5">Log</a></div></td><td><span class="result-outcome-menu">⋮</span>Burnley<div class="l2">C-60331</div></td><td class="result-src">Won</td><td class="result-src">Won</td><td class="result-src unmapped" aria-label="Not mapped"></td><td class="result-official">—</td></tr>
+        <tr><td><span class="result-outcome-menu">⋮</span>Wolverhampton Wanderers<div class="l2">C-60332</div></td><td class="result-src">Won</td><td class="result-src">Won</td><td class="result-src unmapped" aria-label="Not mapped"></td><td class="result-official">—</td></tr>
+        <tr><td><span class="result-outcome-menu">⋮</span>Leeds United<div class="l2">C-60333</div></td><td class="result-src">Won</td><td class="result-src">Won</td><td class="result-src unmapped" aria-label="Not mapped"></td><td class="result-official">—</td></tr>
+        <tr><td colspan="5" class="l2">17 more outcomes</td></tr>
+        <tr><td rowspan="4">2025-08-15</td><td rowspan="4" class="result-market"><b>Top Goalscorer</b><div class="l2">Quantity · Goal</div><div class="mt-12"><a class="btn" href="#s3">Review</a> <a class="btn" href="#s5">Log</a></div><div class="mt-12"><span class="pill review">Need Review</span></div></td><td><span class="result-outcome-menu">⋮</span>Alex Tan<div class="l2">C-60401</div></td><td class="result-src">Won</td><td class="result-src unmapped" aria-label="Not mapped"></td><td class="result-src">Won</td><td class="result-official">—</td></tr>
+        <tr><td><span class="result-outcome-menu">⋮</span>Ben Lim<div class="l2">C-60402</div></td><td class="result-src">Won</td><td class="result-src unmapped" aria-label="Not mapped"></td><td class="result-src">—</td><td class="result-official">—</td></tr>
+        <tr><td><span class="result-outcome-menu">⋮</span>Chris Ong<div class="l2">C-60403</div></td><td class="result-src">—</td><td class="result-src unmapped" aria-label="Not mapped"></td><td class="result-src">—</td><td class="result-official">—</td></tr>
+        <tr><td colspan="5" class="l2">43 more outcomes</td></tr>
+        <tr class="result-band"><td colspan="7">▾ <a href="outright-detail.html#s1">ASEAN CHAMPIONSHIP 2026 · GROUP A</a> · O-61010</td></tr>
+        <tr><td rowspan="4">2026-11-12</td><td rowspan="4" class="result-market"><b>Group Winner</b><div class="l2">Official placing</div><div class="mt-12"><a class="btn" href="#s2">Update Result</a> <a class="btn" href="#s5">Log</a></div></td><td><span class="result-outcome-menu"><details class="match-menu" open><summary>⋮ <span class="n">9</span></summary><div class="list"><div><a href="#s4">Mark eliminated</a></div></div></details></span>Vietnam<div class="l2">C-61011</div></td><td class="result-src">—</td><td class="result-src">—</td><td class="result-src">—</td><td class="result-official">—</td></tr>
+        <tr><td><span class="result-outcome-menu">⋮</span>Thailand<div class="l2">C-61012</div></td><td class="result-src">—</td><td class="result-src">—</td><td class="result-src">—</td><td class="result-official">—</td></tr>
+        <tr class="off"><td>Malaysia<span class="tag-elim">Eliminated</span><div class="l2">C-61013</div><div class="l2">11-18 · ops.chen</div></td><td class="result-src">—</td><td class="result-src">—</td><td class="result-src">—</td><td class="result-official">—</td></tr>
+        <tr><td><span class="result-outcome-menu">⋮</span>Cambodia<div class="l2">C-61014</div></td><td class="result-src">—</td><td class="result-src">—</td><td class="result-src">—</td><td class="result-official">—</td></tr>
+      </tbody>
+    </table>
+  </main>
+</div>
+
+<ol class="notes">
+  <li><span class="n">1</span><span>依玩法的狀態篩選：Awaiting 是還沒有提案、也還沒有官方結果；Need Review 是已有提案，等待另一人覆核；Result Confirmed 是官方結果已覆核核准，可供結算（R04-14、R04-19）。</span></li>
+  <li><span class="n">2</span><span>每個投注項的結果只有兩種：Won 是該投注項贏，「—」是沒有贏或尚未有結果。前 N 名、晉級與降級玩法，在名單內的投注項為 Won；並列時並列的投注項都是 Won（R01-14、R01-22）。</span></li>
+  <li><span class="n">3</span><span>冠軍盤賽事的開始日期，由建立者提供，沒有提供時由 Ops 輸入；冠軍盤賽事沒有結束日期，結束由賽果確定決定（R04-12）。</span></li>
+  <li><span class="n">4</span><span>依冠軍盤賽事分組：一筆是競賽加期間（賽季、屆次、階段或分組），同一期間的玩法列在同一組；點選名稱開啟<a href="outright-detail.html">冠軍盤明細</a>（R01-12、R04-18）。</span></li>
+  <li><span class="n">5</span><span>每個玩法一列，列出玩法名稱與排名依據（官方名次或計分項目的數量，R01-22）。玩法名稱下方顯示 Need Review 或 Result Confirmed（意義見標註 1），Awaiting 的玩法不顯示狀態。Update Result 開啟畫面 2；Result Confirmed 的玩法再按 Update Result 即為更正（畫面 2 的更正範例）；Need Review 的玩法改為 Review，開啟畫面 3；Log 開啟此玩法的紀錄（畫面 5）。</span></li>
+  <li><span class="n">6</span><span>投注項來自建立者的名單，含其他參賽方（Any Other，R01-21、R04-18）。被淘汰、退賽或被取消資格的投注項加上 Eliminated 標示，下方列出標記時間與標記者（R07-14）。</span></li>
+  <li><span class="n">7</span><span>每個提供冠軍盤的賽果來源一欄，以標誌表示，點選開啟<a href="../provider/outrights/results.html">來源冠軍盤賽果</a>。Won 是該來源回報此投注項為贏，只供參考，來源全部一致也不會自動成為官方結果（R04-02、R04-14）。來源沒有對應到該玩法時，該玩法的整欄灰底（R04-18）。</span></li>
+  <li><span class="n">8</span><span>官方結果：Ops 依官方結果更新、由另一人覆核核准後才顯示 Won，之後依此結算；核准前一律為「—」（R04-14、R04-19；R07-01～02）。</span></li>
+  <li><span class="n">9</span><span>投注項的 ⋮ 選單可標記淘汰（畫面 4）。其他參賽方不是單一參賽方，不能標記（R07-14）；Result Confirmed 的玩法已有官方結果，不提供標記。</span></li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="s2">畫面 2：更新結果</h2>
+
+<h3 class="example" id="s2-new">初次提案</h3>
+<div lang="en" class="frame"><div class="backdrop"><div class="modal result-scope-modal">
+  <div class="mh"><div><div class="l2">UPDATE RESULT · O-60301</div><div>England Premier League 2025/26 · Top Goalscorer</div><div class="l2">Quantity · Goal</div></div><a href="#s1" aria-label="Close">×</a></div>
+  <div class="mb">
+    <table class="grid result-outright-grid">
+      <thead><tr><th scope="col">Won <span class="n">1</span></th><th scope="col">Outcome</th><th scope="col" class="result-src"><a class="src-logo" href="../provider/outrights/results.html" title="Saba" aria-label="Saba">SA</a></th><th scope="col" class="result-src"><a class="src-logo" href="../provider/outrights/results.html" title="Pinnacle" aria-label="Pinnacle">PN</a></th><th scope="col" class="result-src"><a class="src-logo" href="../provider/outrights/results.html" title="Sofascore" aria-label="Sofascore">SF</a></th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" checked aria-label="Alex Tan won"></td><td>Alex Tan<div class="l2">C-60401</div></td><td class="result-src">Won</td><td class="result-src unmapped" aria-label="Not mapped"></td><td class="result-src">Won</td></tr>
+        <tr><td><input type="checkbox" checked aria-label="Ben Lim won"></td><td>Ben Lim<div class="l2">C-60402</div></td><td class="result-src">Won</td><td class="result-src unmapped" aria-label="Not mapped"></td><td class="result-src">—</td></tr>
+        <tr><td><input type="checkbox" aria-label="Chris Ong won"></td><td>Chris Ong<div class="l2">C-60403</div></td><td class="result-src">—</td><td class="result-src unmapped" aria-label="Not mapped"></td><td class="result-src">—</td></tr>
+        <tr><td><input type="checkbox" aria-label="Any Other won"></td><td>Any Other <span class="n">2</span><div class="l2">Unlisted competitors</div></td><td class="result-src">—</td><td class="result-src unmapped" aria-label="Not mapped"></td><td class="result-src">—</td></tr>
+        <tr><td colspan="5" class="l2">42 more outcomes</td></tr>
+      </tbody>
+    </table>
+    <p>2 selected · dead heat of 2 <span class="n">3</span></p>
+    <div class="provider-form"><label for="upd-ev">Evidence (required) <span class="n">4</span></label><textarea id="upd-ev" rows="2">Premier League official top scorers, 05-25: Alex Tan 24, Ben Lim 24, Chris Ong 21. Own goals excluded.</textarea></div>
+  </div>
+  <div class="mf"><a class="btn" href="#s1">Cancel</a><a class="btn pri" href="#s3">Submit for review</a></div>
+</div></div></div>
+<ol class="notes">
+  <li><span class="n">1</span><span>依官方結果勾選贏的投注項。依官方名次時以官方宣布為準，同積分依競賽的排名規則決定；依數量時只計玩法時段內、依投注規則計入的數量，例如射手王不計烏龍球與點球大戰（R01-22；OTR-01～02）。被淘汰的投注項不能勾選（R07-14）。</span></li>
+  <li><span class="n">2</span><span>官方的贏家不在參賽方名單上、屬於其他參賽方開盤時定義的涵蓋範圍時，勾選 Any Other，依據須寫出實際的贏家（R01-21）。</span></li>
+  <li><span class="n">3</span><span>第一名的玩法勾選兩名以上即為並列：依數量時數量相同即並列，依官方名次時只有官方宣布並列才勾選多名（R01-14；OTR-05）。並列的派彩由 PRD 07 計算（R07-12）。</span></li>
+  <li><span class="n">4</span><span>依據必填，與提案者、時間一起記錄；送出後成為待覆核的提案，官方結果在核准前維持「—」（R04-14、R04-19）。</span></li>
+</ol>
+
+<h3 class="example" id="s2-correct">更正已確認的結果</h3>
+<div lang="en" class="frame"><div class="backdrop"><div class="modal result-scope-modal">
+  <div class="mh"><div><div class="l2">UPDATE RESULT · O-60301</div><div>England Premier League 2025/26 · Winner</div><div class="l2">Official placing · Result Confirmed</div></div><a href="#s1" aria-label="Close">×</a></div>
+  <div class="mb">
+    <table class="grid result-outright-grid">
+      <thead><tr><th scope="col">Won</th><th scope="col">Outcome</th><th scope="col" class="result-src"><a class="src-logo" href="../provider/outrights/results.html" title="Saba" aria-label="Saba">SA</a></th><th scope="col" class="result-src"><a class="src-logo" href="../provider/outrights/results.html" title="Pinnacle" aria-label="Pinnacle">PN</a></th><th scope="col" class="result-src"><a class="src-logo" href="../provider/outrights/results.html" title="Sofascore" aria-label="Sofascore">SF</a></th><th scope="col">Current</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" checked aria-label="Arsenal won"></td><td>Arsenal<div class="l2">C-60311</div></td><td class="result-src">Won</td><td class="result-src">Won</td><td class="result-src">Won</td><td>Won</td></tr>
+        <tr><td><input type="checkbox" aria-label="Manchester City won"></td><td>Manchester City<div class="l2">C-60312</div></td><td class="result-src">—</td><td class="result-src">—</td><td class="result-src">—</td><td>—</td></tr>
+        <tr><td colspan="6" class="l2">19 more outcomes</td></tr>
+      </tbody>
+    </table>
+    <div class="provider-warning mt-12"><b>This market is confirmed and settled 05-25 09:40.</b> <span class="n">1</span></div>
+    <div class="provider-form"><label for="cor-ev">Evidence (required) <span class="n">2</span></label><textarea id="cor-ev" rows="2"></textarea></div>
+  </div>
+  <div class="mf"><a class="btn" href="#s1">Cancel</a><a class="btn pri" href="#s3">Submit for review</a></div>
+</div></div></div>
+<ol class="notes">
+  <li><span class="n">1</span><span>已確認的玩法送出新結果即為更正，玩法轉為 Need Review；另一人核准後才以新結果重新結算，差額入帳或扣回（R04-19；R07-19）。</span></li>
+  <li><span class="n">2</span><span>更正一律由 Ops 人工提出。自該冠軍盤賽事的結算時點起 72 小時後，只能更正 InSports 自己的錯誤（例如勾錯投注項），依據須寫明錯誤所在；官方在此之後公布的名次或參賽方更動（例如取消資格、申訴改判）不再據以更正（R07-20）。</span></li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="s3">畫面 3：覆核</h2>
+
+<div lang="en" class="frame"><div class="backdrop"><div class="modal result-scope-modal">
+  <div class="mh"><div><div class="l2">REVIEW RESULT · O-60301</div><div>England Premier League 2025/26 · Top Goalscorer</div><div class="l2">Quantity · Goal</div></div><a href="#s1" aria-label="Close">×</a></div>
+  <div class="mb">
+    <table class="grid result-outright-grid">
+      <thead><tr><th scope="col">Outcome</th><th scope="col" class="result-src"><a class="src-logo" href="../provider/outrights/results.html" title="Saba" aria-label="Saba">SA</a></th><th scope="col" class="result-src"><a class="src-logo" href="../provider/outrights/results.html" title="Pinnacle" aria-label="Pinnacle">PN</a></th><th scope="col" class="result-src"><a class="src-logo" href="../provider/outrights/results.html" title="Sofascore" aria-label="Sofascore">SF</a></th><th scope="col">Current</th><th scope="col">Proposed <span class="n">1</span></th></tr></thead>
+      <tbody>
+        <tr><td>Alex Tan<div class="l2">C-60401</div></td><td class="result-src">Won</td><td class="result-src unmapped" aria-label="Not mapped"></td><td class="result-src">Won</td><td>—</td><td><b>Won</b></td></tr>
+        <tr><td>Ben Lim<div class="l2">C-60402</div></td><td class="result-src">Won</td><td class="result-src unmapped" aria-label="Not mapped"></td><td class="result-src">—</td><td>—</td><td><b>Won</b></td></tr>
+        <tr><td>Chris Ong<div class="l2">C-60403</div></td><td class="result-src">—</td><td class="result-src unmapped" aria-label="Not mapped"></td><td class="result-src">—</td><td>—</td><td>—</td></tr>
+        <tr><td colspan="6" class="l2">43 more outcomes · none proposed as Won</td></tr>
+      </tbody>
+    </table>
+    <table class="grid">
+      <tbody>
+        <tr><td>Submitted by</td><td>ops.wu · 05-25 20:06:00</td></tr>
+        <tr><td>Evidence</td><td>Premier League official top scorers, 05-25: Alex Tan 24, Ben Lim 24, Chris Ong 21. Own goals excluded.</td></tr>
+      </tbody>
+    </table>
+    <div class="provider-form"><label for="rev-note">Review note (required)</label><textarea id="rev-note" rows="2">Checked the official top scorers list and both competitor IDs.</textarea></div>
+    <div class="savebar wide"><span>Reviewer: ops.lin <span class="n">2</span></span><div><a class="btn" href="#s1">Reject</a><a class="btn pri" href="#s1">Approve</a></div></div>
+  </div>
+</div></div></div>
+<ol class="notes">
+  <li><span class="n">1</span><span>冠軍盤的每個結果與每次更正都須覆核。Current 是目前的官方結果，初次提案時為「—」；Proposed 是提案的結果（R04-14、R04-19；R07-19）。</span></li>
+  <li><span class="n">2</span><span>覆核者必須是提案者以外的另一人；提案者開啟時兩個按鈕都停用。核准或駁回都記錄覆核者、時間與依據（R04-19）。
+    <ul class="tight">
+      <li><b>Approve</b>（核准）：提案成為官方結果，畫面 1 的 Official 欄顯示 Won，玩法標為 Result Confirmed，投注項依此結算（R07-01～02）。</li>
+      <li><b>Reject</b>（駁回）：官方結果維持不變，可再提案。初次提案的玩法回到 Awaiting；更正的玩法回到 Result Confirmed（R04-19）。</li>
+    </ul>
+  </span></li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="s4">畫面 4：標記淘汰</h2>
+
+<div lang="en" class="frame"><div class="backdrop"><div class="modal">
+  <div class="mh"><div><div class="l2">MARK ELIMINATED · O-61010</div><div>ASEAN Championship 2026 · Group A · Group Winner</div></div><a href="#s1" aria-label="Close">×</a></div>
+  <div class="mb">
+    <div class="form">
+      <div class="provider-form"><label for="elim-1">Outcome</label><input id="elim-1" value="Malaysia · C-61013" readonly></div>
+      <div class="provider-form"><label for="elim-2">Reason <span class="n">1</span></label><select id="elim-2"><option selected>Eliminated</option><option>Withdrew</option><option>Disqualified</option></select></div>
+    </div>
+    <div class="provider-form"><label for="elim-3">Evidence (required)</label><textarea id="elim-3" rows="2">Group A round 3, 11-18: Malaysia lost 0:2 to Vietnam and cannot finish first (official standings).</textarea></div>
+    <div class="provider-warning mt-12"><b>Open bets on Malaysia in this market settle as lost now.</b> <span class="n">2</span><br>No review is needed.</div>
+  </div>
+  <div class="mf"><a class="btn" href="#s1">Cancel</a><a class="btn pri" href="#s1">Mark eliminated</a></div>
+</div></div></div>
+<ol class="notes">
+  <li><span class="n">1</span><span>參賽方開始競賽後被淘汰、退賽或被取消資格，由 Ops 依官方資料標記，系統不自動判定；來源關閉投注項不代表淘汰（R07-14；OTR-03）。</span></li>
+  <li><span class="n">2</span><span>標記後投注項轉為 Eliminated，其注單立即結算為輸，不等競賽結束，即冠軍盤的提前結算；不涉及重新結算或退款，一人即可生效（R04-19；R07-14）。</span></li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="s5">畫面 5：玩法紀錄</h2>
+
+<div lang="en" class="frame"><div class="backdrop"><div class="modal result-scope-modal">
+  <div class="mh"><div><div class="l2">RESULT LOG · O-60301</div><div>England Premier League 2025/26 · Winner</div><div class="l2">Official placing</div></div><a href="#s1" aria-label="Close">×</a></div>
+  <div class="mb">
+    <p>Official result — Won: Arsenal. Approved by ops.lin. <span class="n">1</span></p>
+    <table class="grid">
+      <thead><tr><th scope="col">Time</th><th scope="col">Event <span class="n">2</span></th><th scope="col">Result</th><th scope="col">By</th></tr></thead>
+      <tbody>
+        <tr><td><div class="l2">05-24</div>17:05:10</td><td><b>Result reported</b></td><td>Won: Arsenal</td><td>Saba</td></tr>
+        <tr><td><div class="l2">05-24</div>17:10:31</td><td><b>Result submitted</b> <span class="l2">Evidence: Saba results page.</span></td><td>Won: Arsenal</td><td>ops.chen</td></tr>
+        <tr><td><div class="l2">05-24</div>17:31:45</td><td><b>Result rejected</b> <span class="n">3</span> <span class="l2">Note: Evidence is a provider page, not an official source.</span></td><td>—</td><td>ops.lin</td></tr>
+        <tr><td><div class="l2">05-24</div>18:02:17</td><td><b>Result reported</b></td><td>Won: Arsenal</td><td>Pinnacle</td></tr>
+        <tr><td><div class="l2">05-25</div>09:15:20</td><td><b>Result submitted</b> <span class="l2">Evidence: Premier League final table, 05-24.</span></td><td>Won: Arsenal</td><td>ops.chen</td></tr>
+        <tr><td><div class="l2">05-25</div>09:40:08</td><td><b>Result approved</b> <span class="l2">Note: Final table checked.</span></td><td>Won: Arsenal</td><td>ops.lin</td></tr>
+        <tr class="decision"><td><div class="l2">05-25</div>09:40:08</td><td><b>Result confirmed</b></td><td>Won: Arsenal</td><td>ops.chen <span class="l2">approved by ops.lin</span></td></tr>
+        <tr><td><div class="l2">05-25</div>10:02:17</td><td><b>Result reported</b></td><td>Won: Arsenal</td><td>Sofascore</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></div></div>
+<ol class="notes">
+  <li><span class="n">1</span><span>摘要列出目前的官方結果與確認者（R04-14、R04-19）。</span></li>
+  <li><span class="n">2</span><span>事件種類固定：來源回報（Result reported）、淘汰標記（Outcome eliminated）、提案（Result submitted）、核准與駁回（Result approved／rejected），以及結果確認（Result confirmed，加底色）。每筆列出人員或來源、時間與依據，不覆蓋先前的紀錄（R04-19；非功能需求「稽核軌跡」）。確認之後的來源回報仍列出，不改官方結果（R04-14）。</span></li>
+  <li><span class="n">3</span><span>駁回後官方結果維持不變，提案與駁回理由留在紀錄，之後可再提案（R04-19）。</span></li>
+</ol>
+
+</div>
+</body>
+</html>

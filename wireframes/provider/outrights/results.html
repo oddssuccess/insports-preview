@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>來源冠軍盤賽果 wireframe</title><link rel="stylesheet" href="../../wireframe.css"></head>
+<body><div class="doc">
+<h1>來源冠軍盤賽果（Providers Outrights Results）</h1>
+<p class="meta"><b>日期</b>：2026-11-22 · <b>選單</b>：Provider › Outrights › Results · <b>對應 PRD</b>：<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/01-sports-and-markets-catalog.md">01 目錄</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/03-sources-and-connectors.md">03 資料來源</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/04-event-data-and-mapping.md">04 賽事資料與對應</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/07-settlement-and-payout.md">07 結算與派彩</a> · <a href="../../index.html">畫面索引</a></p>
+<nav class="jump" aria-label="本頁段落"><a href="#features">功能清單</a><span>畫面</span><a href="#s1">1 來源賽果清單</a></nav>
+<table class="doc-t"><tr><th>服務的工作</th><td>Ops 依競賽查閱來源回報的冠軍盤結果：每個玩法有幾個投注項勝出、是哪些，以及結果儲存的時間；來源值只供參考。</td></tr><tr><th>不在本頁</th><td><ul class="tight"><li>官方結果的輸入、確認及覆核：<a href="../../outrights/results.html">冠軍盤賽果</a>（R04-14、R04-18～19）。本頁不直接採用名次或編輯來源值。</li><li>來源事件建立、玩法及投注項對應、排除或更正：冠軍盤對應工具（R04-04～11、R04-18）。結算後對應不更動，不能從此頁新增統一參賽方。</li><li>資料類別啟停、連接器與角色：來源設定（R03-05～07、R03-13；R04-02、R04-16）；賽事生命週期：冠軍盤賽程（R04-12）。</li><li>結算後更正政策、並列派彩及退款：PRD 07 與投注規則目錄（R01-22；R07-12、R07-15、R07-19～24；OTN、OTQ、OTD）。原始封包保存與除錯由串接維運處理（R03-11）。</li></ul></td></tr></table>
+<p class="disclaimer">本頁是需求示意，只說明資訊、操作與限制，不約束版面、元件或資料模型（見 <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/README.md#prd-與-spec-的分工">PRD 與 SPEC 的分工</a>）。名稱、識別、時間與數字都是範例。連結可開啟，表單與按鈕不會寫入正式資料。時間皆為 UTC，側邊主選單見<a href="../../layout.html">共用版面</a>。</p>
+<h2 id="features">功能清單</h2>
+<table class="doc-t">
+<thead><tr><th scope="col">#</th><th scope="col">功能</th><th scope="col">對應規則</th><th scope="col">畫面</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>依來源、運動、結果日期與關鍵字檢索來源回報的冠軍盤結果</td><td>R03-01、R03-08</td><td><a href="#s1">畫面 1</a></td></tr>
+<tr><td>2</td><td>依競賽分組，每個來源玩法一列，保留來源事件、玩法與投注項識別</td><td>R03-08；R04-18</td><td><a href="#s1">畫面 1</a></td></tr>
+<tr><td>3</td><td>列出來源回報勝出的投注項數量與名單，並列時全部列出</td><td>R01-22；R03-08；R04-18</td><td><a href="#s1">畫面 1</a></td></tr>
+<tr><td>4</td><td>顯示結果儲存的時間</td><td>R03-08</td><td><a href="#s1">畫面 1</a></td></tr>
+<tr><td>5</td><td>未對應的事件或投注項仍可查閱，但不使用；來源結果只供參考，不自動成為官方結果</td><td>R04-14、R04-18</td><td><a href="#s1">畫面 1</a></td></tr>
+</tbody></table>
+<h2 id="s1">畫面 1：來源賽果清單</h2>
+<div lang="en" class="frame">
+<header class="top"><span>Home › Provider › Outrights › Results</span><span>Language: English ▾ · ops.user ▾</span></header>
+<main class="main"><div class="page-head"><div><h3>Provider — Outright Results</h3><div class="sub">Provider-reported outright results</div></div></div>
+<div class="filters result-filters"><div class="f"><label>Provider</label><span class="box caret">Saba</span></div><div class="f"><label>Sport</label><span class="box caret">Soccer</span></div><div class="f"><label>Result Date <span class="n">1</span></label><span class="box caret">2026-05-01 – 2026-05-31</span></div><div class="f"><label>Search</label><span class="box wide">Event, outcome or ID</span></div><span class="btn">Search</span></div>
+<div class="bar result-board-tools"><span>5 / 5 markets shown · 11 outcomes</span><span class="btn">Collapse Competitions</span></div>
+<table class="grid result-outright-grid result-bordered">
+<thead><tr><th scope="col" class="result-date">Result Date</th><th scope="col" class="result-event">Event <span class="n">2</span></th><th scope="col">Result <span class="n">3</span></th><th scope="col" class="result-date">Updated <span class="n">4</span></th></tr></thead>
+<tbody>
+<tr class="result-band"><td colspan="4">▾ ENGLAND PREMIER LEAGUE 2025/26 · SA-EPL-2526</td></tr>
+<tr><td>2026-05-24</td><td><b>Winner</b><div class="l2">SA-EPL-2526 / WIN</div></td><td><div class="l2">1 outcome</div><div class="match-team"><div>Arsenal<div class="l2">SA-EPL-ARS · C-60311</div></div><span class="chip">Won</span></div></td><td>2026-05-24 17:05:10</td></tr>
+<tr><td>2026-05-24</td><td><b>Top 4</b><div class="l2">SA-EPL-2526 / T4</div></td><td><div class="l2">4 outcomes</div><div class="match-team"><div>Arsenal<div class="l2">SA-EPL-ARS · C-60311</div></div><span class="chip">Won</span></div><div class="match-team"><div>Manchester City<div class="l2">SA-EPL-MCI · C-60312</div></div><span class="chip">Won</span></div><div class="match-team"><div>Liverpool<div class="l2">SA-EPL-LIV · C-60313</div></div><span class="chip">Won</span></div><div class="match-team"><div>Chelsea<div class="l2">SA-EPL-CHE · C-60314</div></div><span class="chip">Won</span></div></td><td>2026-05-24 17:05:10</td></tr>
+<tr><td>2026-05-24</td><td><b>Relegation</b><div class="l2">SA-EPL-2526 / REL</div></td><td><div class="l2">3 outcomes</div><div class="match-team"><div>Burnley<div class="l2">SA-EPL-BUR · C-60331</div></div><span class="chip">Won</span></div><div class="match-team"><div>Wolverhampton Wanderers<div class="l2">SA-EPL-WOL · C-60332</div></div><span class="chip">Won</span></div><div class="match-team"><div>Leeds United<div class="l2">SA-EPL-LEE · C-60333</div></div><span class="chip">Won</span></div></td><td>2026-05-24 17:06:38</td></tr>
+<tr><td>2026-05-25</td><td><b>Top Goalscorer</b><div class="l2">SA-EPL-2526 / GS</div></td><td><div class="l2">2 outcomes <span class="n">5</span></div><div class="match-team"><div>Alex Tan<div class="l2">SA-GS-ALEX · C-60401</div></div><span class="chip">Won</span></div><div class="match-team"><div>Ben Lim<div class="l2">SA-GS-BEN · C-60402</div></div><span class="chip">Won</span></div></td><td>2026-05-25 08:02:55</td></tr>
+<tr class="result-band"><td colspan="4">▾ THAI LEAGUE CUP 2025/26 · SA-TLC-2526</td></tr>
+<tr><td>2026-05-17</td><td><b>Winner</b><div class="l2">SA-TLC-2526 / WIN · not mapped <span class="n">6</span></div></td><td><div class="l2">1 outcome</div><div class="match-team"><div>Buriram United<div class="l2">SA-TLC-BUR · not mapped</div></div><span class="chip">Won</span></div></td><td>2026-05-17 16:40:03</td></tr>
+</tbody></table></main>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>結果日期是來源回報的結果所屬日期，預設為最近 30 天，此例改選 2026 年 5 月；依來源、運動、結果日期與關鍵字（賽事、投注項名稱或識別）檢索（R03-01、R03-08）。</span></li>
+  <li><span class="n">2</span><span>依來源的競賽分組，分組列列出競賽名稱與來源事件識別，可收合；每個來源玩法一列，列出玩法名稱與來源識別。同一事件的不同玩法各自一列（R03-08；R04-18）。</span></li>
+  <li><span class="n">3</span><span>先列出來源回報勝出的投注項數量，再逐一列出名稱、來源投注項識別與對應的統一參賽方識別。Won 是來源原值，只供參考：來源回報與官方結果分開，即使與其他來源一致也不會自動成為官方結果；官方結果在<a href="../../outrights/results.html">冠軍盤賽果</a>確認。本頁沒有採用或修改結果的操作（R04-14、R04-19）。</span></li>
+  <li><span class="n">4</span><span>本專案儲存此筆來源結果的時間；來源更正結果時更新為最新一次儲存的時間（R03-08）。</span></li>
+  <li><span class="n">5</span><span>並列時，來源回報的所有勝出投注項都列出，數量隨之增加；是否並列及如何派彩依官方結果與投注規則，不由來源數量推論（R01-22）。</span></li>
+  <li><span class="n">6</span><span>未對應的來源事件或投注項標示 not mapped，仍可查閱，但不用於官方結果比對；對應在冠軍盤對應工具處理，本頁不能建立對應或統一參賽方（R04-04～05、R04-18）。</span></li>
+</ol>
+</div></body></html>

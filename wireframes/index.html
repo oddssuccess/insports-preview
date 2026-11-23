@@ -23,7 +23,7 @@
   <tr><td><a href="catalog/market-types.html">Catalog › Market Types</a></td><td>新增</td><td>依運動的玩法清單與明細、冠軍盤玩法、多語系視窗</td></tr>
   <tr><td><a href="matches/schedule.html">Matches › Schedule</a></td><td>新增</td><td>狀態頁籤、競賽分組與收合、比分與時段、競賽篩選、賽事對應入口</td></tr>
   <tr><td><a href="matches/match-detail.html">Matches › Match Detail</a></td><td>新增</td><td>States（各來源回報時間差）、Properties（開賽時間與傷停補時變更紀錄）、Match Mapping 視窗</td></tr>
-  <tr><td><a href="matches/issues.html">Matches › Issues</a></td><td>新增</td><td>問題佇列、待取消／待腰斬／狀態未確認案件、來源證據、裁定與覆核</td></tr>
+  <tr><td><a href="matches/issues.html">Matches › Match Issues</a></td><td>新增</td><td>問題佇列、待取消／待腰斬／狀態未確認案件、來源證據、裁定與覆核</td></tr>
   <tr><td><a href="outrights/schedule.html">Outrights › Schedule</a></td><td>新增</td><td>事件、玩法、開始日期與統一狀態</td></tr>
   <tr><td><a href="outrights/outright-detail.html">Outrights › Outright Detail</a></td><td>新增</td><td>事件資料、投注項清單、變更紀錄、Outright Mapping 視窗</td></tr>
   <tr><td><a href="provider/tournaments.html">Provider › Tournaments</a></td><td>新增</td><td>依來源與運動檢索、競賽明細、無搜尋結果</td></tr>
@@ -41,6 +41,19 @@
   <tr><td><a href="matches/match-detail.html#s4">Matches › Match Detail</a></td><td>更新</td><td>Data Sources 新增比分變更：顯示來源新舊比分、統一採用紀錄與無資料狀態；各頁籤及無資料畫面的賽事摘要均提供可切換的 Publication ON／OFF 開關</td></tr>
   <tr><td><a href="matches/match-commentary-history.html">Matches › Match Commentary History</a></td><td>新增</td><td>賽事摘要、來源選擇卡、單一來源時間軸（新到舊）、事件代碼與文字、單筆回報與無紀錄狀態</td></tr>
 </table>
+
+<h3 class="example">第三階段：賽果（RESULT）</h3>
+<p class="meta"><b>目標</b>：將來源的比分與賽果正確匯入統一賽果。 · <b>期限</b>：2026 年 11 月 24 日</p>
+<table class="doc-t idx-phase">
+<thead><tr><th scope="col">頁面</th><th scope="col">異動</th><th scope="col">畫面元件</th></tr></thead>
+<tbody>
+<tr><td><a href="matches/results.html">Matches › Results</a></td><td>新增</td><td>競賽分組、單場矩陣、Stable／Awaiting、⚠ 待審核標示、Steps／Log 單格歷程</td></tr>
+<tr><td><a href="matches/match-result.html">Matches › Match Result</a></td><td>新增</td><td>單場賽果看板、待審核提示、逐時段的計分歷程與更新賽果</td></tr>
+<tr><td><a href="matches/results-issues.html">Matches › Result Issues</a></td><td>新增</td><td>問題類型與處理進度分頁、來源證據、人工裁定、腰斬逐時段確認、裁定與人工更新的覆核、空佇列</td></tr>
+<tr><td><a href="outrights/results.html">Outrights › Results</a></td><td>新增</td><td>依冠軍盤賽事分組、每個玩法一列，各來源與官方結果以 Won／— 表示；更新結果、覆核、淘汰標記與玩法紀錄</td></tr>
+<tr><td><a href="provider/matches/results.html">Provider › Matches › Results</a></td><td>新增</td><td>來源計分項目 × 時段矩陣、每場 Logs 的雙時間、停用及空白</td></tr>
+<tr><td><a href="provider/outrights/results.html">Provider › Outrights › Results</a></td><td>新增</td><td>依競賽分組的來源賽果清單：勝出投注項數量與名單、結果儲存時間</td></tr>
+</tbody></table>
 
 <h2>頁面導覽</h2>
 <p class="meta">依後台主選單排列；縮排表示子頁（Subpage）與視窗（Pop-up）。尚未畫出的選單項目不列入。</p>
@@ -77,7 +90,10 @@
 <li><a href="matches/match-commentary-history.html">Match Commentary History</a><span class="idx-tag">Subpage</span><span class="idx-desc">賽事摘要、來源選擇與單一來源時間軸，保留來源及雙時間追溯</span>
 <ul><li><a href="matches/match-commentary-history.html#s2">Commentary Report</a><span class="idx-tag">Pop-up</span><span class="idx-desc">單筆回報、來源場次與目前訊號</span></li></ul></li>
 </ul></li>
-<li><a href="matches/issues.html">Issues</a><span class="idx-desc">待取消、待腰斬與狀態未確認的問題佇列、裁定與覆核</span></li></ul></details>
+<li><a href="matches/issues.html">Match Issues</a><span class="idx-desc">待取消、待腰斬與狀態未確認的問題佇列、裁定與覆核</span></li>
+<li><a href="matches/results.html">Results</a><span class="idx-desc">競賽分組、單場矩陣、Stable／Awaiting、⚠ 待審核標示與比分歷程</span>
+<ul><li><a href="matches/match-result.html">Match Result</a><span class="idx-tag">Subpage</span><span class="idx-desc">賽果看板、待審核提示與計分歷程</span></li></ul></li>
+<li><a href="matches/results-issues.html">Result Issues</a><span class="idx-desc">賽果矛盾、穩定後更正、來源不足、沒有賽果、腰斬與人工更新的裁定及覆核</span></li></ul></details>
 <details open><summary class="group">Outrights</summary>
 <ul class="idx-tree">
 <li><a href="outrights/schedule.html">Schedule</a><span class="idx-desc">事件、玩法、開始日期與統一狀態</span>
@@ -86,7 +102,9 @@
 <ul>
 <li><a href="outrights/outright-mapping.html">Outright Mapping</a><span class="idx-tag">Pop-up</span><span class="idx-desc">各來源與事件、投注項的識別配對</span></li>
 </ul></li>
-</ul></li></ul></details>
+</ul></li>
+<li><a href="outrights/results.html">Results</a><span class="idx-desc">各玩法的來源與官方 Won／—、更新結果、覆核、淘汰標記與紀錄</span></li>
+</ul></details>
 <details open><summary class="group">Provider</summary>
 <ul class="idx-tree">
 <li><a href="provider/tournaments.html">Tournaments</a><span class="idx-desc">依來源與運動檢索競賽</span></li>
@@ -95,10 +113,12 @@
 <details open><summary class="group">Matches</summary>
 <ul class="idx-tree">
 <li><a href="provider/matches/schedule.html">Schedules</a><span class="idx-desc">來源場次、狀態頁籤、比分與文字轉播、競賽篩選</span></li>
+<li><a href="provider/matches/results.html">Results</a><span class="idx-desc">來源賽果矩陣與每場回報的雙時間</span></li>
 </ul></details>
 <details open><summary class="group">Outrights</summary>
 <ul class="idx-tree">
 <li><a href="provider/outrights/schedule.html">Schedule</a><span class="idx-desc">來源冠軍盤、開始日期、狀態、已連結的統一冠軍盤、投注項與變更紀錄</span></li>
+<li><a href="provider/outrights/results.html">Results</a><span class="idx-desc">來源回報的勝出投注項與儲存時間</span></li>
 </ul></details>
 </details>
 <details open><summary class="group">Settings</summary>

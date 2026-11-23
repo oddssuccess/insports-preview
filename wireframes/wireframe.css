@@ -396,6 +396,9 @@ table.idx-phase td:nth-child(2) { white-space: nowrap; }
 .chip.bad { color: var(--bad); border-color: var(--bad-line); background: var(--bad-bg); font-weight: 600; }
 table.grid tr.urgent td:first-child { box-shadow: inset 3px 0 0 var(--bad); }
 
+/* 比分歷程 Log：統一值穩定的事件列，與 Steps 的各列對應 */
+table.grid tr.decision td { background: var(--fill); font-weight: 600; }
+
 /* 取代 inline style 的小調整：已修改的列、欄位寬度與間距 */
 table.grid tr.changed td { background: var(--fill); }
 .box.full { width: 100%; }
@@ -406,3 +409,98 @@ table.grid tr.changed td { background: var(--fill); }
 .mt-16 { margin-top: 16px; }
 .mb-6 { margin-bottom: 6px; }
 .ta-right { text-align: right; }
+
+/* 冠軍盤賽果：並列名單的核取方塊沿用灰階。 */
+.result-winners input[type="checkbox"] { accent-color: var(--mark); }
+
+/* 賽果介面參考：競賽群組、單場矩陣與結算所需範圍；主內容仍不重畫側邊選單。 */
+.result-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.result-filters { padding: 12px; }
+.result-filters .f label { text-transform: uppercase; letter-spacing: .04em; }
+.result-board-tools { padding: 8px 10px; border: 1px solid var(--line-soft); background: var(--fill); }
+.result-board-tools .bucket { margin-bottom: 0; }
+table.result-matrix { table-layout: fixed; border: 1px solid var(--line-soft); }
+/* 賽果矩陣的開賽欄：時間優先、日期次之，狀態用獨立灰階標籤；不影響來源回報時間與其他頁面的 chip。 */
+.result-time { width: 112px; }
+table.result-matrix th.result-kickoff-head { text-align: center; }
+table.result-matrix td.result-kickoff { padding: 10px 8px; text-align: center; vertical-align: top; font-variant-numeric: tabular-nums; }
+.result-kickoff time { display: block; font-size: 15px; font-weight: 600; line-height: 1.4; }
+.result-kickoff-date { display: block; color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 2px; }
+.result-kickoff-state { display: inline-block; margin-top: 6px; padding: 2px 6px; border-radius: 3px;
+  background: var(--fill); color: var(--mark); font-size: 12px; font-weight: 500; line-height: 18px; white-space: nowrap; }
+.result-match { width: 223px; }
+/* 計分項目欄保留標註寬度；時段群組欄頭可換行，避免文字越過儲存格。 */
+.result-unit { width: 114px; }
+.result-period { width: 68px; }
+.result-summary { width: 150px; }
+.result-space { width: auto; }
+table.result-matrix th, table.result-matrix td { border: 1px solid var(--line-soft); }
+table.result-matrix th { font-size: 12px; }
+table.result-matrix .result-family { text-align: center; white-space: normal; }
+.result-band td, .result-collapsed { padding: 6px 10px; background: var(--fill); font-size: 12px; letter-spacing: .03em; }
+table.result-matrix .result-match-start td { border-top-color: var(--line); }
+.result-teams { display: block; color: var(--ink); text-decoration: none; }
+.result-teams:hover { text-decoration: underline; }
+.result-teams .match-team { gap: 8px; }
+table.result-matrix .result-cell { text-align: center; vertical-align: middle; height: 32px; font-variant-numeric: tabular-nums; }
+.result-cell a { display: block; color: inherit; text-decoration: none; }
+.result-cell a:hover { text-decoration: underline; }
+table.result-matrix .result-cell.confirmed { box-shadow: inset 5px 0 var(--ok); }
+table.result-matrix .result-cell.awaiting { box-shadow: inset 5px 0 var(--warn); }
+/* 冠軍盤賽果的官方結果欄沿用同一組色條 */
+table.result-outright-grid .result-cell.confirmed { box-shadow: inset 5px 0 var(--ok); }
+table.result-outright-grid .result-cell.awaiting { box-shadow: inset 5px 0 var(--warn); }
+/* 有待處理審核案件的賽果：格內 ⚠，與左條的穩定狀態各自獨立 */
+.result-attention { color: var(--bad); font-weight: 700; }
+table.result-matrix .result-coverage { padding: 8px; font-size: 12px; overflow-wrap: anywhere; }
+table.result-matrix .result-awaiting { background: var(--fill); }
+/* 賽果色條圖例固定在矩陣上方，色樣與文字並列；不依項目順序套色。 */
+.result-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--ink); font-size: 12px; padding: 8px 0; }
+.result-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.result-legend-swatch { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 20px;
+  flex: none; border: 1px solid var(--line-soft); background: var(--paper); font-weight: 700; }
+.result-legend-swatch.confirmed { box-shadow: inset 5px 0 var(--ok); }
+.result-legend-swatch.awaiting { box-shadow: inset 5px 0 var(--warn); }
+.result-legend-swatch.attention { color: var(--bad); font-weight: 700; }
+.result-legend-swatch.uncounted { color: var(--muted); }
+.result-scope-modal { width: 940px; max-width: 100%; }
+.result-review-grid { min-width: 1060px; }
+.result-review-grid th { font-size: 12px; }
+.result-review-grid td { font-size: 12px; }
+.result-outright-grid td { padding: 8px; }
+/* 冠軍盤賽果：來源欄以標誌代替名稱；來源未對應到該玩法時整欄灰底 */
+.src-logo { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px;
+  border: 1px solid var(--line); border-radius: 4px; background: var(--paper); font-size: 10px; font-weight: 700; color: var(--ink); text-decoration: none; }
+table.result-outright-grid th.result-src, table.result-outright-grid td.result-src { text-align: center; width: 56px; }
+table.result-outright-grid td.result-src.unmapped { background: repeating-linear-gradient(45deg, var(--fill), var(--fill) 4px, var(--fill-2) 4px, var(--fill-2) 8px); color: var(--muted); }
+table.result-outright-grid td.result-official { text-align: center; width: 80px; }
+table.result-outright-grid td.result-market { border-right: 1px solid var(--line-soft); }
+/* 冠軍盤賽果清單：全格線；開始日期與玩法欄固定寬，投注項欄吸收剩餘寬度，Result 欄固定靠右 */
+table.result-bordered th, table.result-bordered td { border: 1px solid var(--line-soft); }
+table.result-bordered th.result-date { width: 110px; }
+table.result-bordered th.result-event { width: 240px; }
+.result-outcome-menu { float: right; margin-left: 8px; }
+.pill.confirmed { border-color: var(--ok); color: var(--ok); font-weight: 600; }
+.pill.review { border-color: var(--warn); color: var(--warn); font-weight: 600; }
+.tag-elim { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--off); border-radius: 3px; font-size: 11px; color: var(--off); }
+/* 名次標籤與名稱首行對齊，不隨兩行的參賽方資料拉高。 */
+.result-outright-grid .match-team { align-items: flex-start; }
+
+/* 單場明細沿用計分項目與時段軸，時間與隊伍已列在上方摘要。 */
+table.result-single { max-width: 720px; }
+.result-coverage .l2 { white-space: nowrap; }
+
+/* 更新賽果：左為賽果表單，右為計分順序；順序以中間比分逐列輸入 */
+.modal.result-upd-modal { width: 900px; }
+.result-upd { display: grid; grid-template-columns: 1fr 260px; gap: 0 20px; }
+.result-upd-seq { border-left: 1px solid var(--line); padding-left: 20px; }
+.result-seq-toggle { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 13px; }
+.result-snap { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.result-snap-row { display: grid; grid-template-columns: 44px 52px 10px 52px 20px; align-items: center; gap: 6px; font-size: 13px; }
+.result-snap-row > span:first-child { color: var(--muted); font-size: 11px; }
+.result-snap-row input { width: 100%; padding: 4px 6px; text-align: center; border: 1px solid var(--line);
+                         background: var(--paper); color: var(--ink); font: inherit; }
+.result-snap-row .fixed { text-align: center; font-weight: 600; }
+.result-snap-row a { color: var(--muted); text-decoration: none; text-align: center; }
+.result-snap-add { margin-top: 8px; }
+.result-snap-add[aria-disabled="true"] { color: var(--muted); border-color: var(--line); background: var(--fill); }

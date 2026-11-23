@@ -9,8 +9,8 @@
 <body>
 <div class="doc">
 
-<h1>賽事問題（Issues）</h1>
-<p class="meta"><b>選單</b>：Matches › Issues · <b>對應 PRD</b>：<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/04-event-data-and-mapping.md">04 賽事資料與對應</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/11-back-office-and-reports.md">11 後台與報表</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/03-sources-and-connectors.md">03 資料來源與連接器</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/05-odds-and-trading.md">05 賠率與操盤</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/06-bet-acceptance.md">06 投注接受</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/07-settlement-and-payout.md">07 結算與派彩</a> · <a href="../index.html">畫面索引</a></p>
+<h1>賽事問題（Match Issues）</h1>
+<p class="meta"><b>選單</b>：Matches › Match Issues · <b>對應 PRD</b>：<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/04-event-data-and-mapping.md">04 賽事資料與對應</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/11-back-office-and-reports.md">11 後台與報表</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/03-sources-and-connectors.md">03 資料來源與連接器</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/05-odds-and-trading.md">05 賠率與操盤</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/06-bet-acceptance.md">06 投注接受</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/07-settlement-and-payout.md">07 結算與派彩</a> · <a href="../index.html">畫面索引</a></p>
 <nav class="jump" aria-label="本頁段落"><a href="#features">功能清單</a><span>畫面</span><a href="#s1">1 問題佇列</a><a href="#s2">2 待取消案件（雙重賽候選）</a><a href="#s3">3 待腰斬案件</a><a href="#s4">4 狀態未確認案件</a><a href="#s5">5 待覆核</a></nav>
 
 <table class="doc-t">
@@ -36,8 +36,8 @@
   <tr><td>3</td><td>每場顯示賽程資訊、統一狀態、問題類型與簡述、建議的下一步，以及處理進度與已等待時間；候選與注單數留在案件畫面</td><td>R04-12、R04-23、R04-24</td><td><a href="#s1">畫面 1</a></td></tr>
   <tr><td>4</td><td>逐來源比對回報狀態、開賽時間或最後比分、清單上的有無（依問題類型）、來源時間與收到時間</td><td>R03-08、R04-12、R04-23</td><td><a href="#s2">畫面 2</a>、<a href="#s3">畫面 3</a>、<a href="#s4">畫面 4</a></td></tr>
   <tr><td>5</td><td>列出候選供人工判斷，含同一候選也列在其他待取消賽事的情況</td><td>R04-05、R04-24</td><td><a href="#s2">畫面 2</a></td></tr>
-  <tr><td>6</td><td>待取消的四種裁定：取消並作廢、重掛到候選、暫不處理、解除並上架</td><td>R04-05、R04-23</td><td><a href="#s2">畫面 2</a></td></tr>
-  <tr><td>7</td><td>待腰斬的裁定：確認腰斬、確認未腰斬並解除、暫不處理</td><td>R04-23、R05-16</td><td><a href="#s3">畫面 3</a></td></tr>
+  <tr><td>6</td><td>待取消的三種裁定：取消並作廢、重掛到候選、解除並上架</td><td>R04-05、R04-23</td><td><a href="#s2">畫面 2</a></td></tr>
+  <tr><td>7</td><td>待腰斬的裁定：確認腰斬、確認未腰斬並解除</td><td>R04-23、R05-16</td><td><a href="#s3">畫面 3</a></td></tr>
   <tr><td>8</td><td>維持較嚴格狀態的賽事，由人工裁定回到較寬鬆的狀態</td><td>R04-12</td><td><a href="#s4">畫面 4</a></td></tr>
   <tr><td>9</td><td>會作廢注單或改變結算依據的裁定，由另一人覆核後生效；每項裁定記錄人員、時間與依據</td><td>R04-19；非功能需求「稽核軌跡」</td><td><a href="#s2">畫面 2</a>、<a href="#s3">畫面 3</a>、<a href="#s5">畫面 5</a></td></tr>
   <tr><td>10</td><td>提示標記期間賽事下架、全部盤口關閉</td><td>R04-23、R05-16、R06-20</td><td><a href="#s2">畫面 2</a></td></tr>
@@ -47,10 +47,10 @@
 <h2 id="s1">畫面 1：問題佇列</h2>
 
 <div lang="en" class="frame">
-  <header class="top"><span>Home › Matches › Issues</span><span>Language: English ▾ &nbsp; · &nbsp; ops.chen ▾</span></header>
+  <header class="top"><span>Home › Matches › Match Issues</span><span>Language: English ▾ &nbsp; · &nbsp; ops.chen ▾</span></header>
   <main class="main">
     <div class="page-head">
-      <div><h3>Issues</h3><div class="sub">Matches whose status the system will not decide on its own</div></div>
+      <div><h3>Match Issues</h3><div class="sub">Matches whose status the system will not decide on its own</div></div>
     </div>
 
     <div class="tiles">
@@ -86,7 +86,7 @@
 <ol class="notes">
   <li><span class="n">1</span><span>待取消只發生在統一狀態為未開始或延後的賽事；同一類之下依觸發原因再分，見標註 5（R04-23）。</span></li>
   <li><span class="n">2</span><span>來源報了較嚴格的狀態（例如進行中、比賽中斷），之後沉默或不再提供，系統不視為撤回，交人工判斷（R04-12）。</span></li>
-  <li><span class="n">3</span><span>處理進度頁籤：Needs decision 是尚待裁定的案件，包括曾記錄「暫不處理」的；Awaiting approval 是已提案、等另一人覆核的案件（畫面 5）；Resolved 是已裁定生效；All 為全部。篩選與排序適用所有頁籤；搜尋範圍是賽事編號、隊伍與競賽名稱（R04-19）。</span></li>
+  <li><span class="n">3</span><span>處理進度頁籤：Needs decision 是尚待裁定的案件；Awaiting approval 是已提案、等另一人覆核的案件（畫面 5）；Resolved 是已裁定生效；All 為全部。篩選與排序適用所有頁籤；搜尋範圍是賽事編號、隊伍與競賽名稱（R04-19）。</span></li>
   <li><span class="n">4</span><span>排序有三種：Kickoff time（預設）依原定開賽時間，不用延期後的時間，已過的在前、越久越前，其後由近到遠，同時間依進入佇列的先後（R11-03）；Longest wait 依進入佇列的時間，最早進入的在前；Newest first 依進入佇列的時間，最晚進入的在前。後兩種是畫面另外提供的檢視方式，R11-03 未規定。排序選項適用所有頁籤。</span></li>
   <li><span class="n">5</span><span>問題類型標籤與簡述。「Match」欄的狀態標籤是統一狀態；待取消與待腰斬是疊在統一狀態上的標記，不是狀態，所以另外標在這一欄。待取消的觸發原因有四種：從清單消失、標為取消、標為延期而沒有新的開賽時間、原定開賽時間已過仍停在賽前狀態（R04-12、R04-23）。來源中斷不會觸發（R04-16）。</span></li>
   <li><span class="n">6</span><span>提示 Ops 下一步要查什麼，依問題類型而定；提示文字是示意，不是 PRD 規則。候選與已有注單數等判斷依據在案件畫面查看（R04-23、R04-24）。</span></li>
@@ -98,11 +98,10 @@
 <h2 id="s2">畫面 2：待取消案件（雙重賽候選）</h2>
 
 <div lang="en" class="frame">
-  <header class="top"><span>Home › Matches › Issues › M-52007</span><span>Language: English ▾ &nbsp; · &nbsp; ops.chen ▾</span></header>
+  <header class="top"><span>Home › Matches › Match Issues › M-52007</span><span>Language: English ▾ &nbsp; · &nbsp; ops.chen ▾</span></header>
   <main class="main">
     <div class="page-head">
       <div><a href="#s1">‹ Back to issues</a><h3>Issue Details</h3><div class="sub">Check the evidence before deciding what happens to this match.</div></div>
-      <a class="btn">Refresh</a>
     </div>
 
     <div class="match-context">
@@ -155,7 +154,6 @@
       <div class="pb">
         <div><label><input type="radio" name="dec" checked> <b>Cancel match and void bets</b></label> <span class="chip">Needs approval</span></div>
         <div><label><input type="radio" name="dec" disabled> <b>Re-anchor to the selected candidate</b></label> <span class="chip">Needs approval</span><div class="l2">Not available: the waiting limit passed on 2026-11-07 06:00. Before the limit, bets stay on M-52007 and the original kickoff stays the postponement basis.</div></div>
-        <div><label><input type="radio" name="dec"> <b>Keep pending</b></label></div>
         <div><label><input type="radio" name="dec" disabled> <b>Clear flag and relist</b></label><div class="l2">Available only when Sbobet offers 77120431 again, for example with a new kickoff.</div></div>
         <div class="f"><label>Reason / supporting evidence (required)</label><textarea rows="3" placeholder="Record the evidence behind this decision."></textarea></div>
         <div class="savebar wide"><span>Submitted proposals take effect after another office user approves.</span><div><button class="btn pri" type="button">Submit for approval</button></div></div>
@@ -169,7 +167,6 @@
           <thead><tr><th>Time</th><th>By</th><th>Event</th><th>Reason</th></tr></thead>
           <tbody>
             <tr><td>11-06 17:12</td><td>System</td><td>Pending cancellation</td><td>Creator postponed without a new kickoff</td></tr>
-            <tr><td>11-06 19:05</td><td>ops.wang</td><td>Keep pending</td><td>NPB has not announced the makeup date</td></tr>
             <tr><td>11-07 09:40</td><td>System</td><td>Candidate added</td><td>Sbobet 77129810</td></tr>
           </tbody>
         </table>
@@ -183,11 +180,10 @@
   <li><span class="n">2</span><span>觸發原因與來源給的原因分開顯示；來源的原因只供參考，不限制選項（R04-23）。</span></li>
   <li><span class="n">3</span><span>逐來源列出回報的事實；來源時間與收到時間分列，用來判斷資料是否太舊（R03-08）。只有建立者不再提供才會觸發待取消，其他來源從清單移除不會（R04-23）。</span></li>
   <li><span class="n">4</span><span>候選寧可多列，同組對戰（例如雙重賽的另一場）也會列入，由 Ops 分辨。重掛只限同一建立者、尚未開始的候選；一個候選同時符合多筆待取消賽事時，只能重掛到其中一筆（R04-05、R04-24）。</span></li>
-  <li><span class="n">5</span><span>只有四種選項（R04-23）；選項不受來源給的原因限制，系統不自行取消、作廢、重掛或恢復。
+  <li><span class="n">5</span><span>只有三種選項（R04-23）；尚未決定時案件留在 Needs decision，不需另外記錄；選項不受來源給的原因限制，系統不自行取消、作廢、重掛或恢復。
     <ul class="tight">
       <li><b>Cancel match and void bets</b>（取消並作廢注單）：賽事取消，注單作廢並退還風險金額（07 的 R07-15）。須由另一人覆核（R04-19）。作廢後，即使之後重掛到新識別也不恢復。超過各運動延期規則的等待上限時，只能走這個選項（R04-23、R07-16）。</li>
       <li><b>Re-anchor to the selected candidate</b>（重掛到候選）：Ops 判斷候選與本場是同一場時，從候選清單選一個，既有賽事改用新識別，並解除待取消、重新上架。注單留在原賽事，效力依延期規則，判斷的基準時間不因重掛重設（R04-05）。只限同一建立者、尚未開始的候選；沒有候選時不能選；一個候選只能重掛到一筆賽事。重掛改變結算依據時須覆核（R04-19）。本例已超過等待上限，所以這個選項灰掉（R04-23）。</li>
-      <li><b>Keep pending</b>（暫不處理）：維持待取消與下架，不改任何資料，只留下處理紀錄。用於還在等來源資料，例如來源尚未公布新的開賽時間。處理時限不會因此重設。</li>
       <li><b>Clear flag and relist</b>（解除並上架）：只在賽事已回到賽程來源清單上時可選，本例 Sbobet 仍標為延期且沒有新的開賽時間，尚未回到清單，所以這張案件灰掉。回到清單只註記，不自動解除；由 Ops 確認後才解除標記並上架，統一狀態依各來源重新整理。不涉及作廢，一人即可。</li>
     </ul>
   </span></li>
@@ -198,11 +194,10 @@
 <h2 id="s3">畫面 3：待腰斬案件</h2>
 
 <div lang="en" class="frame">
-  <header class="top"><span>Home › Matches › Issues › M-52011</span><span>Language: English ▾ &nbsp; · &nbsp; ops.chen ▾</span></header>
+  <header class="top"><span>Home › Matches › Match Issues › M-52011</span><span>Language: English ▾ &nbsp; · &nbsp; ops.chen ▾</span></header>
   <main class="main">
     <div class="page-head">
       <div><a href="#s1">‹ Back to issues</a><h3>Issue Details</h3><div class="sub">Check the evidence before deciding what happens to this match.</div></div>
-      <a class="btn">Refresh</a>
     </div>
 
     <div class="match-context">
@@ -235,7 +230,6 @@
       <div class="pb">
         <div><label><input type="radio" name="dec3"> <b>Confirm abandonment</b></label> <span class="chip">Needs approval</span><div class="l2">Period results are then confirmed manually.</div></div>
         <div><label><input type="radio" name="dec3"> <b>Not abandoned · clear flag</b></label><div class="l2">Status follows the remaining providers.</div></div>
-        <div><label><input type="radio" name="dec3" checked> <b>Keep pending</b></label></div>
         <div class="f"><label>Reason / supporting evidence (required)</label><textarea rows="3" placeholder="Record the evidence behind this decision."></textarea></div>
         <div class="savebar wide"><span>Nothing changes until a decision is recorded.</span><div><button class="btn pri" type="button">Record decision</button></div></div>
       </div>
@@ -244,11 +238,10 @@
 </div>
 
 <ol class="notes">
-  <li><span class="n">1</span><span>待腰斬一律由人工確認是否腰斬，不論賽果是否已穩定，系統不自動結算（R04-14、R04-23）。選項有三種：「確認腰斬」依 R04-23；「確認未腰斬並解除」對應 05 的人工裁定「繼續」，裁定後重新開盤（R05-16）；「暫不處理」是示意。
+  <li><span class="n">1</span><span>待腰斬一律由人工確認是否腰斬，不論賽果是否已穩定，系統不自動結算（R04-14、R04-23）。選項有兩種：「確認腰斬」依 R04-23；「確認未腰斬並解除」對應 05 的人工裁定「繼續」，裁定後重新開盤（R05-16）。尚未決定時案件留在 Needs decision。
     <ul class="tight">
       <li><b>Confirm abandonment</b>（確認腰斬）：賽事設為腰斬，未確定的投注項作廢（07 的 R07-15、R07-16）；各時段賽果另行人工確認，系統不自動結算（R04-14、R04-23）。會作廢注單，須由另一人覆核後才生效（R04-19）。</li>
       <li><b>Not abandoned · clear flag</b>（確認未腰斬並解除）：Ops 判斷比賽仍在進行，只是來源不再列出，解除待腰斬標記；統一狀態依其餘已對應來源整理，不另行設定（R04-12）。不涉及作廢，一人即可。</li>
-      <li><b>Keep pending</b>（暫不處理）：維持待腰斬標記，不改任何資料，只留下處理紀錄；用於證據還不足以判斷，例如來源之間回報不一致。</li>
     </ul>
   </span></li>
   <li><span class="n">2</span><span>只有建立者不再提供才觸發待腰斬；其他來源仍在報的狀態與比分一併列出，供 Ops 判斷是真的腰斬還是只是建立者的清單問題。例如 CMD 報中斷、WSSPORTS 仍報上半場（R04-12、R04-23）。</span></li>
@@ -258,11 +251,10 @@
 <h2 id="s4">畫面 4：狀態未確認案件</h2>
 
 <div lang="en" class="frame">
-  <header class="top"><span>Home › Matches › Issues › M-52055</span><span>Language: English ▾ &nbsp; · &nbsp; ops.chen ▾</span></header>
+  <header class="top"><span>Home › Matches › Match Issues › M-52055</span><span>Language: English ▾ &nbsp; · &nbsp; ops.chen ▾</span></header>
   <main class="main">
     <div class="page-head">
       <div><a href="#s1">‹ Back to issues</a><h3>Issue Details</h3><div class="sub">Check the evidence before deciding what happens to this match.</div></div>
-      <a class="btn">Refresh</a>
     </div>
 
     <div class="match-context">
@@ -316,11 +308,10 @@
 <h2 id="s5">畫面 5：待覆核</h2>
 
 <div lang="en" class="frame">
-  <header class="top"><span>Home › Matches › Issues › M-51950</span><span>Language: English ▾ &nbsp; · &nbsp; ops.chen ▾</span></header>
+  <header class="top"><span>Home › Matches › Match Issues › M-51950</span><span>Language: English ▾ &nbsp; · &nbsp; ops.chen ▾</span></header>
   <main class="main">
     <div class="page-head">
       <div><a href="#s1">‹ Back to issues</a><h3>Issue Details</h3><div class="sub">Approve or reject a proposed decision.</div></div>
-      <a class="btn">Refresh</a>
     </div>
 
     <div class="match-context">

@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>單場賽果問題 wireframe</title>
+<link rel="stylesheet" href="../wireframe.css">
+</head>
+<body>
+<div class="doc">
+
+<h1>單場賽果問題（Result Issues）</h1>
+<p class="meta"><b>日期</b>：2026-11-21 · <b>選單</b>：Matches › Result Issues · <b>對應 PRD</b>：<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/03-sources-and-connectors.md">03 資料來源</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/04-event-data-and-mapping.md">04 賽事資料與對應</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/07-settlement-and-payout.md">07 結算與派彩</a> · <a href="../index.html">畫面索引</a></p>
+<nav class="jump" aria-label="本頁段落"><a href="#features">功能清單</a><span>畫面</span><a href="#s1">1 問題佇列</a><a href="#s2">2 賽果矛盾</a><a href="#s3">3 穩定後的更正</a><a href="#s4">4 待覆核</a><a href="#s5">5 腰斬</a><a href="#s6">6 來源不足</a><a href="#s7">7 沒有賽果</a><a href="#s8">8 無符合條件的案件</a><a href="#s9">9 略過問題</a></nav>
+
+<table class="doc-t">
+  <tr><th>服務的工作</th><td>Ops 處理系統無法自行穩定或不能自行更改的單場賽果：來源之間的最終值矛盾、穩定後來源報出不同的值、比賽中來源減少而無法穩定、時段結束後沒有來源報出賽果，以及腰斬賽事的逐時段確認；並由另一人覆核會重新結算或退款的裁定與人工更新。</td></tr>
+  <tr><th>不在本頁</th><td><ul class="tight">
+    <li>跨場賽果、單場矩陣與逐筆來源回報：<a href="results.html">單場賽果</a>、<a href="match-result.html">單場賽果明細</a>（R04-13～14）。滾球比分不穩定只暫停盤口，不交人工（R04-14）。</li>
+    <li>人工更新賽果的輸入：<a href="match-result.html#s4">單場賽果明細</a>；需覆核的更新在本頁覆核。InSports 自己的結算錯誤也由此更正，不受 72 小時限制（R07-20）。</li>
+    <li>取消、是否腰斬與狀態未確認：<a href="issues.html">賽事問題</a>（R04-12、R04-23）。</li>
+    <li>冠軍盤的官方結果：<a href="../outrights/results.html">冠軍盤賽果</a>（R04-18）。外部評定與內部評定的矛盾：評定頁面（R07-01）。</li>
+    <li>派彩金額、錢包調整與人工作廢注單：注單作業（R07-17、R07-21～24）。本頁只列出裁定影響的已結算注單數。</li>
+    <li>來源角色、資料啟停與穩定參數：<a href="../settings/provider-settings/data-usage.html">來源設定</a>（R04-02、R04-14、R04-16）。</li>
+  </ul></td></tr>
+</table>
+
+<p class="disclaimer">本頁是需求示意，用來說明畫面要提供哪些資訊與操作，不約束版面、元件或資料模型（見 <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/README.md#prd-與-spec-的分工">PRD 與 SPEC 的分工</a>）。名稱、識別、時間與數字都是範例；各畫面可呈現同一筆資料在不同時間的快照。畫面只畫主內容區，側邊主選單見<a href="../layout.html">共用版面</a>。所有時間皆為 UTC。</p>
+
+<!-- ============================================================ -->
+<h2 id="features">功能清單</h2>
+<table class="doc-t">
+  <tr><th>#</th><th>功能</th><th>對應規則</th><th>畫面</th></tr>
+  <tr><td>1</td><td>依問題類型列出交人工的賽果並顯示各類數量，依處理進度分頁，可依運動篩選及搜尋，每列以 Review 進入案件畫面</td><td>R04-14～15、R04-19、R04-23</td><td><a href="#s1">畫面 1</a>、<a href="#s8">畫面 8</a></td></tr>
+  <tr><td>2</td><td>每列顯示賽事、問題類型與受影響的賽果、目前的統一值與穩定狀態、處理進度與已等待時間</td><td>R04-13～15、R04-19</td><td><a href="#s1">畫面 1</a></td></tr>
+  <tr><td>3</td><td>逐來源比對回報的比分、事件與收到時間</td><td>R03-08、R04-14</td><td><a href="#s2">畫面 2</a>、<a href="#s3">畫面 3</a>、<a href="#s6">畫面 6</a>、<a href="#s7">畫面 7</a></td></tr>
+  <tr><td>4</td><td>賽果矛盾、比賽中來源不足與沒有賽果：依證據指定賽果；不採多數決，不降低穩定要求</td><td>R04-14、R04-19</td><td><a href="#s2">畫面 2</a>、<a href="#s6">畫面 6</a>、<a href="#s7">畫面 7</a></td></tr>
+  <tr><td>5</td><td>穩定後更正的裁定：維持原賽果、指定賽果、賽果無效；超過 72 小時只能維持原賽果</td><td>R04-15；R07-20</td><td><a href="#s3">畫面 3</a></td></tr>
+  <tr><td>6</td><td>腰斬賽事逐時段確認已完成時段的賽果</td><td>R04-14、R04-23；R07-16</td><td><a href="#s5">畫面 5</a></td></tr>
+  <tr><td>7</td><td>會重新結算或退款的裁定與人工更新，由提案者以外的另一人核准或駁回後生效</td><td>R04-19；R07-13、R07-19</td><td><a href="#s1-approval">畫面 1</a>、<a href="#s3">畫面 3</a>、<a href="#s4">畫面 4</a></td></tr>
+  <tr><td>8</td><td>每項裁定與覆核記錄人員、時間與依據，列在比分歷程的 Log，不提供撤銷</td><td>R04-15、R04-19；非功能需求「稽核軌跡」</td><td><a href="#s3">畫面 3</a>、<a href="#s4">畫面 4</a></td></tr>
+  <tr><td>9</td><td>從佇列或案件畫面略過問題：同一賽果不再偵測為同一類問題，略過的問題可在 Dismissed 頁籤查閱</td><td>—</td><td><a href="#s1">畫面 1</a>、<a href="#s2">畫面 2</a>、<a href="#s9">畫面 9</a></td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="s1">畫面 1：問題佇列</h2>
+
+<h3 class="example" id="s1-decision">待裁定</h3>
+
+<div lang="en" class="frame">
+  <header class="top"><span>Home › Matches › Result Issues</span><span>Language: English ▾ &nbsp; · &nbsp; ops.chen ▾</span></header>
+  <main class="main">
+    <div class="page-head">
+      <div><h3>Result Issues</h3><div class="sub">Results the system cannot make stable or change on its own</div></div>
+    </div>
+
+    <div class="tiles">
+      <div class="tile sel"><b>All types</b> <span class="n">1</span><div class="l2">7 open</div></div>
+      <div class="tile"><b>Conflicting results</b><div class="l2">1 open · Sources report different final values</div></div>
+      <div class="tile"><b>Correction after stable</b><div class="l2">2 open · A source reports a different value after the result became stable</div></div>
+      <div class="tile"><b>Not enough sources</b><div class="l2">1 open · Sources dropped during play</div></div>
+      <div class="tile"><b>No result</b><div class="l2">1 open · No source reported a final value after the period ended</div></div>
+      <div class="tile"><b>Abandoned match</b><div class="l2">1 open · Completed periods are confirmed manually</div></div>
+      <div class="tile"><b>Manual update</b><div class="l2">1 open · Entered on Match Result, changes settled tickets</div></div>
+    </div>
+
+    <div class="tabs"><span class="on">Needs decision (6) <span class="n">2</span></span><span><a href="#s1-approval">Awaiting approval (1)</a></span><span>Resolved (41)</span><span>Dismissed (3)</span><span>All (51)</span></div>
+    <div class="filters">
+      <div class="f"><label>Sport</label><span class="box caret">All sports</span></div>
+      <div class="f"><label>Search</label><span class="box wide">Match ID, team or tournament</span></div>
+      <a class="btn">Clear filters</a>
+    </div>
+
+    <table class="grid queue">
+      <thead><tr><th>Match</th><th>What happened <span class="n">3</span></th><th>Current result <span class="n">4</span></th><th>Review progress <span class="n">5</span></th><th>Action <span class="n">6</span></th></tr></thead>
+      <tbody>
+        <tr><td><b>Melbourne City vs Sydney FC</b><div class="l2">M-260402 · Soccer · A-League</div><div class="l2">Kickoff 2026-11-12 17:00</div></td><td><span class="chip">Conflicting results</span><div><b>Goal · 2nd Half: 1:1 vs 1:2</b></div><div class="l2">Saba and RunningBall report 1:1; Sofascore reports 1:2.</div></td><td><span class="chip">Not stable</span><div class="l2">Goal · Regular Time also waits</div></td><td><span class="chip">Needs decision</span><div><b>Waiting 14h</b></div><div class="l2">Entered 2026-11-12 19:32</div></td><td><a class="btn pri" href="#s2">Review</a> <a class="btn" href="#s9">Dismiss</a></td></tr>
+        <tr><td><b>Bangkok United vs Port FC</b><div class="l2">M-260403 · Soccer · Thai League 1</div><div class="l2">Kickoff 2026-11-12 17:00</div></td><td><span class="chip">Correction after stable</span><div><b>Goal · 2nd Half: Saba now reports 1:2</b></div><div class="l2">Stable at 1:1 since 11-12 19:00.</div></td><td><b>1:1</b> <span class="chip">Stable</span><div class="l2">Settled tickets 24</div></td><td><span class="chip">Needs decision</span><div><b>Waiting 14h</b></div><div class="l2">Entered 2026-11-12 19:06</div></td><td><a class="btn pri" href="#s3">Review</a> <a class="btn" href="#s9">Dismiss</a></td></tr>
+        <tr><td><b>Chonburi FC vs Ratchaburi FC</b><div class="l2">M-260414 · Soccer · Thai League 1</div><div class="l2">Kickoff 2026-11-12 18:00</div></td><td><span class="chip">Not enough sources</span><div><b>Goal · 2nd Half: only Saba reports a final value</b></div><div class="l2">RunningBall and Sofascore stopped during play.</div></td><td><span class="chip">Not stable</span></td><td><span class="chip">Needs decision</span><div><b>Waiting 13h</b></div><div class="l2">Entered 2026-11-12 20:05</div></td><td><a class="btn pri" href="#s6">Review</a> <a class="btn" href="#s9">Dismiss</a></td></tr>
+        <tr><td><b>Kawasaki Frontale vs Urawa Red Diamonds</b><div class="l2">M-260413 · Soccer · J1 League</div><div class="l2">Kickoff 2026-11-12 18:00</div></td><td><span class="chip">No result</span><div><b>Corner · Regular Time: no final value</b></div><div class="l2">The match ended at 19:58; no source reported the corner result.</div></td><td><span class="chip">Not stable</span><div class="l2">Last stable live score 6:4</div></td><td><span class="chip">Needs decision</span><div><b>Waiting 13h</b></div><div class="l2">Entered 2026-11-12 20:28</div></td><td><a class="btn pri" href="#s7">Review</a> <a class="btn" href="#s9">Dismiss</a></td></tr>
+        <tr><td><b>Nagoya Grampus vs Kyoto Sanga</b><div class="l2">M-260405 · Soccer · J1 League</div><div class="l2">Kickoff 2026-11-12 18:00</div></td><td><span class="chip">Abandoned match</span><div><b>Abandoned during the 2nd half</b></div><div class="l2">The 1st half was completed.</div></td><td><span class="chip">Not stable</span><div class="l2">7 required results</div></td><td><span class="chip">Needs decision</span><div><b>Waiting 13h</b></div><div class="l2">Entered 2026-11-12 20:10</div></td><td><a class="btn pri" href="#s5">Review</a> <a class="btn" href="#s9">Dismiss</a></td></tr>
+        <tr><td><b>Muangthong United vs BG Pathum United</b><div class="l2">M-260415 · Soccer · Thai League 1</div><div class="l2">Kickoff 2026-11-09 17:00</div></td><td><span class="chip">Correction after stable</span><div><b>Goal · Regular Time: Saba now reports 2:2</b></div><div class="l2">Received after the 72-hour cutoff.</div></td><td><b>2:1</b> <span class="chip">Stable</span><div class="l2">Settled tickets 58</div></td><td><span class="chip">Needs decision</span><div><b>Waiting 30m</b></div><div class="l2">Entered 2026-11-13 09:00</div></td><td><a class="btn pri" href="#s3-cutoff">Review</a> <a class="btn" href="#s9">Dismiss</a></td></tr>
+      </tbody>
+    </table>
+    <div class="pager"><span>Showing 1–6 of 6</span><span>‹ 1 ›</span></div>
+  </main>
+</div>
+
+<ol class="notes">
+  <li><span class="n">1</span><span>問題類型與各類未結案數量；一場比賽可有多筆案件，每筆對應一項賽果。
+    <ul class="tight">
+      <li><b>Conflicting results</b>（賽果矛盾）：算數的來源對同一時段報出不同的最終值，持續一段時間後交人工。統一值不採多數決，維持不穩定（R04-14、R04-19）。</li>
+      <li><b>Correction after stable</b>（穩定後的更正）：賽果穩定後，任一來源報出不同的值，例如 VAR 改判或來源更正。穩定值與已完成的結算不變，交人工重新評估（R04-15）。</li>
+      <li><b>Not enough sources</b>（來源不足）：開賽時來源足夠，比賽中減少到無法穩定（R04-14）。</li>
+      <li><b>No result</b>（沒有賽果）：時段結束後經過一定時間，仍沒有算數的來源報出該計分項目的時段結束值，例如只有滾球比分、沒有任何來源報出角球的最終值。滾球比分是證據，但沒有時段結束證據時不會穩定（R04-14、R04-19）。</li>
+      <li><b>Abandoned match</b>（腰斬）：在<a href="issues.html">賽事問題</a>確認腰斬後，各時段賽果一律人工確認，不自動穩定（R04-14、R04-23）。</li>
+      <li><b>Manual update</b>（人工更新）：Ops 在<a href="match-result.html#s4">單場賽果明細</a>更新賽果，會改變已結算注單時送到本頁，只出現在 Awaiting approval（R04-19；R07-19）。</li>
+    </ul>
+  </span></li>
+  <li><span class="n">2</span><span>處理進度頁籤：Needs decision 是尚待裁定的案件；Awaiting approval 是已送出、等另一人覆核的裁定與人工更新（畫面 4）；Resolved 是已生效；Dismissed 是 Ops 略過的問題（畫面 9），可在此查閱；All 為全部。篩選適用所有頁籤；搜尋賽事編號、隊伍與競賽名稱（R04-15、R04-19）。</span></li>
+  <li><span class="n">3</span><span>問題類型與受影響的賽果，以「計分項目 · 時段」表示，並簡述來源各報了什麼（R04-13～15）。</span></li>
+  <li><span class="n">4</span><span>目前的統一值與穩定狀態；矛盾、來源不足、沒有賽果與腰斬沒有穩定值。穩定後的更正列出依目前穩定值已結算的注單數，裁定改變結果時這些注單會重新結算（R04-14～15；R07-19）。</span></li>
+  <li><span class="n">5</span><span>處理進度、已等待時間（從進入佇列起算）與進入佇列的時間（R04-19）。</span></li>
+  <li><span class="n">6</span><span>Review 進入案件畫面；Dismiss 開啟略過確認視窗（畫面 9），案件畫面的頁首也有同一個按鈕。Awaiting approval 的列以核准或駁回處理，不提供略過。</span></li>
+</ol>
+
+<h3 class="example" id="s1-approval">待覆核</h3>
+<div lang="en" class="frame">
+  <header class="top"><span>Home › Matches › Result Issues</span><span>Language: English ▾ &nbsp; · &nbsp; ops.chen ▾</span></header>
+  <main class="main">
+    <div class="page-head">
+      <div><h3>Result Issues</h3><div class="sub">Results the system cannot make stable or change on its own</div></div>
+    </div>
+
+    <div class="tiles">
+      <div class="tile sel"><b>All types</b><div class="l2">8 open</div></div>
+      <div class="tile"><b>Conflicting results</b><div class="l2">2 open · Sources report different final values</div></div>
+      <div class="tile"><b>Correction after stable</b><div class="l2">2 open · A source reports a different value after the result became stable</div></div>
+      <div class="tile"><b>Not enough sources</b><div class="l2">1 open · Sources dropped during play</div></div>
+      <div class="tile"><b>No result</b><div class="l2">1 open · No source reported a final value after the period ended</div></div>
+      <div class="tile"><b>Abandoned match</b><div class="l2">1 open · Completed periods are confirmed manually</div></div>
+      <div class="tile"><b>Manual update</b><div class="l2">1 open · Entered on Match Result, changes settled tickets</div></div>
+    </div>
+
+    <div class="tabs"><span><a href="#s1">Needs decision (6)</a></span><span class="on">Awaiting approval (2)</span><span>Resolved (41)</span><span>Dismissed (3)</span><span>All (52)</span></div>
+    <div class="filters">
+      <div class="f"><label>Sport</label><span class="box caret">All sports</span></div>
+      <div class="f"><label>Search</label><span class="box wide">Match ID, team or tournament</span></div>
+      <a class="btn">Clear filters</a>
+    </div>
+
+    <table class="grid queue">
+      <thead><tr><th>Match</th><th>What happened</th><th>Current result <span class="n">1</span></th><th>Review progress</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td><b>Johor Darul Ta'zim vs Selangor</b><div class="l2">M-260409 · Soccer · Malaysia Super League</div><div class="l2">Kickoff 2026-11-12 17:30</div></td><td><span class="chip">Conflicting results</span><div><b>Goal · 2nd Half: 2:1 vs 2:2</b></div><div class="l2">Saba and BetGenius report 2:1; RunningBall reports 2:2.</div></td><td><span class="chip">Not stable</span><div class="l2">Proposed 2:1 · 9 settled tickets affected</div></td><td><span class="chip">Awaiting approval</span><div><b>Waiting 40m</b></div><div class="l2">Submitted by ops.chen 2026-11-13 08:50</div></td><td><a class="btn pri" href="#s4">Review</a></td></tr>
+        <tr><td><b>Pohang Steelers vs Gamba Osaka</b><div class="l2">M-260401 · Soccer · AFC Champions League Elite</div><div class="l2">Kickoff 2026-11-12 18:00</div></td><td><span class="chip">Manual update</span><div><b>Goal · 2nd Half: 1:1 → 1:2</b></div><div class="l2">Entered on Match Result.</div></td><td><b>1:1</b> <span class="chip">Stable</span><div class="l2">Proposed 1:2 · 31 settled tickets affected</div></td><td><span class="chip">Awaiting approval</span><div><b>Waiting 17m</b></div><div class="l2">Submitted by ops.user 2026-11-13 09:12</div></td><td><a class="btn pri" href="#s4">Review</a></td></tr>
+      </tbody>
+    </table>
+    <div class="pager"><span>Showing 1–2 of 2</span><span>‹ 1 ›</span></div>
+  </main>
+</div>
+
+<ol class="notes">
+  <li><span class="n">1</span><span>案件裁定與人工更新送出覆核後列在 Awaiting approval，保留原本的問題類型；Current result 仍是原統一值，下方列出提案值與受影響的已結算注單數。本例的賽果矛盾在尚未穩定時已有 9 張提前結算的注單，所以指定賽果也須覆核（R04-19；R07-13、R07-19）。</span></li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="s2">畫面 2：賽果矛盾</h2>
+
+<div lang="en" class="frame">
+  <header class="top"><span>Home › Matches › Result Issues › M-260402</span><span>Language: English ▾ &nbsp; · &nbsp; ops.chen ▾</span></header>
+  <main class="main">
+    <div class="page-head">
+      <div><a href="#s1">‹ Back to issues</a><h3>Issue Details</h3><div class="sub">Check the evidence before deciding the result.</div></div>
+      <div><a class="btn" href="#s9">Dismiss</a> <span class="n">4</span></div>
+    </div>
+
+    <div class="match-context">
+      <div><b>M-260402 · Melbourne City vs Sydney FC</b><div class="l2">Soccer · A-League</div></div>
+      <div><b>Kickoff 2026-11-12 17:00</b><div class="l2">Entered issues 2026-11-12 19:32</div></div>
+      <div><span class="chip">Conflicting results</span><span class="chip">Needs decision</span></div>
+    </div>
+    <div class="bar"><div><a class="btn" href="match-detail.html#s1">Match Detail</a><a class="btn" href="match-result.html#s2-conflict">Match Result</a></div></div>
+
+    <div class="panel">
+      <div class="ph">What happened <span class="n">1</span></div>
+      <div class="pb"><p><b>Goal · 2nd Half: the final values disagree.</b> Saba and RunningBall report 1:1. Sofascore reports 1:2. Goal · Regular Time waits for this result.</p></div>
+    </div>
+
+    <div class="panel">
+      <div class="ph">Provider evidence</div>
+      <div class="pb">
+        <table class="grid">
+          <thead><tr><th>Provider</th><th>Score</th><th>Event</th><th>Received</th></tr></thead>
+          <tbody>
+            <tr><td>Saba</td><td>1 : 1</td><td>Result reported</td><td>11-12 19:02:06</td></tr>
+            <tr><td>RunningBall</td><td>1 : 1</td><td>Period end reported</td><td>11-12 19:02:08</td></tr>
+            <tr><td>Sofascore</td><td>1 : 2</td><td>Result reported</td><td>11-12 19:02:10</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph">Set the result <span class="n">2</span></div>
+      <div class="pb">
+        <div class="form"><div class="f"><label>Melbourne City</label><input type="number" min="0" value="1"></div><div class="f"><label>Sydney FC</label><input type="number" min="0" value="1"></div></div>
+        <div class="l2">Goal · Regular Time becomes 2:1 (1st Half 1:0 + 2nd Half 1:1). Settled tickets affected: 0. <span class="n">3</span></div>
+        <div class="f"><label>Reason / supporting evidence (required)</label><textarea rows="2">Official match report confirms the second-half score as 1:1.</textarea></div>
+        <div class="savebar wide"><span>Takes effect when recorded.</span><div><button class="btn pri" type="button">Set result</button></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<ol class="notes">
+  <li><span class="n">1</span><span>兩個來源報 1:1、一個報 1:2，仍是矛盾，不採多數決，也不以建立者優先；統一下半場維持不穩定，已穩定的上半場不受影響（R04-14）。</span></li>
+  <li><span class="n">2</span><span>Ops 依證據輸入主客計分，可以是任何來源都沒報過的值，依據必填。此時賽果尚未穩定，已結算的注單只會來自提前結算（R07-13）；有受影響的注單時，按鈕改為 Submit for review，案件移到 Awaiting approval，由另一人在畫面 4 覆核（R04-19；R07-19）。尚未處理時案件留在 Needs decision；之後的來源回報讓賽果穩定時，案件自動結案（R04-14）。</span></li>
+  <li><span class="n">3</span><span>先列出由此賽果組成的合計會變成什麼，以及受影響的已結算注單數；本例為 0，一人即可生效（R04-13、R04-19）。</span></li>
+  <li><span class="n">4</span><span>略過本問題，見畫面 9。</span></li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="s3">畫面 3：穩定後的更正</h2>
+
+<h3 class="example" id="s3-decision">重新評估</h3>
+<div lang="en" class="frame">
+  <header class="top"><span>Home › Matches › Result Issues › M-260403</span><span>Language: English ▾ &nbsp; · &nbsp; ops.chen ▾</span></header>
+  <main class="main">
+    <div class="page-head">
+      <div><a href="#s1">‹ Back to issues</a><h3>Issue Details</h3><div class="sub">Check the evidence before deciding the result.</div></div>
+      <div><a class="btn" href="#s9">Dismiss</a></div>
+    </div>
+
+    <div class="match-context">
+      <div><b>M-260403 · Bangkok United vs Port FC</b><div class="l2">Soccer · Thai League 1</div></div>
+      <div><b>Kickoff 2026-11-12 17:00</b><div class="l2">Entered issues 2026-11-12 19:06</div></div>
+      <div><span class="chip">Correction after stable</span><span class="chip">Needs decision</span></div>
+    </div>
+    <div class="bar"><div><a class="btn" href="match-detail.html#s1">Match Detail</a><a class="btn" href="match-result.html#s2-correction">Match Result</a></div></div>
+
+    <div class="panel">
+      <div class="ph">What happened <span class="n">1</span></div>
+      <div class="pb"><p><b>Goal · 2nd Half: Saba now reports 1:2.</b> The result has been stable at 1:1 since 11-12 19:00:10 and 24 tickets are settled on it. The stable value stays until a decision takes effect.</p></div>
+    </div>
+
+    <div class="panel">
+      <div class="ph">Provider evidence</div>
+      <div class="pb">
+        <table class="grid">
+          <thead><tr><th>Provider</th><th>Score</th><th>Event</th><th>Received</th></tr></thead>
+          <tbody>
+            <tr><td>Saba</td><td><b>1 : 2</b> <span class="chip">Changed</span><div class="l2">was 1 : 1</div></td><td>Result reported</td><td>11-12 19:06:10</td></tr>
+            <tr><td>RunningBall</td><td>1 : 1</td><td>Period end reported</td><td>11-12 19:00:06</td></tr>
+            <tr><td>BetGenius</td><td>1 : 1</td><td>Result reported</td><td>11-12 19:00:10</td></tr>
+            <tr><td>Sofascore</td><td>1 : 1</td><td>Result reported</td><td>11-12 19:00:08</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph">Choose a decision <span class="n">2</span></div>
+      <div class="pb">
+        <div><label><input type="radio" name="dec3"> <b>Keep original result</b></label><div class="l2">Goal · 2nd Half stays 1:1.</div></div>
+        <div><label><input type="radio" name="dec3" checked> <b>Set result</b></label> <span class="chip">Needs approval</span>
+          <div class="form"><div class="f"><label>Bangkok United</label><input type="number" min="0" value="1"></div><div class="f"><label>Port FC</label><input type="number" min="0" value="2"></div></div>
+          <div class="l2">Goal · Regular Time 2:1 → 2:2. Settled tickets affected: 24.</div>
+        </div>
+        <div><label><input type="radio" name="dec3"> <b>Result invalid</b></label> <span class="chip">Needs approval</span><div class="l2">Bets on this result are refunded.</div></div>
+        <div class="f"><label>Reason / supporting evidence (required)</label><textarea rows="2">Official match report confirms the corrected second-half score as 1:2.</textarea></div>
+        <div class="provider-warning mt-12">24 settled tickets are affected. The stable value stays 1:1 until another person approves. <span class="n">3</span></div>
+        <div class="savebar wide"><span>Submitted proposals take effect after another person approves.</span><div><button class="btn pri" type="button">Submit for review</button></div></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<ol class="notes">
+  <li><span class="n">1</span><span>穩定後任一來源報出不同的值即進入重新評估；穩定值與已完成的結算不變，系統不自動改值（R04-15）。</span></li>
+  <li><span class="n">2</span><span>三種裁定（R04-15）；尚未決定時案件留在 Needs decision。每項裁定記錄人員、時間與依據，列在<a href="results.html#s3-log">比分歷程</a>的 Log；不提供撤銷，要更正就以新裁定取代（R04-19；非功能需求「稽核軌跡」）：
+    <ul class="tight">
+      <li><b>Keep original result</b>（維持原賽果）：穩定值不變，不重新結算，一人即可。</li>
+      <li><b>Set result</b>（指定賽果）：穩定值改變時視為賽果更正，已結算注單重新結算；有受影響的已結算注單時須另一人覆核（R04-19；R07-19）。</li>
+      <li><b>Result invalid</b>（賽果無效）：依賴該賽果的投注項退款，須另一人覆核（R04-19；R07-15）。</li>
+    </ul>
+  </span></li>
+  <li><span class="n">3</span><span>送出後統一值維持原值；覆核通過才套用新值，受影響的注單重新結算（R04-19；R07-19）。</span></li>
+</ol>
+
+<h3 class="example" id="s3-cutoff">超過 72 小時</h3>
+<div lang="en" class="frame">
+  <header class="top"><span>Home › Matches › Result Issues › M-260415</span><span>Language: English ▾ &nbsp; · &nbsp; ops.chen ▾</span></header>
+  <main class="main">
+    <div class="page-head">
+      <div><a href="#s1">‹ Back to issues</a><h3>Issue Details</h3><div class="sub">Check the evidence before deciding the result.</div></div>
+      <div><a class="btn" href="#s9">Dismiss</a></div>
+    </div>
+
+    <div class="match-context">
+      <div><b>M-260415 · Muangthong United vs BG Pathum United</b><div class="l2">Soccer · Thai League 1</div></div>
+      <div><b>Kickoff 2026-11-09 17:00</b><div class="l2">Entered issues 2026-11-13 09:00</div></div>
+      <div><span class="chip">Correction after stable</span><span class="chip">Needs decision</span></div>
+    </div>
+    <div class="bar"><div><a class="btn" href="match-detail.html#s1">Match Detail</a><a class="btn" href="match-result.html">Match Result</a></div></div>
+
+    <div class="panel">
+      <div class="ph">What happened</div>
+      <div class="pb"><p><b>Goal · Regular Time: Saba now reports 2:2.</b> The result has been stable at 2:1 since 11-09 19:00 and 58 tickets are settled on it.</p></div>
+    </div>
+
+    <div class="panel">
+      <div class="ph">Keep the original result <span class="n">1</span></div>
+      <div class="pb">
+        <p>Received 2026-11-13 09:00, after the cutoff at 2026-11-12 17:00 (72 hours after kickoff). Goal · Regular Time stays 2:1.</p>
+        <div class="f"><label>Reason / supporting evidence (required)</label><textarea rows="2">Correction received after the 72-hour cutoff; original result retained.</textarea></div>
+        <div class="savebar wide"><span>Takes effect when recorded.</span><div><button class="btn pri" type="button">Keep original result</button></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<ol class="notes">
+  <li><span class="n">1</span><span>自原定開賽時間起 72 小時後，官方或來源的更動不再回滾與重新結算，重新評估只能裁定維持原賽果，所以只提供這一個操作；起點不因來源重送或案件進入時間重設（R07-20）。</span></li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="s4">畫面 4：待覆核</h2>
+
+<div lang="en" class="frame">
+  <header class="top"><span>Home › Matches › Result Issues › M-260401</span><span>Language: English ▾ &nbsp; · &nbsp; ops.lead ▾</span></header>
+  <main class="main">
+    <div class="page-head">
+      <div><a href="#s1">‹ Back to issues</a><h3>Issue Details</h3><div class="sub">Approve or reject a proposed change.</div></div>
+    </div>
+
+    <div class="match-context">
+      <div><b>M-260401 · Pohang Steelers vs Gamba Osaka</b><div class="l2">Soccer · AFC Champions League Elite</div></div>
+      <div><b>Kickoff 2026-11-12 18:00</b><div class="l2">Submitted 2026-11-13 09:12</div></div>
+      <div><span class="chip">Manual update</span><span class="chip">Awaiting approval</span></div>
+    </div>
+    <div class="bar"><div><a class="btn" href="match-detail.html#s1">Match Detail</a><a class="btn" href="match-result.html#s4-correction">Match Result</a></div></div>
+
+    <div class="panel">
+      <div class="ph">Proposed change <span class="n">1</span></div>
+      <div class="pb">
+        <table class="grid">
+          <thead><tr><th>Result</th><th>Current</th><th>Proposed</th></tr></thead>
+          <tbody>
+            <tr><td>Goal · 2nd Half</td><td>1:1 · Stable</td><td><b>1:2</b><div class="l2">Scoring sequence A, H, A</div></td></tr>
+            <tr><td>Goal · Regular Time</td><td>2:1 · Stable</td><td><b>2:2</b></td></tr>
+          </tbody>
+        </table>
+        <table class="grid">
+          <tbody>
+            <tr><td>Submitted by</td><td>ops.user · 2026-11-13 09:12:40 · from Match Result</td></tr>
+            <tr><td>Evidence</td><td>Official match report: Gamba Osaka scored again at 90+3, missed by all providers.</td></tr>
+            <tr><td>Settled tickets</td><td>31 affected</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph">Approval <span class="n">2</span></div>
+      <div class="pb">
+        <div class="f"><label>Approval note (required)</label><textarea rows="2" placeholder="Record what you checked."></textarea></div>
+        <div class="savebar wide"><span>Reviewer: ops.lead · The proposer cannot approve their own proposal.</span><div><button class="btn" type="button">Reject</button><button class="btn pri" type="button">Approve</button></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<ol class="notes">
+  <li><span class="n">1</span><span>案件裁定（畫面 2、3、5～7）與<a href="match-result.html#s4">單場賽果明細</a>的人工更新，凡會使已結算注單重新結算或退款的，都在此覆核。覆核前統一值維持原值（R04-19；R07-19）。</span></li>
+  <li><span class="n">2</span><span>覆核者必須是提案者以外的另一人；提案者開啟時兩個按鈕都停用。待覆核的提案沒有略過，以駁回處理。核准或駁回都記錄覆核者、時間與依據（R04-19；非功能需求「稽核軌跡」）。
+    <ul class="tight">
+      <li><b>Approve</b>（核准）：套用新值，受影響的注單依新評定重新結算，只動差額。</li>
+      <li><b>Reject</b>（駁回）：維持原值（R04-19）。</li>
+    </ul>
+  </span></li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="s5">畫面 5：腰斬</h2>
+
+<div lang="en" class="frame">
+  <header class="top"><span>Home › Matches › Result Issues › M-260405</span><span>Language: English ▾ &nbsp; · &nbsp; ops.chen ▾</span></header>
+  <main class="main">
+    <div class="page-head">
+      <div><a href="#s1">‹ Back to issues</a><h3>Issue Details</h3><div class="sub">Confirm the results of completed periods.</div></div>
+      <div><a class="btn" href="#s9">Dismiss</a></div>
+    </div>
+
+    <div class="match-context">
+      <div><b>M-260405 · Nagoya Grampus vs Kyoto Sanga</b><div class="l2">Soccer · J1 League</div></div>
+      <div><b>Kickoff 2026-11-12 18:00</b><div class="l2">Entered issues 2026-11-12 20:10</div></div>
+      <div><span class="chip">Abandoned match</span><span class="chip">Needs decision</span></div>
+    </div>
+    <div class="bar"><div><a class="btn" href="match-detail.html#s1">Match Detail</a><a class="btn" href="match-result.html#s2-abandoned">Match Result</a></div></div>
+
+    <div class="panel">
+      <div class="ph">What happened</div>
+      <div class="pb"><p><b>Abandoned during the 2nd half</b> · Abandonment confirmed in Match Issues on 11-12 20:10. The 1st half was completed.</p></div>
+    </div>
+
+    <div class="panel">
+      <div class="ph">Results to confirm <span class="n">1</span></div>
+      <div class="pb">
+        <table class="grid">
+          <thead><tr><th>Result</th><th>Period completed</th><th>Reported</th><th>Confirmed result</th></tr></thead>
+          <tbody>
+            <tr><td>Goal · 1st Half</td><td>Yes · period end reported</td><td>1 : 0 · Saba, RunningBall</td><td><div class="form"><div class="f"><input type="number" min="0" value="1"></div><div class="f"><input type="number" min="0" value="0"></div></div></td></tr>
+            <tr><td>Corner · 1st Half</td><td>Yes · period end reported</td><td>3 : 2 · RunningBall</td><td><div class="form"><div class="f"><input type="number" min="0" value="3"></div><div class="f"><input type="number" min="0" value="2"></div></div></td></tr>
+            <tr><td>Booking · 1st Half</td><td>Yes · period end reported</td><td>1 : 1 · Saba</td><td><div class="form"><div class="f"><input type="number" min="0" value="1"></div><div class="f"><input type="number" min="0" value="1"></div></div></td></tr>
+            <tr><td>Goal · 2nd Half</td><td>No</td><td>0 : 0 · live score</td><td class="l2">Incomplete <span class="n">2</span></td></tr>
+            <tr><td>Goal · Regular Time</td><td>No</td><td>1 : 0 · live score</td><td class="l2">Incomplete</td></tr>
+            <tr><td>Corner · Regular Time</td><td>No</td><td>4 : 3 · live score</td><td class="l2">Incomplete</td></tr>
+            <tr><td>Booking · Regular Time</td><td>No</td><td>1 : 2 · live score</td><td class="l2">Incomplete</td></tr>
+          </tbody>
+        </table>
+        <div class="f"><label>Reason / supporting evidence (required)</label><textarea rows="2">Referee report confirms the first half was completed: goals 1:0, corners 3:2, bookings 1:1.</textarea></div>
+        <div class="savebar wide"><span>Settled tickets affected: 0 · Takes effect when recorded.</span><div><button class="btn pri" type="button">Record confirmation</button></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<ol class="notes">
+  <li><span class="n">1</span><span>腰斬賽事不適用自動穩定：即使上半場兩個來源一致且有時段結束證據，也須人工確認（R04-14、R04-23）。會使已結算注單重新結算的確認，須另一人覆核（R04-19）。</span></li>
+  <li><span class="n">2</span><span>未完成的時段不輸入賽果，滾球比分不當作最終值；依賴這些時段的投注項依各運動規則處理，已確定的照常結算，其餘作廢（R04-13～14；R07-16）。</span></li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="s6">畫面 6：來源不足</h2>
+
+<div lang="en" class="frame">
+  <header class="top"><span>Home › Matches › Result Issues › M-260414</span><span>Language: English ▾ &nbsp; · &nbsp; ops.chen ▾</span></header>
+  <main class="main">
+    <div class="page-head">
+      <div><a href="#s1">‹ Back to issues</a><h3>Issue Details</h3><div class="sub">Check the evidence before deciding the result.</div></div>
+      <div><a class="btn" href="#s9">Dismiss</a></div>
+    </div>
+
+    <div class="match-context">
+      <div><b>M-260414 · Chonburi FC vs Ratchaburi FC</b><div class="l2">Soccer · Thai League 1</div></div>
+      <div><b>Kickoff 2026-11-12 18:00</b><div class="l2">Entered issues 2026-11-12 20:05</div></div>
+      <div><span class="chip">Not enough sources</span><span class="chip">Needs decision</span></div>
+    </div>
+    <div class="bar"><div><a class="btn" href="match-detail.html#s1">Match Detail</a><a class="btn" href="match-result.html">Match Result</a></div></div>
+
+    <div class="panel">
+      <div class="ph">What happened <span class="n">1</span></div>
+      <div class="pb"><p><b>Goal · 2nd Half: only Saba reports a final value.</b> RunningBall and Sofascore stopped during play, so the result cannot become stable.</p></div>
+    </div>
+
+    <div class="panel">
+      <div class="ph">Provider evidence</div>
+      <div class="pb">
+        <table class="grid">
+          <thead><tr><th>Provider</th><th>Data status</th><th>Score</th><th>Event</th><th>Received</th></tr></thead>
+          <tbody>
+            <tr><td>Saba</td><td>Normal</td><td>1 : 0</td><td>Result reported</td><td>11-12 19:55:12</td></tr>
+            <tr><td>RunningBall</td><td>Interrupted since 11-12 19:21</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>Sofascore</td><td>Interrupted since 11-12 19:30</td><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph">Set the result</div>
+      <div class="pb">
+        <div class="form"><div class="f"><label>Chonburi FC</label><input type="number" min="0" value="1"></div><div class="f"><label>Ratchaburi FC</label><input type="number" min="0" value="0"></div></div>
+        <div class="l2">Goal · Regular Time becomes 2:0 (1st Half 1:0 + 2nd Half 1:0). Settled tickets affected: 0.</div>
+        <div class="f"><label>Reason / supporting evidence (required)</label><textarea rows="2">Official match report confirms the second-half score as 1:0.</textarea></div>
+        <div class="savebar wide"><span>Takes effect when recorded.</span><div><button class="btn pri" type="button">Set result</button></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<ol class="notes">
+  <li><span class="n">1</span><span>開賽時來源足夠、比賽中減少而無法穩定時交人工；剩下的來源報出時段結束值，也不因來源變少而放寬穩定要求。裁定只決定這項賽果，不改穩定參數或來源設定；操作與畫面 2 相同（R04-14、R04-19）。</span></li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="s7">畫面 7：沒有賽果</h2>
+
+<div lang="en" class="frame">
+  <header class="top"><span>Home › Matches › Result Issues › M-260413</span><span>Language: English ▾ &nbsp; · &nbsp; ops.chen ▾</span></header>
+  <main class="main">
+    <div class="page-head">
+      <div><a href="#s1">‹ Back to issues</a><h3>Issue Details</h3><div class="sub">Check the evidence before deciding the result.</div></div>
+      <div><a class="btn" href="#s9">Dismiss</a></div>
+    </div>
+
+    <div class="match-context">
+      <div><b>M-260413 · Kawasaki Frontale vs Urawa Red Diamonds</b><div class="l2">Soccer · J1 League</div></div>
+      <div><b>Kickoff 2026-11-12 18:00</b><div class="l2">Entered issues 2026-11-12 20:28</div></div>
+      <div><span class="chip">No result</span><span class="chip">Needs decision</span></div>
+    </div>
+    <div class="bar"><div><a class="btn" href="match-detail.html#s1">Match Detail</a><a class="btn" href="match-result.html">Match Result</a></div></div>
+
+    <div class="panel">
+      <div class="ph">What happened <span class="n">1</span></div>
+      <div class="pb"><p><b>Corner · Regular Time: no source reported a final value.</b> The match ended at 19:58. The last stable live score is 6:4, but no source reported the corner count with the end of the period.</p></div>
+    </div>
+
+    <div class="panel">
+      <div class="ph">Provider evidence</div>
+      <div class="pb">
+        <table class="grid">
+          <thead><tr><th>Provider</th><th>Score</th><th>Event</th><th>Received</th></tr></thead>
+          <tbody>
+            <tr><td>RunningBall</td><td>6 : 4</td><td>Live score reported<div class="l2">Period end reported at 19:58 without a corner count</div></td><td>11-12 19:58:03</td></tr>
+            <tr><td>BetGenius</td><td>6 : 4</td><td>Live score reported</td><td>11-12 19:51:41</td></tr>
+            <tr><td>Saba</td><td>—</td><td>Result reported without a corner count</td><td>11-12 19:59:31</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph">Set the result <span class="n">2</span></div>
+      <div class="pb">
+        <div class="form"><div class="f"><label>Kawasaki Frontale</label><input type="number" min="0" value="7"></div><div class="f"><label>Urawa Red Diamonds</label><input type="number" min="0" value="4"></div></div>
+        <div class="l2">Settled tickets affected: 0.</div>
+        <div class="f"><label>Reason / supporting evidence (required)</label><textarea rows="2">Official match statistics: 7 corners to 4, including a corner at 90+4 after the last live update.</textarea></div>
+        <div class="savebar wide"><span>Takes effect when recorded.</span><div><button class="btn pri" type="button">Set result</button></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<ol class="notes">
+  <li><span class="n">1</span><span>時段結束須有明確證據：至少一個算數的來源報出時段結束與該計分項目的值。只報進球的結束事件、或只有滾球比分，都不能讓角球賽果穩定；系統也不以最後的滾球比分當作最終值。時段結束後經過一定時間仍是如此，就進入本佇列（R04-14、R04-19）。</span></li>
+  <li><span class="n">2</span><span>操作與畫面 2 相同。本例 Ops 依官方統計指定 7:4，與最後的滾球比分不同；沒有已結算注單受影響，一人即可生效，並結算依賴此賽果的注單（R04-19；R07-02）。</span></li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="s8">畫面 8：無符合條件的案件</h2>
+
+<div lang="en" class="frame">
+  <header class="top"><span>Home › Matches › Result Issues</span><span>Language: English ▾ &nbsp; · &nbsp; ops.chen ▾</span></header>
+  <main class="main">
+    <div class="page-head">
+      <div><h3>Result Issues</h3><div class="sub">Results the system cannot make stable or change on its own</div></div>
+    </div>
+
+    <div class="tiles">
+      <div class="tile sel"><b>All types</b><div class="l2">7 open</div></div>
+      <div class="tile"><b>Conflicting results</b><div class="l2">1 open</div></div>
+      <div class="tile"><b>Correction after stable</b><div class="l2">2 open</div></div>
+      <div class="tile"><b>Not enough sources</b><div class="l2">1 open</div></div>
+      <div class="tile"><b>No result</b><div class="l2">1 open</div></div>
+      <div class="tile"><b>Abandoned match</b><div class="l2">1 open</div></div>
+      <div class="tile"><b>Manual update</b><div class="l2">1 open</div></div>
+    </div>
+
+    <div class="tabs"><span class="on">Needs decision (0)</span><span>Awaiting approval (0)</span><span>Resolved (0)</span><span>Dismissed (0)</span><span>All (0)</span></div>
+    <div class="filters">
+      <div class="f"><label>Sport</label><span class="box caret">All sports</span></div>
+      <div class="f"><label>Search</label><span class="box wide">M-999999</span></div>
+      <a class="btn" href="#s1">Clear filters</a>
+    </div>
+
+    <table class="grid queue">
+      <thead><tr><th>Match</th><th>What happened</th><th>Current result</th><th>Review progress</th><th>Action</th></tr></thead>
+      <tbody><tr><td colspan="5"><div class="commentary-empty">No issues match these filters. <span class="n">1</span></div></td></tr></tbody>
+    </table>
+  </main>
+</div>
+
+<ol class="notes">
+  <li><span class="n">1</span><span>沒有符合篩選的案件，只表示本次查詢為空，不表示所有賽果都已穩定；問題類型的數量不受搜尋影響（R04-14、R04-19）。</span></li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="s9">畫面 9：略過問題</h2>
+
+<div lang="en" class="frame">
+  <div class="backdrop"><div class="modal">
+    <div class="mh"><div><div class="l2">DISMISS ISSUE · M-260402</div><div>Melbourne City vs Sydney FC</div></div><a href="#s2" aria-label="Close">×</a></div>
+    <div class="mb">
+      <p><span class="chip">Conflicting results</span> <b>Goal · 2nd Half</b> · Saba and RunningBall report 1:1; Sofascore reports 1:2.</p>
+      <div class="provider-warning">Goal · 2nd Half stays not stable and will not be detected as Conflicting results again. Bets that depend on it stay unsettled until the result becomes stable or is set manually. <span class="n">1</span></div>
+      <p class="hint">Unsettled tickets waiting for this result: 186 · Settled tickets affected: 0</p>
+      <div class="f"><label>Reason (required)</label><textarea rows="2">Sofascore feed for A-League is known to lag; waiting for the official report.</textarea></div>
+    </div>
+    <div class="mf"><a class="btn" href="#s2">Cancel</a><button class="btn pri" type="button">Dismiss issue</button> <span class="n">2</span></div>
+  </div></div>
+</div>
+
+<ol class="notes">
+  <li><span class="n">1</span><span>略過只結束這筆問題，不改統一值：賽果的穩定狀態照舊，之後的來源回報仍可讓它自動穩定，Ops 也仍可在<a href="match-result.html#s4">單場賽果明細</a>更新賽果。同一賽果之後不再偵測為同一類問題；列出仍在等待此賽果的未結算注單數，讓 Ops 知道略過的影響（R04-14；R07-02）。</span></li>
+  <li><span class="n">2</span><span>略過的理由必填，與操作者、時間一起記錄；略過後的問題移到 Dismissed 頁籤（R04-19；非功能需求「稽核軌跡」）。</span></li>
+</ol>
+
+</div>
+</body>
+</html>
