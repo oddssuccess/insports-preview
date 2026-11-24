@@ -178,6 +178,9 @@ a.btn.pri { color: #fff; }
 .match-context { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
                  gap: 12px; padding: 12px; margin: 12px 0; border: 1px solid var(--line); background: var(--fill); }
 
+/* 賽事明細：比賽摘要固定四欄：比賽資訊、比分與狀態、對應、發布 */
+.match-context.match-summary { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.2fr) auto; align-items: start; }
+
 /* 單場賽程：發布沿用資料使用的 ON／OFF 開關；受限賽事保留問題入口 */
 .publication-control { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .publication-control .provider-switch { padding: 0; border: 0; background: none; color: var(--off); font-size: 12px; }
