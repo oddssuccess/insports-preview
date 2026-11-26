@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>冠軍盤賠率 wireframe</title>
+<link rel="stylesheet" href="../wireframe.css"><link rel="stylesheet" href="../phase-4.css">
+<script defer src="outright-odds-filters.js"></script>
+</head>
+<body><div class="doc">
+<h1>冠軍盤賠率（Outrights › Odds）</h1>
+<p class="meta"><b>日期</b>：2026-11-26 · <b>選單</b>：Outrights › Odds · <b>對應 PRD</b>：<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/01-sports-and-markets-catalog.md">01 運動與玩法目錄</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/04-event-data-and-mapping.md">04 賽事資料與對應</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/05-odds-and-trading.md">05 賠率與操盤</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/09-risk-control.md">09 風險控管</a> · <a href="../index.html">畫面索引</a></p>
+<nav class="jump" aria-label="本頁段落"><a href="#features">功能清單</a><span>畫面</span><a href="#s1">1 統一報價清單</a></nav>
+<table class="doc-t">
+  <tr><th>服務的工作</th><td>依冠軍盤賽事查看每個玩法的統一報價、報價狀態與更新時間。</td></tr>
+  <tr><th>不在本頁</th><td><ul class="tight">
+    <li>各投注項統一報價的變更紀錄：<a href="outright-odds-history.html#s1">冠軍盤賠率歷史</a>。</li>
+    <li>各來源自己的冠軍盤賠率：<a href="../provider/outrights/odds.html">Provider › Outrights › Odds</a>。</li>
+    <li>冠軍盤賽事的開始日期與統一狀態：<a href="schedule.html">冠軍盤賽程</a>。</li>
+    <li>來源投注項的對應與排除：<a href="outright-mapping.html#s1">冠軍盤對應元件</a>（04 的 R04-18）。</li>
+    <li>名次與賽果的輸入、覆核：<a href="results.html">冠軍盤賽果</a>（04 的 R04-14）。</li>
+    <li>暫停與關閉的操作：05 的 R05-11；風控的處置：09 的 R09-16。</li>
+  </ul></td></tr>
+</table>
+
+<p class="disclaimer">本頁是需求示意，用來說明畫面要提供哪些資訊與操作，不約束版面、元件或資料模型（見 <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/README.md#prd-與-spec-的分工">PRD 與 SPEC 的分工</a>）。畫面中的名稱與數字都是範例，時間皆為 UTC。畫面只畫主內容區，側邊主選單見<a href="../layout.html">共用版面</a>。</p>
+
+<h2 id="features">功能清單</h2>
+<table class="doc-t"><tr><th>#</th><th>功能</th><th>對應規則</th><th>畫面</th></tr>
+<tr><td>1</td><td>依運動、報價狀態、競賽名稱或統一冠軍盤編號搜尋玩法</td><td>R01-12、R04-18</td><td><a href="#s1">畫面 1</a></td></tr>
+<tr><td>2</td><td>依冠軍盤賽事分組，每個玩法一列，列出各投注項的統一報價、報價狀態（開盤、暫停、關閉）與更新時間</td><td>R01-12、R04-18、R05-03、R05-11、R05-14</td><td><a href="#s1">畫面 1</a></td></tr>
+<tr><td>3</td><td>開啟單一冠軍盤賽事的賠率明細</td><td>R01-12、R04-18</td><td><a href="#s1">畫面 1</a></td></tr>
+<tr><td>4</td><td>標示價格上升或下降的投注項</td><td>—</td><td><a href="#s1">畫面 1</a></td></tr>
+</table>
+
+<h2 id="s1">畫面 1：統一報價清單</h2>
+<div lang="en" class="frame">
+<header class="top">
+  <nav aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../layout.html" title="Main menu">Outrights</a> <span aria-hidden="true">›</span> Odds</nav>
+  <span>Language: English ▾ · ops.user ▾</span>
+</header>
+<main class="main odds-workspace" data-outright-view="odds" data-group-a-status="open" data-group-b-status="suspended" data-default-offer="O-81001">
+<div class="page-head"><div><h3>Outright Odds</h3><div class="sub">Canonical outright odds</div></div>
+</div>
+<div class="filters odds-toolbar" data-outright-controls>
+  <div class="f"><label for="odds-0-sport">Sport</label><select class="box" id="odds-0-sport" data-sport><option>Soccer</option><option>Basketball</option><option>Tennis</option></select></div>
+  <div class="f"><label for="odds-0-status">Status</label><select class="box" id="odds-0-status" data-status><option value="">All statuses</option><option value="open">Open</option><option value="suspended">Suspended</option><option value="closed">Closed</option></select></div>
+
+  <div class="f"><label for="odds-0-q">Search <span class="n">1</span></label><input class="box" id="odds-0-q" data-search type="search" placeholder="Competition / outright ID…" value=""></div>
+  <button class="btn" type="button" data-clear>Clear Filter</button>
+</div>
+<div class="fixture-scroll" role="region" aria-label="Canonical outright prices" tabindex="0">
+<table class="grid odds-matrix" data-outright-board>
+  <colgroup><col><col><col><col></colgroup>
+  <thead>
+    <tr><th scope="col">Market <span class="n">3</span></th><th scope="col">Outcome / Odds <span class="n">4</span></th><th scope="col">Status</th><th scope="col">Updated</th></tr>
+  </thead>
+  <tbody data-tournament>
+    <tr class="result-band"><td colspan="4"><a href="outright-odds.html#s1">INTERNATIONAL CUP 2026 · GROUP A</a> · O-81001 · End <time datetime="2026-12-05">2026-12-05</time> <span class="n">2</span></td></tr>
+    <tr data-market-status="open" data-offer="O-81001">
+      <td><b>Group Winner</b></td>
+      <td><div class="odds-outcome-grid"><div class="odds-market-card"><div class="odds-quote"><b>Denmark</b><strong title="Direct contributors: Saba, Sbobet" data-price-movement="up">3.81 <span aria-label="Price increased">↑</span></strong> <span class="n">6</span></div></div><div class="odds-market-card"><div class="odds-quote"><b>Greece</b><strong title="Direct contributors: Saba, Sbobet">3.81</strong></div></div><div class="odds-market-card"><div class="odds-quote"><b>Poland</b><strong title="Direct contributors: Saba, Sbobet">3.81</strong></div></div><div class="odds-market-card"><div class="odds-quote"><b>Scotland</b><strong title="Direct contributors: Saba, Sbobet">3.81</strong></div></div></div></td>
+      <td><span class="odds-status">Open</span></td>
+      <td><time datetime="2026-11-30T13:21Z">2026-11-30 13:21</time></td>
+    </tr>
+    <tr data-market-status="open" data-offer="O-81001">
+      <td><b>Top 2</b></td>
+      <td><div class="odds-outcome-grid"><div class="odds-market-card"><div class="odds-quote"><b>Denmark</b><strong title="Direct contributors: Saba, Sbobet">1.90</strong></div></div><div class="odds-market-card"><div class="odds-quote"><b>Greece</b><strong title="Direct contributors: Saba, Sbobet">1.90</strong></div></div><div class="odds-market-card"><div class="odds-quote"><b>Poland</b><strong title="Direct contributors: Saba, Sbobet">1.90</strong></div></div><div class="odds-market-card"><div class="odds-quote"><b>Scotland</b><strong title="Direct contributors: Saba, Sbobet">1.90</strong></div></div></div></td>
+      <td><span class="odds-status">Open</span></td>
+      <td><time datetime="2026-11-30T13:21Z">2026-11-30 13:21</time></td>
+    </tr>
+  </tbody>
+  <tbody data-tournament>
+    <tr class="result-band"><td colspan="4"><a href="outright-odds.html#s2">INTERNATIONAL CUP 2026 · GROUP B</a> · O-81002 · End <time datetime="2026-12-06">2026-12-06</time></td></tr>
+    <tr data-market-status="suspended" data-offer="O-81002">
+      <td><b>Group Winner</b></td>
+      <td><div class="odds-outcome-grid"><div class="odds-market-card"><div class="odds-quote"><b>Japan</b><strong>—</strong></div></div><div class="odds-market-card"><div class="odds-quote"><b>Korea Republic</b><strong>—</strong></div></div></div></td>
+      <td><span class="odds-status">Suspended</span> <span class="n">5</span></td>
+      <td><time datetime="2026-11-30T12:40Z">2026-11-30 12:40</time></td>
+    </tr>
+  </tbody>
+  <tbody data-tournament>
+    <tr class="result-band"><td colspan="4"><a href="outright-odds.html#s1">ENGLISH PREMIER LEAGUE 2026/2027</a> · O-81010 · End <time datetime="2027-05-23">2027-05-23</time></td></tr>
+    <tr data-market-status="open" data-offer="O-81010">
+      <td><b>Winner</b></td>
+      <td><div class="odds-outcome-grid"><div class="odds-market-card"><div class="odds-quote"><b>Arsenal</b><strong title="Direct contributors: Saba, Sbobet" data-price-movement="down">3.00 <span aria-label="Price decreased">↓</span></strong></div></div><div class="odds-market-card"><div class="odds-quote"><b>Liverpool</b><strong title="Direct contributors: Saba, Sbobet">4.00</strong></div></div><div class="odds-market-card"><div class="odds-quote"><b>Manchester City</b><strong title="Direct contributors: Saba, Sbobet">5.00</strong></div></div><div class="odds-market-card"><div class="odds-quote"><b>Chelsea</b><strong title="Direct contributors: Saba, Sbobet">10.00</strong></div></div><div class="odds-market-card"><div class="odds-quote"><b>Newcastle United</b><strong title="Direct contributors: Saba, Sbobet">21.00</strong></div></div><div class="odds-market-card"><div class="odds-quote"><b>Aston Villa</b><strong title="Direct contributors: Saba, Sbobet">26.00</strong></div></div></div></td>
+      <td><span class="odds-status">Open</span></td>
+      <td><time datetime="2026-11-30T12:05Z">2026-11-30 12:05</time></td>
+    </tr>
+    <tr data-market-status="open" data-offer="O-81010">
+      <td><b>Top 4</b></td>
+      <td><div class="odds-outcome-grid"><div class="odds-market-card"><div class="odds-quote"><b>Arsenal</b><strong title="Direct contributors: Saba, Sbobet">1.14</strong></div></div><div class="odds-market-card"><div class="odds-quote"><b>Liverpool</b><strong title="Direct contributors: Saba, Sbobet">1.30</strong></div></div><div class="odds-market-card"><div class="odds-quote"><b>Manchester City</b><strong title="Direct contributors: Saba, Sbobet">1.36</strong></div></div><div class="odds-market-card"><div class="odds-quote"><b>Chelsea</b><strong title="Direct contributors: Saba, Sbobet">2.00</strong></div></div><div class="odds-market-card"><div class="odds-quote"><b>Newcastle United</b><strong title="Direct contributors: Saba, Sbobet">3.40</strong></div></div><div class="odds-market-card"><div class="odds-quote"><b>Aston Villa</b><strong title="Direct contributors: Saba, Sbobet">4.00</strong></div></div></div></td>
+      <td><span class="odds-status">Open</span></td>
+      <td><time datetime="2026-11-30T12:05Z">2026-11-30 12:05</time></td>
+    </tr>
+  </tbody>
+  <tbody data-tournament>
+    <tr class="result-band"><td colspan="4"><a href="outright-odds.html#s1">UEFA NATIONS LEAGUE 2026/2027 · LEAGUE B GROUP 4</a> · O-81020 · End <time datetime="2026-12-08">2026-12-08</time></td></tr>
+    <tr data-market-status="closed" data-offer="O-81020">
+      <td><b>Group Winner</b></td>
+      <td><div class="odds-outcome-grid"><div class="odds-market-card"><div class="odds-quote"><b>Sweden</b><strong>—</strong></div></div><div class="odds-market-card"><div class="odds-quote"><b>Bosnia-Herzegovina</b><strong>—</strong></div></div><div class="odds-market-card"><div class="odds-quote"><b>Slovakia</b><strong>—</strong></div></div><div class="odds-market-card"><div class="odds-quote"><b>Estonia</b><strong>—</strong></div></div></div></td>
+      <td><span class="odds-status">Closed</span></td>
+      <td><time datetime="2026-11-29T03:45Z">2026-11-29 03:45</time></td>
+    </tr>
+  </tbody>
+  <tbody data-outright-empty hidden>
+    <tr><td colspan="4"><div class="commentary-empty">No outright offers match these filters.
+      <div class="hint">Choose another sport, clear the filters, or review provider mappings.</div>
+      <div class="mt-12"><button class="btn" type="button" data-clear>Clear Filter</button> <a class="btn" href="outright-mapping.html#s1">Outright Mapping</a></div>
+    </div></td></tr>
+  </tbody>
+</table>
+</div></main></div>
+<ol class="notes">
+<li><span class="n">1</span><span>可依運動及玩法的報價狀態縮小範圍，再輸入競賽名稱或統一冠軍盤編號，例如 O-81001（R01-12、R04-18）。</span></li>
+<li><span class="n">2</span><span>依冠軍盤賽事分組。冠軍盤賽事以競賽加期間為一筆，例如 International Cup 2026 的 A 組是 O-81001、B 組是另一筆 O-81002；標題列出賽事名稱、統一冠軍盤編號與結束日期，點選開啟該賽事的<a href="outright-odds.html#s1">冠軍盤賠率明細</a>（R01-12、R04-18）。</span></li>
+<li><span class="n">3</span><span>組內每列是掛在該賽事上的一個玩法，例如 O-81001 的 Group Winner 與 Top 2，各玩法各自有參賽方名單。Top 2、Top 4 是前 N 名玩法的盤口線（R01-04、R01-12、R04-18）。</span></li>
+<li><span class="n">4</span><span>每格是一個投注項與統一報價，名單來自該玩法的參賽方名單。範例中，Saba 與 Sbobet 的 A 組四隊報價各自等比例去水後，Group Winner 每隊機率均為 25%，共識無水價 4.00 加上範例的 5% 水位後顯示 3.81；Top 2 每隊機率均為 50%，無水價 2.00 顯示 1.90（R01-13、R01-15、R05-08、R05-14、R05A-08、R05A-15）。</span></li>
+<li><span class="n">5</span><span>狀態是玩法的報價狀態，分為 Open、Suspended、Closed。暫停與關閉都不產生賠率、不接受新注單；暫停時玩家端仍保留該盤口但沒有賠率，關閉時不顯示。B 組的對應來源都關閉了整個冠軍盤，因此自動暫停；歐國聯 B 級第 4 組的玩法由操盤手關閉。兩者的投注項都保留、賠率留白，更新時間為狀態改變的時間。操盤手也可以手動暫停，風控的處置也可以暫停冠軍盤賽事。賽事的統一狀態與報價狀態分開判讀（R04-12、R05-11、R05-14、R09-16）。</span></li>
+<li><span class="n">6</span><span>↑、↓ 表示該投注項的統一報價與上一筆相比上升或下降，例如 A 組 Group Winner 的 Denmark 上升到 3.81、英超 Winner 的 Arsenal 下降到 3.00。價格沒有變動的不標示。</span></li>
+</ol>
+</div></body></html>

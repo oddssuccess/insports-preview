@@ -1,0 +1,114 @@
+/* 賠率頁的麵包屑、盤口格及價格走勢沿用共用線框樣式。 */
+.top nav a { color: inherit; text-decoration: none; }
+.top nav a:hover, .top nav a:focus-visible { text-decoration: underline; }
+
+.odds-workspace :is(select, button, input) { font-family: inherit; }
+.odds-workspace button.btn { line-height: inherit; }
+.odds-workspace :where(button.btn:enabled) { color: inherit; }
+.odds-workspace .box:is(select, input) { font-size: inherit; }
+.odds-workspace .box:is(select, input):enabled { color: inherit; }
+[data-odds-board] input.box.wide { width: 200px; }
+[data-odds-board] input.box.wide::placeholder { color: var(--ink); opacity: 1; }
+.odds-workspace .bar > div:has(> .f) { flex-wrap: wrap; }
+.odds-workspace .bar .f { flex-direction: row; align-items: center; gap: 6px; }
+.odds-workspace .bar .f label { margin-bottom: 0; }
+.odds-workspace :is(button:enabled, a.btn) { cursor: pointer; }
+.odds-workspace [type="checkbox"] { accent-color: var(--mark); }
+.odds-workspace .btn:disabled { color: var(--off); border-color: var(--line); }
+
+.odds-workspace .f, .odds-workspace .f .box { max-width: 100%; }
+.odds-workspace .fixture-scroll { border: 0; }
+.odds-workspace .page-head > div, .odds-workspace .result-nav { min-width: 0; }
+.odds-market-grid > .panel > .pb { overflow-x: auto; }
+.odds-market-grid table .odds-quote {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* 賠率歷史：固定圖高，使窄畫面及不同像素密度下的價格與時間刻度維持可讀。 */
+.odds-history-trend canvas { height: 140px; }
+.odds-history-trend figcaption { padding-block: 4px; }
+.odds-workspace table[data-odds-stage-log] { white-space: nowrap; }
+.odds-generation-dialog .mh { flex-wrap: wrap; }
+.odds-generation-dialog .mh .l2 { font-weight: 400; }
+.odds-generation-dialog .mh [data-close-detail] { padding: 2px 5px; }
+.odds-generation-dialog:modal { display: flex; flex-direction: column; overflow: hidden; }
+.odds-generation-dialog:modal > :is(.mh, .tabs) { flex: none; }
+.odds-generation-dialog:modal .mb { min-height: 0; overflow: auto; }
+.odds-generation-dialog [data-detail-panel] { overflow-x: auto; }
+.odds-generation-dialog table { width: 100%; font-variant-numeric: tabular-nums; }
+.odds-generation-dialog caption {
+  text-align: left; font-weight: 600; padding: 6px 8px;
+  border: 1px solid var(--line); border-bottom: 0;
+}
+.odds-generation-dialog table + table { margin-top: 12px; }
+.odds-generation-dialog th[scope="row"] { background: var(--paper); font-weight: 400; }
+.odds-generation-dialog table :is(th, td) { white-space: normal; overflow-wrap: normal; }
+.odds-generation-dialog th[scope="rowgroup"] { vertical-align: middle; background: var(--paper); }
+.odds-generation-dialog [data-selected-line] > tr > * { font-weight: 600; background: var(--fill); }
+.odds-generation-dialog [data-selected-line] th { border-left: 3px solid var(--mark); }
+.odds-generation-dialog [data-detail-panel] > p { margin: 6px 0 12px; }
+.odds-generation-dialog [data-detail-panel] > :last-child { margin-bottom: 0; }
+.odds-generation-dialog .btn:disabled { color: var(--off); border-color: var(--line); }
+.odds-generation-dialog [data-detail-panel] h4 {
+  margin: 16px 0 6px; font-size: 12px; font-weight: 600; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .04em;
+}
+.odds-generation-dialog [data-detail-panel] h4:first-child { margin-top: 0; }
+.odds-generation-dialog #panel-providers > table,
+.odds-generation-dialog [data-fit-markets],
+.odds-generation-dialog [data-line-calibration] { max-width: 47rem; }
+.odds-generation-dialog #panel-setting > :is(table, p) { max-width: 40rem; }
+.odds-generation-dialog [data-fit-model] { display: flex; flex-wrap: wrap; align-items: flex-start; margin-bottom: 12px; }
+.odds-generation-dialog [data-fit-model] table { width: auto; max-width: 100%; margin: 0; }
+.odds-generation-dialog [data-fit-model] thead th { white-space: normal; }
+.odds-generation-dialog [data-fit-context] { width: fit-content; }
+.odds-generation-dialog [data-fit-markets] table { table-layout: fixed; }
+.odds-generation-dialog [data-fit-markets] [data-consensus] { font-weight: 600; background: var(--fill); }
+
+@media (max-width: 720px) {
+  .odds-generation-dialog table.grid :is(td, th) { padding-inline: 5px; }
+  .odds-generation-dialog [data-fit-markets] table { table-layout: auto; }
+  .odds-generation-dialog :is([data-fit-model], [data-fit-markets]) { overflow-x: auto; }
+  .odds-generation-dialog #panel-providers > table :is(th, td),
+  .odds-generation-dialog [data-fit-markets] :is(th, td),
+  .odds-generation-dialog [data-fit-model] td:not(:last-child) { white-space: nowrap; }
+  .frame .top { height: auto; min-height: 44px; flex-wrap: wrap; align-content: center; gap: 0 12px; padding-block: 6px; }
+  /* 窄螢幕的段落跳轉列會換行，標題上方須預留三列連結的空間。 */
+  .doc > h2[id] { scroll-margin-top: 6.5rem; }
+  .odds-history-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 冠軍盤清單與歷史依事件或投注項並列價格。 */
+[data-outright-controls] > .f:has([data-offer-select]) { flex: 1 1 300px; }
+[data-outright-controls] > .f:has([data-search]) { flex: 1 1 230px; max-width: 460px; }
+[data-outright-controls] .f :is(select, input) { width: 100%; }
+[data-outright-view] td small { display: block; color: var(--muted); font-size: 12px; }
+.odds-workspace table.odds-matrix[data-outright-history] { min-width: 940px; table-layout: auto; }
+[data-outright-history] thead th:first-child { width: 155px; }
+[data-outright-history] thead th:last-child { width: 200px; }
+[data-outright-history] .odds-outcome-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+
+@media (max-width: 650px) {
+  [data-outright-controls] > .f { flex: 1 1 155px; }
+}
+
+/* 來源報價保留原生投注項及單筆回報狀態。 */
+[data-provider-market-group] > .odds-market-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+  margin: 0;
+}
+[data-provider-native-outright] { min-width: 660px; }
+[data-provider-history] { min-width: 780px; }
+[data-provider-history] td:last-child { max-width: 240px; overflow-wrap: anywhere; }
+[data-provider-history] details { margin-top: 4px; }
+[data-provider-history-outcomes] { display: flex; flex-wrap: wrap; gap: 4px; }
+[data-provider-history-outcomes] > span {
+  display: grid; gap: 2px; padding: 4px 7px; white-space: nowrap;
+}
+[data-provider-history-outcomes] small { color: var(--muted); font-size: 12px; }
+
+[data-match-market-toolbar] > .btn { margin-left: auto; }
+

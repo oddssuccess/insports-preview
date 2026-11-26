@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>來源單場賠率歷史 wireframe</title><link rel="stylesheet" href="../../wireframe.css">
+<link rel="stylesheet" href="../../phase-4.css"></head>
+<body><div class="doc">
+<h1>來源單場賠率歷史（Provider Match Odds History）</h1>
+<p class="meta"><b>日期</b>：2026-11-26 · <b>選單</b>：Provider › Matches › Odds History · <b>對應 PRD</b>：<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/03-sources-and-connectors.md">03 資料來源</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/04-event-data-and-mapping.md">04 對應</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/05-odds-and-trading.md">05 賠率</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/non-functional-requirements.md">非功能需求</a> · <a href="../../index.html">畫面索引</a></p>
+<nav class="jump" aria-label="本頁段落"><a href="#features">功能清單</a><span>畫面</span><a href="#s1">1 來源盤口歷史</a></nav>
+<table class="doc-t">
+  <tr><th>服務的工作</th><td>選擇來源與盤口線，查看該來源歷次報價的時間、比分、水位與狀態。</td></tr>
+  <tr><th>不在本頁</th><td><ul class="tight">
+    <li>該來源本場目前的各玩法報價：<a href="match-odds.html">來源單場賠率明細</a>。</li>
+    <li>InSports 統一價格的變更與產價依據：<a href="../../matches/match-odds-history.html">單場賠率歷史</a>。</li>
+  </ul></td></tr>
+</table>
+
+<p class="disclaimer">本頁是需求示意，用來說明畫面要提供哪些資訊與操作，不約束版面、元件或資料模型（見 <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/README.md#prd-與-spec-的分工">PRD 與 SPEC 的分工</a>）。畫面中的名稱與數字都是範例，時間皆為 UTC。畫面只畫主內容區，側邊主選單見<a href="../../layout.html">共用版面</a>。</p>
+
+<h2 id="features">功能清單</h2>
+<table class="doc-t">
+<thead><tr><th>#</th><th>功能</th><th>對應規則</th><th>畫面</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>選擇來源，搜尋並切換場次，依玩法與盤口線逐筆查看該來源的報價。</td><td>R03-01、R03-08、R04-11</td><td><a href="#s1">畫面 1</a></td></tr>
+<tr><td>2</td><td>查看每筆報價的時間差、比分、來源水位與狀態。</td><td>R03-08、R05-08、R05-12</td><td><a href="#s1">畫面 1</a></td></tr>
+</tbody>
+</table>
+
+<h2 id="s1">畫面 1：來源盤口歷史</h2>
+<div lang="en" class="frame">
+<header class="top">
+  <nav aria-label="Breadcrumb"><a href="../../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../../layout.html" title="Main menu">Provider</a> <span aria-hidden="true">›</span> Matches <span aria-hidden="true">›</span> Odds History</nav>
+  <span>Language: English ▾ · ops.user ▾</span>
+</header>
+<main class="main odds-workspace">
+  <div class="page-head">
+    <div><h3>Provider — Match Odds History</h3><div class="sub">Per-change source odds timeline</div></div>
+  </div>
+  <div class="match-context match-summary">
+    <div>
+      <div class="l2" data-history-tournament>AFC CHAMPIONS LEAGUE ELITE · 50213</div>
+      <b data-history-teams>Pohang Steelers vs Gamba Osaka</b>
+      <div class="l2" data-history-competitors>Home · 310552 &nbsp; / &nbsp; Away · 120987</div>
+      <div class="l2"><span data-history-fixture>SB-270101</span> · <time datetime="2026-11-30T18:00Z">2026-11-30 18:00</time></div>
+    </div>
+    <div>Not started</div>
+  </div>
+  <div class="filters odds-toolbar">
+    <div class="f"><label for="history-provider">Provider <span class="n">1</span></label><select class="box" id="history-provider" data-history-provider><option value="saba" selected>Saba</option><option value="sbobet">Sbobet</option><option value="pinnacle">Pinnacle</option></select></div>
+    <div class="f"><label for="history-match">Match <span class="n">2</span></label><input class="box" id="history-match" type="search" list="history-match-options" placeholder="Team / provider match ID…" /></div>
+    <div class="f"><label>Market Type <span class="n">3</span></label><span class="box caret">Handicap</span></div>
+    <div class="f"><label>Odds format</label><span class="box caret">Malay</span></div>
+    <span class="btn">Refresh</span>
+  </div>
+  <datalist id="history-match-options">
+    <option data-history-match-option value="Pohang Steelers vs Gamba Osaka · SB-270101"></option>
+    <option value="Buriram United vs Kashima Antlers · SB-270102"></option>
+    <option value="Melbourne Victory vs Persib Bandung · SB-270106"></option>
+  </datalist>
+  <div class="split odds-history-grid">
+    <aside class="panel">
+      <div class="ph">Lines <span class="n">4</span></div>
+      <div class="pb">
+        <div class="tabs"><span class="on">All</span><span>Open</span></div>
+        <div class="list" data-history-rail>
+          <div><span>−0.50</span> <span>Open</span></div>
+          <div class="on"><span><a aria-current="location" href="#s1">−0.25</a></span> <span>Open</span></div>
+          <div><span>0.00</span> <span>Open</span></div>
+        </div>
+      </div>
+    </aside>
+    <section class="panel">
+      <div class="ph"><strong data-history-line>Handicap · −0.25</strong></div>
+      <div class="pb">
+        <div class="fixture-scroll" tabindex="0" role="region" aria-label="Provider price history">
+          <table class="grid odds-matrix">
+            <thead>
+              <tr><th rowspan="2">Date Time <span class="n">5</span></th><th rowspan="2">Elapsed</th><th rowspan="2">Score <span class="n">6</span></th><th rowspan="2">Margin <span class="n">7</span></th><th colspan="2" class="odds-market-heading">Odds <span class="n">8</span></th><th rowspan="2">Status <span class="n">9</span></th></tr>
+              <tr><th>Home</th><th>Away</th></tr>
+            </thead>
+            <tbody data-history-rows>
+              <tr><td><time datetime="2026-11-30T13:21:56Z">2026-11-30 13:21:56</time></td><td>00:01:25</td><td>—</td><td class="odds-number">0.15</td><td class="odds-number">0.88</td><td class="odds-number">0.97</td><td>Open</td></tr>
+              <tr><td><time datetime="2026-11-30T13:20:31Z">2026-11-30 13:20:31</time></td><td>00:00:30</td><td>—</td><td class="odds-number">0.15</td><td class="odds-number">0.90</td><td class="odds-number">0.95</td><td>Open</td></tr>
+              <tr><td><time datetime="2026-11-30T13:20:01Z">2026-11-30 13:20:01</time></td><td>00:06:03</td><td>—</td><td class="odds-number">—</td><td class="odds-number">—</td><td class="odds-number">—</td><td>Closed</td></tr>
+              <tr><td><time datetime="2026-11-30T13:13:58Z">2026-11-30 13:13:58</time></td><td>00:13:29</td><td>—</td><td class="odds-number">0.15</td><td class="odds-number">0.90</td><td class="odds-number">0.95</td><td>Open</td></tr>
+              <tr><td><time datetime="2026-11-30T13:00:29Z">2026-11-30 13:00:29</time></td><td>—</td><td>—</td><td class="odds-number">0.12</td><td class="odds-number">0.91</td><td class="odds-number">0.97</td><td>Open</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+</div>
+<ol class="notes">
+<li><span class="n">1</span><span>來源與場次識別共同定位報價。更換來源會帶出該來源自己的競賽編號、參賽方編號、場次識別、主客順序及歷史紀錄；Sbobet 將大阪飛腳列為主隊，因此同一條線顯示為 +0.25（R03-01、R03-08、R04-04、R04-06）。</span></li>
+<li><span class="n">2</span><span>Match 輸入隊名或所選來源的場次識別，從建議清單切換到該來源有報價的其他場次，例如 Saba 的 SB-270101（R03-08、R04-11）。</span></li>
+<li><span class="n">3</span><span>Market Type 選擇該來源在本場報過的玩法。Odds format 只換算價格的表示方式，Refresh 重新查詢目前所選的盤口線（R05-01、R05-02）。</span></li>
+<li><span class="n">4</span><span>左側列出所選來源在此玩法報過的盤口線及目前狀態；All 含已不再報價的線，Open 只列目前有報價的線（R03-08、R04-11）。</span></li>
+<li><span class="n">5</span><span>紀錄由新到舊排列。優先顯示來源附帶的時間，缺少時顯示連接器的接收時間；Elapsed 是距上一筆紀錄的時間，例如 13:21:56 距 13:20:31 為 1 分 25 秒（R03-08）。</span></li>
+<li><span class="n">6</span><span>Score 是該筆報價時來源回報的比分。本例為賽前，來源未回報比分，顯示「—」（R03-08、R04-12）。</span></li>
+<li><span class="n">7</span><span>Margin 是該筆來源報價本身含的水位，以馬來盤兩邊的價差表示，例如 0.88／0.97 為 0.15。只有一邊價格時無法計算，顯示「—」，見 Pinnacle（R05-08、R05-12）。</span></li>
+<li><span class="n">8</span><span>Odds 是來源的含水原價，主客依來源的順序（R03-08、R04-06）。</span></li>
+<li><span class="n">9</span><span>Status 是來源回報的盤口狀態。13:20:01 Saba 關閉這條線，價格與水位顯示「—」，不以前一筆填補；重新開盤後的價格取自下一筆來源報價（R03-08、R05-07）。</span></li>
+</ol>
+</div>
+<script>
+// Provider readings for the same match; Saba matches the static markup above.
+const providerReadings = {
+  saba: {
+    tournament: 'AFC CHAMPIONS LEAGUE ELITE · 50213', teams: 'Pohang Steelers vs Gamba Osaka', competitors: ['310552', '120987'], fixture: 'SB-270101', anchor: 's1',
+    lines: [['−0.50'], ['−0.25', true], ['0.00']],
+    rows: [['13:21:56', '00:01:25', 0.88, 0.97, 'Open'], ['13:20:31', '00:00:30', 0.90, 0.95, 'Open'], ['13:20:01', '00:06:03', null, null, 'Closed'], ['13:13:58', '00:13:29', 0.90, 0.95, 'Open'], ['13:00:29', '—', 0.91, 0.97, 'Open']],
+  },
+  sbobet: {
+    tournament: 'AFC CHAMPIONS LEAGUE ELITE · 88731', teams: 'Gamba Osaka vs Pohang Steelers', competitors: ['1094750', '1004498'], fixture: 'SBO-270101', anchor: 's2',
+    lines: [['0.00'], ['+0.25', true]],
+    rows: [['13:21:57', '00:11:36', 0.94, 0.95, 'Open'], ['13:10:21', '—', 0.94, 0.93, 'Open']],
+  },
+  pinnacle: {
+    tournament: 'AFC CHAMPIONS LEAGUE ELITE · 2627', teams: 'Pohang Steelers vs Gamba Osaka', competitors: ['2101', '2119'], fixture: 'PIN-270101', anchor: 's3',
+    lines: [['−0.50'], ['−0.25', true]],
+    rows: [['13:21:57', '00:08:22', 0.89, null, 'Open'], ['13:13:35', '—', 0.90, 0.96, 'Open']],
+  },
+};
+
+const picker = document.querySelector('[data-history-provider]');
+const requested = new URLSearchParams(location.search).get('provider');
+const provider = Object.hasOwn(providerReadings, requested) ? requested : 'saba';
+const reading = providerReadings[provider];
+const show = price => (price === null ? '—' : price.toFixed(2));
+const margin = (home, away) => (home === null || away === null ? '—' : (2 - home - away).toFixed(2));
+
+picker.value = provider;
+picker.addEventListener('change', () => { location.href = '?provider=' + picker.value + '#s1'; });
+document.querySelector('[data-history-tournament]').textContent = reading.tournament;
+document.querySelector('[data-history-teams]').textContent = reading.teams;
+document.querySelector('[data-history-competitors]').innerHTML = `Home · ${reading.competitors[0]} &nbsp; / &nbsp; Away · ${reading.competitors[1]}`;
+document.querySelector('[data-history-fixture]').textContent = reading.fixture;
+document.querySelector('[data-history-match-option]').value = reading.teams + ' · ' + reading.fixture;
+document.querySelector('[data-history-line]').textContent = 'Handicap · ' + reading.lines.find(([, on]) => on)[0];
+document.querySelector('[data-history-rail]').innerHTML = reading.lines.map(([line, on]) => on
+  ? `<div class="on"><span><a aria-current="location" href="#s1">${line}</a></span> <span>Open</span></div>`
+  : `<div><span>${line}</span> <span>Open</span></div>`).join('');
+document.querySelector('[data-history-rows]').innerHTML = reading.rows.map(([time, elapsed, home, away, status]) =>
+  `<tr><td><time datetime="2026-11-30T${time}Z">2026-11-30 ${time}</time></td><td>${elapsed}</td><td>—</td>` +
+  `<td class="odds-number">${margin(home, away)}</td><td class="odds-number">${show(home)}</td><td class="odds-number">${show(away)}</td><td>${status}</td></tr>`).join('');
+</script>
+</body>
+</html>

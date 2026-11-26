@@ -52,7 +52,7 @@
     </div>
     <div class="bar">
       <div class="bucket"><span>All 10</span><span class="on">Live 4</span><span>Prematch 4</span><span>Postponed 1</span><span class="zero">Interrupted 0</span><span>Ended 1</span><span class="zero">Closed 0</span><span class="zero">Cancelled 0</span><span class="zero">Abandoned 0</span> <span class="n">4</span></div>
-      <div><span class="l2">4 / 4 shown</span><span class="btn">Collapse matches <span class="n">5</span></span><a class="btn" href="#s3">Tournaments (3/4)</a></div>
+      <div><span class="l2">4 / 4 shown - 0 hidden</span> <span class="n">11</span><span class="btn">Collapse matches <span class="n">5</span></span><a class="btn" href="#s3">Tournaments (3/4)</a></div>
     </div>
     <table class="grid sched schedule-grid">
       <thead>
@@ -98,7 +98,7 @@
 <ol class="notes">
   <li><span class="n">1</span><span>「Provider」與「Sport」每次各選一個，其餘條件只在此範圍內比對。來源以原始供應者區分，不以轉送商或帳號區分；電子競技依各遊戲選擇運動（R03-01、R04-03）。</span></li>
   <li><span class="n">2</span><span>排序只有兩種：「Time」依開賽時間，「Name」依來源競賽名稱；兩種都是來源競賽分組，組內依開賽時間。</span></li>
-  <li><span class="n">3</span><span>比對來源的參賽方名稱、參賽方識別與來源場次識別；與來源、運動、日期區間、目前頁籤及所選競賽（畫面 3）等所有條件同時成立才列出，未勾選競賽的場次不會出現在搜尋結果。</span></li>
+  <li><span class="n">3</span><span>比對來源的參賽方名稱、參賽方識別與來源場次識別；與來源、運動、日期區間及目前頁籤等所有條件同時成立才列出。</span></li>
   <li><span class="n">4</span><span>頁籤採統一狀態的八種分類（R04-12），再加「All」；數字是目前條件下的場數，0 場的頁籤淡化。</span></li>
   <li><span class="n">5</span><span>收合所有競賽，只留競賽標題與場數（見<a href="#s2">畫面 2</a>）；收合後按鈕變為「Show matches」。</span></li>
   <li><span class="n">6</span><span>上行為來源回報的目前比分，下行為目前時段與比賽時間，如 1H 11'、HT；分鐘在每個時段重新起算。這是此來源的回報值，不是統一滾球比分（R03-08、R04-13～14）。尚未開賽的場次上行顯示開賽時間（見<a href="#s2">畫面 2</a>）。</span></li>
@@ -106,6 +106,7 @@
   <li><span class="n">8</span><span>僅滾球中且有直播的場次顯示播放圖示。</span></li>
   <li><span class="n">9</span><span>足球的比分子欄是 GL 進球、CR 角球、RC 紅牌張數，每欄上行主隊、下行客隊；三者都是目錄的計分項目（R01-17）。來源沒有提供的項目顯示「—」，表示未知，不是 0（R04-13）。</span></li>
   <li><span class="n">10</span><span>來源最新一則文字轉播，沒有時顯示「—」。</span></li>
+  <li><span class="n">11</span><span>「X / Y shown - Z hidden」：X 是目前已展開的 Match 數量；Y 是依搜尋條件取得的 Match 總數；Z 是因 Tournament 選擇而被隱藏的 Match 數量。Tournament 選擇只是畫面層級的過濾條件，不影響底層的搜尋結果。</span></li>
 </ol>
 
 <h3 class="example" id="s1-basketball">籃球</h3>
@@ -122,7 +123,7 @@
     </div>
     <div class="bar">
       <div class="bucket"><span>All 9</span><span class="on">Live 2</span><span>Prematch 7</span><span class="zero">Postponed 0</span><span class="zero">Interrupted 0</span><span class="zero">Ended 0</span><span class="zero">Closed 0</span><span class="zero">Cancelled 0</span><span class="zero">Abandoned 0</span></div>
-      <div><span class="l2">2 / 2 shown</span><span class="btn">Collapse matches</span><span class="btn">Tournaments (2/2)</span></div>
+      <div><span class="l2">2 / 2 shown - 0 hidden</span><span class="btn">Collapse matches</span><span class="btn">Tournaments (2/2)</span></div>
     </div>
     <table class="grid sched schedule-grid">
       <thead>
@@ -171,7 +172,7 @@
     </div>
     <div class="bar">
       <div class="bucket"><span>All 12</span><span class="on">Live 2</span><span>Prematch 10</span><span class="zero">Postponed 0</span><span class="zero">Interrupted 0</span><span class="zero">Ended 0</span><span class="zero">Closed 0</span><span class="zero">Cancelled 0</span><span class="zero">Abandoned 0</span></div>
-      <div><span class="l2">2 / 2 shown</span><span class="btn">Collapse matches</span><span class="btn">Tournaments (2/2)</span></div>
+      <div><span class="l2">2 / 2 shown - 0 hidden</span><span class="btn">Collapse matches</span><span class="btn">Tournaments (2/2)</span></div>
     </div>
     <table class="grid sched schedule-grid">
       <thead>
@@ -212,7 +213,7 @@
   <main class="main">
     <div class="bar">
       <div class="bucket"><span>All 10</span><span>Live 4</span><span class="on">Prematch 4</span><span>Postponed 1</span><span class="zero">Interrupted 0</span><span>Ended 1</span><span class="zero">Closed 0</span><span class="zero">Cancelled 0</span><span class="zero">Abandoned 0</span></div>
-      <div><span class="l2">4 / 4 shown</span><span class="btn">Show matches <span class="n">1</span></span><a class="btn" href="#s3">Tournaments (3/4)</a></div>
+      <div><span class="l2">2 / 4 shown - 0 hidden</span><span class="btn">Show matches <span class="n">1</span></span><a class="btn" href="#s3">Tournaments (3/4)</a></div>
     </div>
     <table class="grid sched schedule-grid">
       <thead>

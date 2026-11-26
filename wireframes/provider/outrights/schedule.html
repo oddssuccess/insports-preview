@@ -14,7 +14,7 @@
 <nav class="jump" aria-label="本頁段落"><a href="#features">功能清單</a><span>畫面</span><a href="#s1">1 來源冠軍盤賽程</a><a href="#s2">2 來源明細</a><a href="#s3">3 來源變更紀錄（Outright）</a><a href="#s4">4 來源變更紀錄（Outcomes）</a></nav>
 
 <table class="doc-t">
-  <tr><th>服務的工作</th><td>Ops 依來源（Provider）與運動，查看該來源回報的冠軍盤：事件、玩法、開始日期與來源狀態，點選事件查看來源的投注項（Outcome）清單與變更紀錄，並看到已連結的統一冠軍盤。內容皆為來源回報值，唯讀。</td></tr>
+  <tr><th>服務的工作</th><td>Ops 依來源（Provider）與運動，查看該來源回報的冠軍盤：每筆事件及其玩法、開始日期與來源狀態，點選事件查看來源的投注項（Outcome）清單與變更紀錄，並看到已連結的統一冠軍盤。內容皆為來源回報值，唯讀。</td></tr>
   <tr><th>不在本頁</th><td><ul class="tight">
     <li>統一冠軍盤的狀態與開始日期：<a href="../../outrights/schedule.html">Outrights › Schedule</a>；統一的投注項與變更紀錄：<a href="../../outrights/outright-detail.html">冠軍盤明細</a>（R04-04、R04-12、R04-18）。</li>
     <li>對應的確認、排除與更正等操作不在本頁；已連結的來源識別配對見<a href="../../outrights/outright-mapping.html">冠軍盤對應</a>（R04-18）。</li>
@@ -29,11 +29,11 @@
 <table class="doc-t">
   <tr><th>#</th><th>功能</th><th>對應規則</th><th>畫面</th></tr>
   <tr><td>1</td><td>依來源、運動與關鍵字（事件、玩法、識別）檢索來源冠軍盤，可依來源狀態頁籤篩選</td><td>R03-01、R03-08</td><td><a href="#s1">畫面 1</a></td></tr>
-  <tr><td>2</td><td>顯示來源回報的事件、玩法、開始日期與來源狀態（Running、Suspended）</td><td>R03-08</td><td><a href="#s1">畫面 1</a></td></tr>
+  <tr><td>2</td><td>每筆來源事件一列，顯示來源回報的事件、掛在其上的玩法、開始日期與來源狀態（Running、Suspended）</td><td>R03-08</td><td><a href="#s1">畫面 1</a></td></tr>
   <tr><td>3</td><td>顯示該來源資料類別的狀態（正常、中斷、停用）與最近接收時間</td><td>R03-05；R04-16</td><td><a href="#s1">畫面 1</a></td></tr>
   <tr><td>4</td><td>顯示已連結的統一冠軍盤；沒有連結的也能查到</td><td>R04-04、R04-18</td><td><a href="#s1">畫面 1</a>、<a href="#s2">畫面 2</a></td></tr>
   <tr><td>5</td><td>查看來源記錄與來源投注項清單，每項顯示連結的統一參賽方，以及已連結、已排除或未處理</td><td>R01-15；R03-08；R04-18</td><td><a href="#s2">畫面 2</a></td></tr>
-  <tr><td>6</td><td>查閱來源冠軍盤（開始日期、來源狀態）與每個來源投注項（是否在來源清單中）的變更紀錄，投注項依來源識別分組</td><td>R03-08</td><td><a href="#s3">畫面 3</a>、<a href="#s4">畫面 4</a></td></tr>
+  <tr><td>6</td><td>查閱來源冠軍盤（開始日期、來源狀態）與每個來源投注項（是否在來源清單中）的變更紀錄，投注項依玩法與來源識別分組</td><td>R03-08</td><td><a href="#s3">畫面 3</a>、<a href="#s4">畫面 4</a></td></tr>
 </table>
 
 <h2 id="s1">畫面 1：來源冠軍盤賽程</h2>
@@ -55,11 +55,11 @@
       <div><span class="l2">2 / 2 shown</span></div>
     </div>
     <table class="grid schedule-grid">
-      <thead><tr><th>Event <span class="n">4</span></th><th>Market Type</th><th>Start Date</th><th>Status <span class="n">5</span></th><th>Linked Outright <span class="n">6</span></th></tr></thead>
+      <thead><tr><th>Event <span class="n">4</span></th><th>Market Types</th><th>Start Date</th><th>Status <span class="n">5</span></th><th>Linked Outright <span class="n">6</span></th></tr></thead>
       <tbody>
         <tr>
           <td><b><a href="#s2">ENGLAND CHAMPIONSHIP 26/27</a></b><div class="l2">OB-8814</div></td>
-          <td>Winner</td>
+          <td>Winner<div>Top 2</div></td>
           <td>2026-08-08</td>
           <td>Running</td>
           <td>O-61001</td>
@@ -80,7 +80,7 @@
   <li><span class="n">1</span><span>「Provider」與「Sport」每次各選一個，其餘條件只在此範圍內比對。來源以原始供應者區分，不以轉送商或帳號區分（R03-01）。沒有統一關係的資料也能查到。「Search」比對事件名稱、玩法與來源識別；與來源、運動及目前頁籤等所有條件同時成立才列出。</span></li>
   <li><span class="n">2</span><span>該來源「賽程」類別（含冠軍盤名單）的狀態與最近一次收到有效內容的時間。來源中斷時保留最後收到的資料並標示中斷，不視為事件消失；正常收到空清單也不等於中斷（R03-05、R04-16）。</span></li>
   <li><span class="n">3</span><span>頁籤使用來源冠軍盤的狀態 Running、Suspended，加上「All」；數字是目前條件下的筆數。這是來源冠軍盤的狀態，不是統一冠軍盤的四種狀態，也不是來源的資料類別狀態（R03-05、R04-12）。</span></li>
-  <li><span class="n">4</span><span>事件名稱與來源識別保留來源原值，點選開啟<a href="#s2">來源明細</a>。同一事件的多個玩法各佔一列，與<a href="../../outrights/schedule.html">統一賽程</a>一致（R03-08）。</span></li>
+  <li><span class="n">4</span><span>事件名稱與來源識別保留來源原值，點選開啟<a href="#s2">來源明細</a>。每筆來源事件一列，掛在其上的玩法列在 Market Types，與<a href="../../outrights/schedule.html">統一賽程</a>一致（R03-08、R04-18）。</span></li>
   <li><span class="n">5</span><span>來源冠軍盤的狀態（Running、Suspended）；來源沒有提供的欄位顯示「—」，不由賽季或接收時間補值。事件從來源消失只回報「已不在來源上」，不推論取消或結束（R03-08、R04-12）。</span></li>
   <li><span class="n">6</span><span>已連結的統一冠軍盤識別，沒有則顯示「Not linked」。未連結不等於取消（R04-04、R04-18）。</span></li>
 </ol>
@@ -98,7 +98,7 @@
       <div class="pb">
         <table class="grid"><tbody>
           <tr><th>Provider ID</th><td>OB-8814</td><th>Event</th><td>ENGLAND CHAMPIONSHIP 26/27</td></tr>
-          <tr><th>Competition</th><td>Championship</td><th>Market Type</th><td>Winner</td></tr>
+          <tr><th>Competition</th><td>Championship</td><th>Market Types</th><td>Winner · Top 2</td></tr>
           <tr><th>Start Date</th><td>2026-08-08</td><th>Status</th><td>Running</td></tr>
           <tr><th>Fixture data</th><td>Normal</td><th>Linked Outright</th><td>O-61001</td></tr>
           <tr><th>Provider time</th><td>—</td><th>Received at</th><td>2026-11-08 09:20:12</td></tr>
@@ -106,8 +106,9 @@
       </div>
     </section>
     <section class="panel">
-      <div class="ph"><span>Source Outcomes <span class="n">2</span></span><span>24 source items</span></div>
+      <div class="ph"><span>Source Outcomes <span class="n">2</span></span><span>Winner · 24 source items</span></div>
       <div class="pb">
+        <nav class="detail-tabs" aria-label="Market type"><a class="on" href="#s2" aria-current="page">Winner (24)</a><a href="#s2">Top 2 (24)</a></nav>
         <table class="grid">
           <thead><tr><th>Provider outcome_id</th><th>Name</th><th>Linked Competitor <span class="n">3</span></th><th>Link <span class="n">4</span></th></tr></thead>
           <tbody>
@@ -127,7 +128,7 @@
 </div>
 <ol class="notes">
   <li><span class="n">1</span><span>來源記錄保留來源原值。來源沒有提供的時間顯示「—」，Received at 是 InSports 的接收時間，不拿來補成來源時間（R03-08）。沒有統一關係的來源事件也有這張明細，Linked Outright 顯示「Not linked」。</span></li>
-  <li><span class="n">2</span><span>來源自己的投注項清單，保留原始識別與名稱；它可以與統一冠軍盤的名單不同，例如來源多出的項目或「Any Other」。統一名單來自建立者（R01-13、R04-18）。</span></li>
+  <li><span class="n">2</span><span>來源自己的投注項清單，每個玩法各一份，以玩法頁籤切換，括號內是來源項目數；保留原始識別與名稱，它可以與統一冠軍盤的名單不同，例如來源多出的項目或「Any Other」。統一名單來自建立者（R01-13、R04-18）。</span></li>
   <li><span class="n">3</span><span>已連結的統一參賽方，顯示 Catalog 的參賽方識別與名稱。球員是類型為個人的參賽方，各有自己的識別，不因同名而連結（R01-15、R04-18）。</span></li>
   <li><span class="n">4</span><span>Linked 已連結到統一參賽方；Excluded 已明確排除並有理由，例如來源的「Any Other」涵蓋範圍與建立者名單不一致；Unresolved 尚未處理，持續列在待處理清單。未處理的項目只是該來源在這個投注項的賠率不使用，不擋冠軍盤開盤（R04-18）。來源項目的狀態不等於參賽方退出或淘汰（R05-14）。已不在來源清單上的項目在下方標示「No longer listed」，連結不因此解除（R03-08）。</span></li>
 </ol>
@@ -176,14 +177,14 @@
         <table class="grid sched">
           <thead><tr><th>Time</th><th>Listing <span class="n">2</span></th></tr></thead>
           <tbody>
-            <tr class="grp"><td colspan="2">▾ OB-NEW · New Town FC</td></tr>
+            <tr class="grp"><td colspan="2">▾ Winner · OB-NEW · New Town FC</td></tr>
             <tr><td>2026-11-07 16:20:12</td><td>Listed</td></tr>
-            <tr class="grp"><td colspan="2">▾ OB-14 · Team D</td></tr>
+            <tr class="grp"><td colspan="2">▾ Winner · OB-14 · Team D</td></tr>
             <tr><td>2026-11-07 16:20:12</td><td>No longer listed</td></tr>
             <tr><td>2026-07-01 09:20:12</td><td>Listed</td></tr>
-            <tr class="grp"><td colspan="2">▾ OB-13 · Team C</td></tr>
+            <tr class="grp"><td colspan="2">▾ Winner · OB-13 · Team C</td></tr>
             <tr><td>2026-07-01 09:20:12</td><td>Listed</td></tr>
-            <tr><td colspan="2" class="l2">21 more source items</td></tr>
+            <tr><td colspan="2" class="l2">45 more source items</td></tr>
           </tbody>
         </table>
       </div>
@@ -191,7 +192,7 @@
   </main>
 </div>
 <ol class="notes">
-  <li><span class="n">1</span><span>各來源投注項的變更紀錄，依來源投注項識別分組，組內由新到舊。</span></li>
+  <li><span class="n">1</span><span>各來源投注項的變更紀錄，依玩法與來源投注項識別分組，組內由新到舊；同一參賽方在不同玩法是不同的來源項目，分別記錄（R04-18）。</span></li>
   <li><span class="n">2</span><span>該項目是否在來源清單中：Listed 或 No longer listed。項目從來源消失只回報「已不在來源上」，不代表參賽方被淘汰或退出；淘汰由 Ops 人工標記（R03-08、R05-14、R07-14）。</span></li>
 </ol>
 

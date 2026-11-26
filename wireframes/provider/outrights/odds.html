@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>來源冠軍盤賠率 wireframe</title>
+<link rel="stylesheet" href="../../wireframe.css"><link rel="stylesheet" href="../../phase-4.css">
+</head>
+<body><div class="doc">
+<h1>來源冠軍盤賠率（Provider › Outrights › Odds）</h1>
+<p class="meta"><b>日期</b>：2026-11-26 · <b>選單</b>：Provider › Outrights › Odds · <b>對應 PRD</b>：<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/01-sports-and-markets-catalog.md">01 運動與玩法目錄</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/03-sources-and-connectors.md">03 資料來源與連接器</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/04-event-data-and-mapping.md">04 賽事資料與對應</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/05-odds-and-trading.md">05 賠率與操盤</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/05a-pricing-calculations.md">05A 定價計算</a> · <a href="../../index.html">畫面索引</a></p>
+<nav class="jump" aria-label="本頁段落"><a href="#features">功能清單</a><span>畫面</span><a href="#s1">1 來源報價清單</a><a href="#s2">2 缺價的來源玩法</a></nav>
+<table class="doc-t">
+  <tr><th>服務的工作</th><td>依來源及競賽查看該來源每個冠軍盤玩法的投注項原價、玩法狀態與更新時間。</td></tr>
+  <tr><th>不在本頁</th><td><ul class="tight">
+    <li>InSports 的統一報價：<a href="../../outrights/odds.html#s1">冠軍盤賠率</a>。</li>
+    <li>來源投注項的對應與排除：<a href="../../outrights/outright-mapping.html#s1">冠軍盤對應元件</a>（04 的 R04-18）。</li>
+  </ul></td></tr>
+</table>
+
+<p class="disclaimer">本頁是需求示意，用來說明畫面要提供哪些資訊與操作，不約束版面、元件或資料模型（見 <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/README.md#prd-與-spec-的分工">PRD 與 SPEC 的分工</a>）。畫面中的名稱與數字都是範例，時間皆為 UTC。畫面只畫主內容區，側邊主選單見<a href="../../layout.html">共用版面</a>。</p>
+
+<h2 id="features">功能清單</h2>
+<table class="doc-t"><tr><th>#</th><th>功能</th><th>對應規則</th><th>畫面</th></tr>
+<tr><td>1</td><td>選擇來源，依運動、玩法狀態、競賽名稱或來源冠軍盤編號搜尋玩法</td><td>R01-12、R03-01、R04-18</td><td><a href="#s1">畫面 1</a></td></tr>
+<tr><td>2</td><td>依來源冠軍盤賽事分組，每個來源玩法一列，列出各投注項的來源識別與原價、玩法狀態（開盤、暫停、關閉）與更新時間</td><td>R03-08、R04-18、R05-14</td><td><a href="#s1">畫面 1</a></td></tr>
+<tr><td>3</td><td>保留來源缺價的投注項</td><td>R03-08、R05-08、R05A-03</td><td><a href="#s2">畫面 2</a></td></tr>
+<tr><td>4</td><td>標示來源價格上升或下降的投注項</td><td>—</td><td><a href="#s1">畫面 1</a></td></tr>
+</table>
+
+<h2 id="s1">畫面 1：來源報價清單</h2>
+<div lang="en" class="frame">
+<header class="top">
+  <nav aria-label="Breadcrumb"><a href="../../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../../layout.html" title="Main menu">Provider</a> <span aria-hidden="true">›</span> Outrights <span aria-hidden="true">›</span> Odds</nav>
+  <span>Language: English ▾ · ops.user ▾</span>
+</header>
+<main class="main odds-workspace" data-provider-outright-board>
+<div class="page-head"><div><h3>Provider — Outright Odds</h3><div class="sub">Provider outright odds</div></div>
+</div>
+<div class="filters odds-toolbar">
+  <div class="f"><label for="odds-1-provider">Provider <span class="n">1</span></label><select class="box" id="odds-1-provider" data-provider><option value="saba" selected>Saba</option><option value="sbobet">Sbobet</option><option value="pinnacle">Pinnacle</option></select></div>
+  <div class="f"><label for="odds-1-sport">Sport</label><select class="box" id="odds-1-sport" data-sport><option>Soccer</option><option>Basketball</option><option>Tennis</option></select></div>
+  <div class="f"><label for="odds-1-status">Status</label><select class="box" id="odds-1-status" data-status><option value="">All statuses</option><option value="open">Open</option><option value="suspended">Suspended</option><option value="closed">Closed</option></select></div>
+  <div class="f"><label for="odds-1-q">Search <span class="n">2</span></label><input class="box" id="odds-1-q" data-search type="search" placeholder="Competition / provider ID…" value=""></div>
+  <button class="btn" type="button" data-clear>Clear Filter</button>
+</div>
+<div class="fixture-scroll" role="region" aria-label="Provider outright prices" tabindex="0">
+<table class="grid odds-matrix">
+  <thead>
+    <tr><th scope="col">Market <span class="n">3</span></th><th scope="col">Outcome / Odds <span class="n">4</span></th><th scope="col">Status</th><th scope="col">Updated</th></tr>
+  </thead>
+  <tbody data-tournament>
+    <tr class="result-band"><td colspan="4">INTERNATIONAL CUP 2026 · GROUP A · SA-O81001</td></tr>
+    <tr data-market-status="open">
+      <td><b>Group Winner</b></td>
+      <td><div class="odds-outcome-grid"><div class="odds-market-card"><div class="odds-quote"><b>Denmark</b><strong data-price-movement="up">3.60 <span aria-label="Price increased">↑</span></strong> <span class="n">6</span></div><small>SA-81011</small></div><div class="odds-market-card"><div class="odds-quote"><b>Greece</b><strong>3.60</strong></div><small>SA-81012</small></div><div class="odds-market-card"><div class="odds-quote"><b>Poland</b><strong>3.60</strong></div><small>SA-81014</small></div><div class="odds-market-card"><div class="odds-quote"><b>Scotland</b><strong>3.60</strong></div><small>SA-81013</small></div></div></td>
+      <td>Open</td>
+      <td><time datetime="2026-11-30T13:21:55Z">2026-11-30 13:21:55</time></td>
+    </tr>
+    <tr data-market-status="open">
+      <td><b>Top 2</b></td>
+      <td><div class="odds-outcome-grid"><div class="odds-market-card"><div class="odds-quote"><b>Denmark</b><strong>1.85</strong></div><small>SA-81011</small></div><div class="odds-market-card"><div class="odds-quote"><b>Greece</b><strong>1.85</strong></div><small>SA-81012</small></div><div class="odds-market-card"><div class="odds-quote"><b>Poland</b><strong>1.85</strong></div><small>SA-81014</small></div><div class="odds-market-card"><div class="odds-quote"><b>Scotland</b><strong>1.85</strong></div><small>SA-81013</small></div></div></td>
+      <td>Open</td>
+      <td><time datetime="2026-11-30T13:21:55Z">2026-11-30 13:21:55</time></td>
+    </tr>
+  </tbody>
+  <tbody data-tournament>
+    <tr class="result-band"><td colspan="4">INTERNATIONAL CUP 2026 · GROUP B · SA-O81002</td></tr>
+    <tr data-market-status="closed">
+      <td><b>Group Winner</b></td>
+      <td><div class="odds-outcome-grid"><div class="odds-market-card"><div class="odds-quote"><b>Japan</b><strong>—</strong></div><small>SA-81021</small></div><div class="odds-market-card"><div class="odds-quote"><b>Korea Republic</b><strong>—</strong></div><small>SA-81022</small></div></div></td>
+      <td>Closed <span class="n">5</span></td>
+      <td><time datetime="2026-11-30T12:39:59Z">2026-11-30 12:39:59</time></td>
+    </tr>
+  </tbody>
+  <tbody data-tournament>
+    <tr class="result-band"><td colspan="4">ENGLISH PREMIER LEAGUE 2026/2027 · SA-O81010</td></tr>
+    <tr data-market-status="open">
+      <td><b>Winner</b></td>
+      <td><div class="odds-outcome-grid"><div class="odds-market-card"><div class="odds-quote"><b>Arsenal</b><strong data-price-movement="down">2.90 <span aria-label="Price decreased">↓</span></strong></div><small>SA-81101</small></div><div class="odds-market-card"><div class="odds-quote"><b>Liverpool</b><strong>3.80</strong></div><small>SA-81102</small></div><div class="odds-market-card"><div class="odds-quote"><b>Manchester City</b><strong>4.75</strong></div><small>SA-81103</small></div><div class="odds-market-card"><div class="odds-quote"><b>Chelsea</b><strong>9.50</strong></div><small>SA-81104</small></div></div></td>
+      <td>Open</td>
+      <td><time datetime="2026-11-30T12:04:58Z">2026-11-30 12:04:58</time></td>
+    </tr>
+    <tr data-market-status="open">
+      <td><b>Top 4</b></td>
+      <td><div class="odds-outcome-grid"><div class="odds-market-card"><div class="odds-quote"><b>Arsenal</b><strong>1.10</strong></div><small>SA-81101</small></div><div class="odds-market-card"><div class="odds-quote"><b>Liverpool</b><strong>1.25</strong></div><small>SA-81102</small></div><div class="odds-market-card"><div class="odds-quote"><b>Manchester City</b><strong>1.33</strong></div><small>SA-81103</small></div><div class="odds-market-card"><div class="odds-quote"><b>Chelsea</b><strong>2.10</strong></div><small>SA-81104</small></div></div></td>
+      <td>Open</td>
+      <td><time datetime="2026-11-30T12:04:58Z">2026-11-30 12:04:58</time></td>
+    </tr>
+  </tbody>
+  <tbody data-tournament>
+    <tr class="result-band"><td colspan="4">UEFA NATIONS LEAGUE 2026/2027 · LEAGUE B GROUP 4 · SA-O81020</td></tr>
+    <tr data-market-status="open">
+      <td><b>Group Winner</b></td>
+      <td><div class="odds-outcome-grid"><div class="odds-market-card"><div class="odds-quote"><b>Sweden</b><strong>1.55</strong></div><small>SA-81201</small></div><div class="odds-market-card"><div class="odds-quote"><b>Bosnia-Herzegovina</b><strong>4.20</strong></div><small>SA-81202</small></div><div class="odds-market-card"><div class="odds-quote"><b>Slovakia</b><strong>6.00</strong></div><small>SA-81203</small></div><div class="odds-market-card"><div class="odds-quote"><b>Estonia</b><strong>51.00</strong></div><small>SA-81204</small></div></div></td>
+      <td>Open</td>
+      <td><time datetime="2026-11-29T03:40:12Z">2026-11-29 03:40:12</time></td>
+    </tr>
+  </tbody>
+  <tbody data-outright-empty hidden>
+    <tr><td colspan="4"><div class="commentary-empty">No provider outright markets match these filters.
+      <div class="hint">Choose another provider or sport, or clear the filters.</div>
+      <div class="mt-12"><button class="btn" type="button" data-clear>Clear Filter</button></div>
+    </div></td></tr>
+  </tbody>
+</table>
+</div></main></div>
+<ol class="notes">
+<li><span class="n">1</span><span>每次顯示一個來源。切換來源後，事件編號、玩法及投注項都取自所選來源；Sbobet 沒有開出 B 組，清單中就沒有該列（R03-01、R03-08、R04-18）。</span></li>
+<li><span class="n">2</span><span>可依運動及玩法狀態縮小範圍，再輸入競賽名稱或來源冠軍盤編號，例如 SA-O81001（R01-12、R04-18）。</span></li>
+<li><span class="n">3</span><span>依來源的冠軍盤賽事分組，標題是競賽、期間與來源冠軍盤編號；組內每列是掛在該賽事上的一個玩法，例如 A 組的 Group Winner 與 Top 2 同屬 SA-O81001（R01-12、R04-18）。</span></li>
+<li><span class="n">4</span><span>每格是一個投注項，列出來源識別與來源的含水原價（歐洲盤）。13:21:55 Saba 四隊皆報 3.60，可在<a href="outright-odds-history.html#s1">來源冠軍盤賠率歷史</a>查歷次回報（R03-08、R05-14）。</span></li>
+<li><span class="n">5</span><span>狀態是來源回報的玩法狀態，分為 Open、Suspended、Closed；更新時間是來源最近一次回報的時間。Saba 在 12:39:59 關閉 B 組的整個冠軍盤，投注項保留、價格留白。Saba 是 B 組唯一的來源，統一冠軍盤因此自動暫停（R03-08、R05-14）。</span></li>
+<li><span class="n">6</span><span>↑、↓ 表示該來源報價與同一投注項的上一筆來源報價相比上升或下降，例如 Saba 的 Denmark 上升到 3.60、Arsenal 下降到 2.90。價格沒有變動的不標示。</span></li>
+</ol>
+
+<h2 id="s2">畫面 2：缺價的來源玩法</h2>
+<div lang="en" class="frame">
+<header class="top">
+  <nav aria-label="Breadcrumb"><a href="../../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../../layout.html" title="Main menu">Provider</a> <span aria-hidden="true">›</span> Outrights <span aria-hidden="true">›</span> Odds</nav>
+  <span>Language: English ▾ · ops.user ▾</span>
+</header>
+<main class="main odds-workspace" data-provider-outright-board>
+<div class="page-head"><div><h3>Provider — Outright Odds</h3><div class="sub">Provider outright odds</div></div>
+</div>
+<div class="filters odds-toolbar">
+  <div class="f"><label for="odds-2-provider">Provider</label><select class="box" id="odds-2-provider" data-provider><option value="saba">Saba</option><option value="sbobet">Sbobet</option><option value="pinnacle" selected>Pinnacle</option></select></div>
+  <div class="f"><label for="odds-2-sport">Sport</label><select class="box" id="odds-2-sport" data-sport><option>Soccer</option><option>Basketball</option><option>Tennis</option></select></div>
+  <div class="f"><label for="odds-2-status">Status</label><select class="box" id="odds-2-status" data-status><option value="">All statuses</option><option value="open">Open</option><option value="suspended">Suspended</option><option value="closed">Closed</option></select></div>
+  <div class="f"><label for="odds-2-q">Search</label><input class="box" id="odds-2-q" data-search type="search" placeholder="Competition / provider ID…" value=""></div>
+  <button class="btn" type="button" data-clear>Clear Filter</button>
+</div>
+<div class="fixture-scroll" role="region" aria-label="Provider outright prices" tabindex="0">
+<table class="grid odds-matrix">
+  <thead>
+    <tr><th scope="col">Market</th><th scope="col">Outcome / Odds</th><th scope="col">Status</th><th scope="col">Updated</th></tr>
+  </thead>
+  <tbody data-tournament>
+    <tr class="result-band"><td colspan="4">INTERNATIONAL CUP 2026 · GROUP A · PI-O81001</td></tr>
+    <tr data-market-status="open">
+      <td><b>Group Winner</b></td>
+      <td><div class="odds-outcome-grid"><div class="odds-market-card"><div class="odds-quote"><b>Denmark</b><strong>3.40</strong> <span class="n">1</span></div><small>PI-81011</small></div><div class="odds-market-card"><div class="odds-quote"><b>Greece</b><strong>3.40</strong></div><small>PI-81012</small></div><div class="odds-market-card"><div class="odds-quote"><b>Poland</b><strong>—</strong></div><small>PI-81014 · No price</small> <span class="n">2</span></div><div class="odds-market-card"><div class="odds-quote"><b>Scotland</b><strong>3.40</strong></div><small>PI-81013</small></div></div></td>
+      <td>Open</td>
+      <td><time datetime="2026-11-30T13:13:35Z">2026-11-30 13:13:35</time></td>
+    </tr>
+  </tbody>
+  <tbody data-outright-empty hidden>
+    <tr><td colspan="4"><div class="commentary-empty">No provider outright markets match these filters.
+      <div class="hint">Choose another provider or sport, or clear the filters.</div>
+      <div class="mt-12"><button class="btn" type="button" data-clear>Clear Filter</button></div>
+    </div></td></tr>
+  </tbody>
+</table>
+</div></main></div>
+<ol class="notes">
+<li><span class="n">1</span><span>Pinnacle 對 A 組的 Group Winner 只報了三隊的價格，其餘投注項照來源回報的內容保留（R03-08、R04-18）。</span></li>
+<li><span class="n">2</span><span>波蘭仍在名單上但沒有價格，顯示「—」與 No price，不以先前的報價補齊。缺少任一投注項就無法去水，Pinnacle 在此玩法不參與統一報價，統一報價只由 Saba 與 Sbobet 計算（R05-08、R05-14、R05A-03）。</span></li>
+</ol>
+</div>
+<script>
+// Each provider's latest outright markets; screens start from the static markup above.
+const providerOutrights = {"saba":{"name":"Saba","prefix":"SA","markets":[{"comp":"INTERNATIONAL CUP 2026","market":"Group Winner","group":"Group A","id":"SA-O81001","status":"Open","updated":"2026-11-30 13:21:55","outcomes":[["Denmark","SA-81011",3.6,"up"],["Greece","SA-81012",3.6],["Poland","SA-81014",3.6],["Scotland","SA-81013",3.6]]},{"comp":"INTERNATIONAL CUP 2026","market":"Top 2","group":"Group A","id":"SA-O81001","status":"Open","updated":"2026-11-30 13:21:55","outcomes":[["Denmark","SA-81011",1.85],["Greece","SA-81012",1.85],["Poland","SA-81014",1.85],["Scotland","SA-81013",1.85]]},{"comp":"INTERNATIONAL CUP 2026","market":"Group Winner","group":"Group B","id":"SA-O81002","status":"Closed","updated":"2026-11-30 12:39:59","outcomes":[["Japan","SA-81021",null],["Korea Republic","SA-81022",null]]},{"comp":"ENGLISH PREMIER LEAGUE 2026/2027","market":"Winner","group":"Season","id":"SA-O81010","status":"Open","updated":"2026-11-30 12:04:58","outcomes":[["Arsenal","SA-81101",2.9,"down"],["Liverpool","SA-81102",3.8],["Manchester City","SA-81103",4.75],["Chelsea","SA-81104",9.5]]},{"comp":"ENGLISH PREMIER LEAGUE 2026/2027","market":"Top 4","group":"Season","id":"SA-O81010","status":"Open","updated":"2026-11-30 12:04:58","outcomes":[["Arsenal","SA-81101",1.1],["Liverpool","SA-81102",1.25],["Manchester City","SA-81103",1.33],["Chelsea","SA-81104",2.1]]},{"comp":"UEFA NATIONS LEAGUE 2026/2027","market":"Group Winner","group":"League B Group 4","id":"SA-O81020","status":"Open","updated":"2026-11-29 03:40:12","outcomes":[["Sweden","SA-81201",1.55],["Bosnia-Herzegovina","SA-81202",4.2],["Slovakia","SA-81203",6.0],["Estonia","SA-81204",51.0]]}]},"sbobet":{"name":"Sbobet","prefix":"SBO","markets":[{"comp":"INTERNATIONAL CUP 2026","market":"Group Winner","group":"Group A","id":"SBO-O81001","status":"Open","updated":"2026-11-30 13:21:56","outcomes":[["Denmark","SBO-81011",3.8],["Greece","SBO-81012",3.8],["Poland","SBO-81014",3.8],["Scotland","SBO-81013",3.8]]},{"comp":"INTERNATIONAL CUP 2026","market":"Top 2","group":"Group A","id":"SBO-O81001","status":"Open","updated":"2026-11-30 13:21:56","outcomes":[["Denmark","SBO-81011",1.95],["Greece","SBO-81012",1.95],["Poland","SBO-81014",1.95],["Scotland","SBO-81013",1.95]]},{"comp":"ENGLISH PREMIER LEAGUE 2026/2027","market":"Winner","group":"Season","id":"SBO-O81010","status":"Open","updated":"2026-11-30 12:05:02","outcomes":[["Arsenal","SBO-81101",3.1],["Liverpool","SBO-81102",4.2],["Manchester City","SBO-81103",5.25],["Chelsea","SBO-81104",11.0]]},{"comp":"ENGLISH PREMIER LEAGUE 2026/2027","market":"Top 4","group":"Season","id":"SBO-O81010","status":"Open","updated":"2026-11-30 12:05:02","outcomes":[["Arsenal","SBO-81101",1.12],["Liverpool","SBO-81102",1.3],["Manchester City","SBO-81103",1.36],["Chelsea","SBO-81104",2.2]]},{"comp":"UEFA NATIONS LEAGUE 2026/2027","market":"Group Winner","group":"League B Group 4","id":"SBO-O81020","status":"Open","updated":"2026-11-29 03:44:30","outcomes":[["Sweden","SBO-81201",1.57],["Bosnia-Herzegovina","SBO-81202",4.33],["Slovakia","SBO-81203",6.0],["Estonia","SBO-81204",51.0]]}]},"pinnacle":{"name":"Pinnacle","prefix":"PI","markets":[{"comp":"INTERNATIONAL CUP 2026","market":"Group Winner","group":"Group A","id":"PI-O81001","status":"Open","updated":"2026-11-30 13:13:35","outcomes":[["Denmark","PI-81011",3.4],["Greece","PI-81012",3.4],["Poland","PI-81014",null],["Scotland","PI-81013",3.4]]}]}};
+const price = value => value == null ? '—' : value.toFixed(2);
+const escape = text => text.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+
+function marketRow(market) {
+  const arrow = movement => movement === 'up' ? ' <span aria-label="Price increased">↑</span>'
+    : movement === 'down' ? ' <span aria-label="Price decreased">↓</span>' : '';
+  const cards = market.outcomes.map(([name, id, value, movement]) =>
+    `<div class="odds-market-card"><div class="odds-quote"><b>${escape(name)}</b>` +
+    `<strong${movement ? ` data-price-movement="${movement}"` : ''}>${price(value)}${arrow(movement)}</strong></div>` +
+    `<small>${id}${value == null && market.status === 'Open' ? ' · No price' : ''}</small></div>`).join('');
+  return `<tr data-market-status="${market.status.toLowerCase()}"><td><b>${market.market}</b></td>` +
+    `<td><div class="odds-outcome-grid">${cards}</div></td><td>${market.status}</td>` +
+    `<td><time datetime="${market.updated.replace(' ', 'T')}Z">${market.updated}</time></td></tr>`;
+}
+
+const requestedProvider = new URLSearchParams(location.search).get('provider');
+document.querySelectorAll('[data-provider-outright-board]').forEach((board, index) => {
+  const provider = board.querySelector('[data-provider]');
+  const sport = board.querySelector('[data-sport]');
+  const status = board.querySelector('[data-status]');
+  const search = board.querySelector('[data-search]');
+  const table = board.querySelector('table');
+  const empty = board.querySelector('[data-outright-empty]');
+
+  function render() {
+    const term = search.value.trim().toLowerCase();
+    const markets = sport.value !== 'Soccer' ? [] : providerOutrights[provider.value].markets.filter(market =>
+      (!status.value || market.status.toLowerCase() === status.value) &&
+      [market.comp, market.market, market.group, market.id].some(field => field.toLowerCase().includes(term)));
+    table.querySelectorAll('[data-tournament]').forEach(band => band.remove());
+    // One band per provider outright event; its markets are the rows.
+    const bands = [...new Set(markets.map(market => market.id))].map(id => {
+      const event = markets.filter(market => market.id === id);
+      const { comp, group } = event[0];
+      const band = document.createElement('tbody');
+      band.dataset.tournament = '';
+      band.innerHTML = `<tr class="result-band"><td colspan="4">${comp}${group === 'Season' ? '' : ' · ' + group.toUpperCase()} · ${id}</td></tr>` +
+        event.map(marketRow).join('');
+      return band;
+    });
+    empty.before(...bands);
+    empty.hidden = markets.length > 0;
+  }
+
+  if (index === 0 && Object.hasOwn(providerOutrights, requestedProvider)) {
+    provider.value = requestedProvider;
+    render();
+  }
+  for (const control of [provider, sport, status, search]) control.addEventListener('input', render);
+  board.querySelectorAll('[data-clear]').forEach(button => button.addEventListener('click', () => {
+    sport.value = 'Soccer';
+    status.value = search.value = '';
+    render();
+  }));
+});
+</script>
+</body></html>

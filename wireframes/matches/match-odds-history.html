@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>單場賠率歷史 wireframe</title>
+    <link rel="stylesheet" href="../wireframe.css" />
+    <link rel="stylesheet" href="../phase-4.css" />
+  </head>
+  <body>
+    <div class="doc">
+      <h1>單場賠率歷史（Match Odds History）</h1>
+      <p class="meta">
+        <b>日期</b>：2026-11-25 · <b>選單</b>：Matches › Odds History · <b>對應 PRD</b>：<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/01-sports-and-markets-catalog.md">01 運動與玩法目錄</a>、
+        <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/03-sources-and-connectors.md">03 資料來源與連接器</a>、
+        <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/04-event-data-and-mapping.md">04 賽事資料與對應</a>、
+        <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/05-odds-and-trading.md">05 賠率與操盤</a>、
+        <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/09-risk-control.md">09 風險控管</a>、
+        <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/11-back-office-and-reports.md">11 後台與報表</a>、
+        <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/12-market-settings.md">12 玩法設定</a> · <a href="../index.html">畫面索引</a>
+      </p>
+      <nav class="jump" aria-label="本頁段落">
+        <a href="#features">功能清單</a>
+        <span>畫面</span>
+        <a href="#s1">1 單線價格與狀態歷史</a>
+        <a href="#s8">2 多投注項玩法（波膽）</a>
+        <a href="#s4">3 盤口線沒有留存變更</a>
+        <a href="#s7">4 尚未選擇賽事</a>
+        <a href="#s6">5 單筆變更明細</a>
+      </nav>
+      <table class="doc-t">
+        <tr><th>服務的工作</th><td>依盤口線查看 InSports 的價格變更、生成依據與異動紀錄。</td></tr>
+        <tr><th>不在本頁</th><td><ul class="tight">
+          <li>本場目前的各玩法報價：<a href="match-odds.html">單場賠率明細</a>。</li>
+          <li>各經銷商的跳水、經銷商偏移、價格等級及玩家看到的價格：05 的 R05-20、10 經銷商設定。</li>
+          <li>玩法設定模板的內容與指定：12 玩法設定。</li>
+        </ul></td></tr>
+      </table>
+
+      <p class="disclaimer">本頁是需求示意，用來說明畫面要提供哪些資訊與操作，不約束版面、元件或資料模型（見 <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/README.md#prd-與-spec-的分工">PRD 與 SPEC 的分工</a>）。畫面中的名稱與數字都是範例，時間皆為 UTC。畫面只畫主內容區，側邊主選單見<a href="../layout.html">共用版面</a>。</p>
+
+      <h2 id="features">功能清單</h2>
+      <table class="doc-t">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>功能</th>
+            <th>對應規則</th>
+            <th>畫面</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>搜尋並切換賽事，依玩法及盤口線查閱價格與狀態的變更紀錄，可切換賠率格式。</td>
+            <td>R03-08、R04-11、R05-11～13、R05-18、R05-20、R09-04</td>
+            <td><a href="#s1">畫面 1</a></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>三個以上投注項的玩法，先選投注項，再查閱該投注項的價格與狀態變更紀錄。</td>
+            <td>R05-03、R05-11～12、R05-18、R05B-03、R09-04</td>
+            <td><a href="#s8">畫面 2</a></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>區分目前開盤與期間內沒有留存變更。</td>
+            <td>R05-07、R05-13、R09-04</td>
+            <td><a href="#s4">畫面 3</a></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>尚未選擇賽事時，提示先搜尋賽事。</td>
+            <td>—</td>
+            <td><a href="#s7">畫面 4</a></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>查閱單筆變更的來源報價、反推依據、Base 與 Canonical、當時設定與觸發紀錄。</td>
+            <td>R03-08、R05-08～11、R09-04、R12-04～05</td>
+            <td><a href="#s6">畫面 5</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="s1">畫面 1：單線價格與狀態歷史</h2>
+      <div lang="en" class="frame">
+        <header class="top">
+          <nav aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../layout.html" title="Main menu">Matches</a> <span aria-hidden="true">›</span> Odds History</nav>
+          <span>Language: English ▾ · ops.user ▾</span>
+        </header>
+        <main class="main odds-workspace">
+          <div class="page-head">
+            <div>
+              <h3>Match Odds History</h3>
+              <div class="sub">Per-change canonical odds timeline</div>
+            </div>
+            <nav class="source-heading" aria-label="Match views">
+              <a class="btn" href="match-detail.html">Detail</a>
+              <a class="btn" href="match-commentary-history.html">Commentary</a>
+              <a class="btn" href="match-result.html">Result</a>
+              <a class="btn" href="match-odds.html#s1">Odds</a>
+              <span class="btn pri" aria-current="page">Odds History</span>
+            </nav>
+          </div>
+          <div class="filters odds-toolbar">
+            <div class="f">
+              <label for="s1-match">Match <span class="n">1</span></label>
+              <input class="box" id="s1-match" type="search" list="match-options" placeholder="Team / match ID…" />
+            </div>
+            <div class="f">
+              <label>Market Type</label>
+              <span class="box caret">Handicap</span>
+            </div>
+            <div class="f">
+              <label>Odds format</label>
+              <span class="box caret">Malay</span>
+            </div>
+            <span class="btn">Refresh</span>
+          </div>
+          <datalist id="match-options">
+            <option value="Pohang Steelers vs Gamba Osaka · M-270101"></option>
+            <option value="Buriram United vs Kashima Antlers · M-270102"></option>
+            <option value="Melbourne Victory vs Persib Bandung · M-270106"></option>
+          </datalist>
+          <div class="match-context match-summary">
+            <div>
+              <div class="l2">AFC CHAMPIONS LEAGUE ELITE · T-10045</div>
+              <b>Pohang Steelers vs Gamba Osaka</b>
+              <div class="l2">Home · C-10644 &nbsp; / &nbsp; Away · C-7338</div>
+              <div class="l2">M-270101 · <time datetime="2026-11-30T18:00Z">2026-11-30 18:00</time></div>
+            </div>
+            <div>
+              Not started
+              <div class="l2">Template 16</div>
+            </div>
+          </div>
+          <div class="split odds-history-grid">
+            <aside class="panel">
+              <div class="ph">
+                Lines
+                <span class="n">2</span>
+              </div>
+              <div class="pb">
+                <div class="tabs">
+                  <span class="on">All</span>
+                  <span>Open</span>
+                </div>
+                <div class="list">
+                  <div><span>−1.00</span> <span>Closed</span></div>
+                  <div><span>−0.75</span> <span>Open</span></div>
+                  <div><span>−0.50</span> <span>Open</span></div>
+                  <div class="on"><span><a aria-current="location" href="#s1">−0.25</a></span> <span>Open</span></div>
+                  <div><span><a href="#s4">0.00</a></span> <span>Open</span></div>
+                  <div><span>+0.25</span> <span>Open</span></div>
+                </div>
+              </div>
+            </aside>
+            <section class="panel">
+              <div class="ph"><strong>Handicap · −0.25</strong></div>
+              <div class="pb">
+                <script type="application/json" data-odds-provider-quotes>
+                  {
+                    "Saba": [
+                      ["2026-11-30T13:00:29Z", 0.91, 0.97],
+                      ["2026-11-30T13:13:58Z", 0.9, 0.95],
+                      ["2026-11-30T13:20:01Z", null, null],
+                      ["2026-11-30T13:20:31Z", 0.9, 0.95],
+                      ["2026-11-30T13:21:56Z", 0.88, 0.97]
+                    ],
+                    "Sbobet": [
+                      ["2026-11-30T13:10:21Z", 0.93, 0.94],
+                      ["2026-11-30T13:21:57Z", 0.95, 0.94]
+                    ],
+                    "Pinnacle": [
+                      ["2026-11-30T13:13:35Z", 0.9, 0.96],
+                      ["2026-11-30T13:21:57Z", 0.89, null]
+                    ]
+                  }
+                </script>
+                <div class="fixture-scroll" tabindex="0" role="region" aria-label="Odds history">
+                  <table class="grid odds-matrix" data-odds-stage-log>
+                    <thead>
+                      <tr>
+                        <th rowspan="2">
+                          Date Time
+                          <span class="n">3</span>
+                        </th>
+                        <th rowspan="2">Elapsed</th>
+                        <th rowspan="2">Trigger <span class="n">4</span></th>
+                        <th rowspan="2">Score <span class="n">5</span></th>
+                        <th rowspan="2">Margin <span class="n">6</span></th>
+                        <th colspan="3" class="odds-market-heading">λ · BiPoisson <span class="n">7</span></th>
+                        <th class="odds-market-heading" colspan="2">Base</th>
+                        <th class="odds-market-heading" colspan="2">Canonical <span class="n">8</span></th>
+                        <th rowspan="2">Status <span class="n">9</span></th>
+                      </tr>
+                      <tr>
+                        <th>λₕ</th>
+                        <th>λₐ</th>
+                        <th>λ₃</th>
+                        <th>Home</th>
+                        <th>Away</th>
+                        <th>Home</th>
+                        <th>Away</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr data-tick="0" data-trader="ops.chen" data-action="Line offset" data-scope="Handicap −0.25 · All distributors">
+                        <td>
+                          <a href="#s6" data-detail="0"><time datetime="2026-11-30T13:24:00Z">2026-11-30 13:24:00</time></a>
+                        </td>
+                        <td>00:02:02</td>
+                        <td><span title="Trader">Trader · ops.chen</span></td>
+                        <td>0 : 0</td>
+                        <td class="odds-number">0.08</td>
+                        <td>1.20</td>
+                        <td>0.90</td>
+                        <td>0.20</td>
+                        <td class="odds-number">0.99</td>
+                        <td class="odds-number">-0.99</td>
+                        <td class="odds-number">0.93</td>
+                        <td class="odds-number">0.99</td>
+                        <td>Open</td>
+                      </tr>
+                      <tr data-tick="1">
+                        <td>
+                          <a href="#s6" data-detail="1" id="price-update"><time datetime="2026-11-30T13:21:58Z">2026-11-30 13:21:58</time></a>
+                        </td>
+                        <td>00:07:58</td>
+                        <td>
+                          <span>
+                            <img src="../assets/provider-icons/saba.png" width="16" height="16" alt="Saba" title="Saba" />
+                            <img src="../assets/provider-icons/sbobet.png" width="16" height="16" alt="Sbobet" title="Sbobet" />
+                          </span>
+                        </td>
+                        <td>0 : 0</td>
+                        <td class="odds-number">0.08</td>
+                        <td>1.20</td>
+                        <td>0.90</td>
+                        <td>0.20</td>
+                        <td class="odds-number">0.99</td>
+                        <td class="odds-number">-0.99</td>
+                        <td class="odds-number">0.95</td>
+                        <td class="odds-number">0.97</td>
+                        <td>Open</td>
+                      </tr>
+                      <tr data-tick="2">
+                        <td>
+                          <a href="#s6" data-detail="2"><time datetime="2026-11-30T13:14:00Z">2026-11-30 13:14:00</time></a>
+                        </td>
+                        <td>00:05:00</td>
+                        <td>
+                          <span><img src="../assets/provider-icons/saba.png" width="16" height="16" alt="Saba" title="Saba" /></span>
+                        </td>
+                        <td>0 : 0</td>
+                        <td class="odds-number">0.08</td>
+                        <td>1.18</td>
+                        <td>0.90</td>
+                        <td>0.19</td>
+                        <td class="odds-number">1.00</td>
+                        <td class="odds-number">1.00</td>
+                        <td class="odds-number">0.96</td>
+                        <td class="odds-number">0.96</td>
+                        <td>Open</td>
+                      </tr>
+                      <tr data-tick="3" data-trader="ops.chen" data-action="Reopen line" data-scope="Handicap −0.25">
+                        <td>
+                          <a href="#s6" data-detail="3"><time datetime="2026-11-30T13:09:00Z">2026-11-30 13:09:00</time></a>
+                        </td>
+                        <td>00:04:00</td>
+                        <td><span title="Trader">Trader · ops.chen</span></td>
+                        <td>0 : 0</td>
+                        <td class="odds-number">0.08</td>
+                        <td>1.16</td>
+                        <td>0.90</td>
+                        <td>0.18</td>
+                        <td class="odds-number">-0.98</td>
+                        <td class="odds-number">0.98</td>
+                        <td class="odds-number">0.98</td>
+                        <td class="odds-number">0.94</td>
+                        <td>Open</td>
+                      </tr>
+                      <tr data-tick="4" data-trader="ops.chen" data-action="Close line" data-scope="Handicap −0.25" data-reason="Awaiting confirmed lineups">
+                        <td>
+                          <a href="#s6" data-detail="4"><time datetime="2026-11-30T13:05:00Z">2026-11-30 13:05:00</time></a>
+                        </td>
+                        <td>00:04:30</td>
+                        <td><span title="Trader">Trader · ops.chen</span></td>
+                        <td>0 : 0</td>
+                        <td class="odds-number">0.08</td>
+                        <td>1.16</td>
+                        <td>0.90</td>
+                        <td>0.18</td>
+                        <td class="odds-number">-0.98</td>
+                        <td class="odds-number">0.98</td>
+                        <td class="odds-number">—</td>
+                        <td class="odds-number">—</td>
+                        <td>Closed</td>
+                      </tr>
+                      <tr data-tick="5" data-action="Template phase change">
+                        <td>
+                          <a href="#s6" data-detail="5"><time datetime="2026-11-30T13:00:30Z">2026-11-30 13:00:30</time></a>
+                        </td>
+                        <td>—</td>
+                        <td><span title="Template phase">Template · Phase 1D</span></td>
+                        <td>0 : 0</td>
+                        <td class="odds-number">0.08</td>
+                        <td>1.16</td>
+                        <td>0.90</td>
+                        <td>0.18</td>
+                        <td class="odds-number">-0.98</td>
+                        <td class="odds-number">0.98</td>
+                        <td class="odds-number">0.98</td>
+                        <td class="odds-number">0.94</td>
+                        <td>Open</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+      <ol class="notes">
+        <li>
+          <span class="n">1</span>
+          <span>Match 輸入隊名或賽事編號，從建議清單切換到其他場次。找到賽事後，頁首右上才顯示 Detail、Commentary、Result、Odds 與 Odds History，切換到該場的其他頁面。Market Type 選擇本場的玩法。Odds format 切換價格的顯示格式，各格式由基準格式換算；兩項玩法的基準格式是馬來盤。Refresh 重新查詢目前所選的盤口線（R05-01、R05-18）。</span>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <span>左側列出本場出現過的盤口線及其目前狀態。All 含已關閉的線，例如 −1.00 已關閉，仍可查閱其歷史；Open 只列目前開出的線（R04-04、R04-11、R05-13）。</span>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <span>紀錄由新到舊排列。Elapsed 是距上一筆紀錄的時間，例如 13:24:00 距 13:21:58 為 2 分 2 秒。點選時間可查看該筆變更明細（R09-04）。</span>
+        </li>
+        <li>
+          <span class="n">4</span>
+          <span>Trigger 顯示觸發變更的來源、模板階段或操盤手。13:00:30 賽事進入模板的 1D 階段，依該階段的設定重新產價；13:21:58 列出 Saba 與 Sbobet；13:24:00 由操盤手 ops.chen 的偏移觸發。可在明細核對當時的設定（R03-08、R05-11、R09-04、R11-02、R12-02～04）。</span>
+        </li>
+        <li>
+          <span class="n">5</span>
+          <span>Score 是該筆產價時點的統一比分。本例為賽前，各筆同為 0：0（R04-14）。</span>
+        </li>
+        <li>
+          <span class="n">6</span>
+          <span>Margin 是該筆產價時採用的 InSports 模板水位。讓分屬於兩項玩法，水位以馬來盤兩邊的價差表示，例如 0.08（R05-12、R12-08）。</span>
+        </li>
+        <li>
+          <span class="n">7</span>
+          <span>λₕ、λₐ、λ₃ 是該筆產價時的模型參數，分別為主隊、客隊及共同進球率。比分相同時，各筆參數仍可不同（R05-10、R05B-01）。</span>
+        </li>
+        <li>
+          <span class="n">8</span>
+          <span>Base 是無水的基礎賠率（R05-03）。Canonical 是 Base 依 InSports 模板經加水、校正、報價階及操盤手偏移後，交給各經銷商後續步驟的價格（R05-20 第 1～5 步）。日後視需求可增加欄位，呈現各步驟的明細。13:24:00 的主隊偏移 −0.02 使 Canonical 從 0.95／0.97 變為 0.93／0.99（R05-11）。</span>
+        </li>
+        <li>
+          <span class="n">9</span>
+          <span>Status 是該筆紀錄當時的盤口狀態。例如 13:05:00 ops.chen 關閉 −0.25 線，關閉期間 Canonical 顯示「—」，不以前一筆價格填補，13:09:00 重新開盤；範圍與原因在變更明細的 Trigger 查看（R05-11、R09-04）。</span>
+        </li>
+      </ol>
+
+      <h2 id="s8">畫面 2：多投注項玩法（波膽）</h2>
+      <div lang="en" class="frame">
+        <header class="top">
+          <nav aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../layout.html" title="Main menu">Matches</a> <span aria-hidden="true">›</span> Odds History</nav>
+          <span>Language: English ▾ · ops.user ▾</span>
+        </header>
+        <main class="main odds-workspace">
+          <div class="page-head">
+            <div>
+              <h3>Match Odds History</h3>
+              <div class="sub">Per-change canonical odds timeline</div>
+            </div>
+            <nav class="source-heading" aria-label="Match views">
+              <a class="btn" href="match-detail.html">Detail</a>
+              <a class="btn" href="match-commentary-history.html">Commentary</a>
+              <a class="btn" href="match-result.html">Result</a>
+              <a class="btn" href="match-odds.html#s1">Odds</a>
+              <span class="btn pri" aria-current="page">Odds History</span>
+            </nav>
+          </div>
+          <div class="filters odds-toolbar">
+            <div class="f">
+              <label for="s8-match">Match</label>
+              <input class="box" id="s8-match" type="search" list="match-options" placeholder="Team / match ID…" />
+            </div>
+            <div class="f">
+              <label>Market Type <span class="n">1</span></label>
+              <span class="box caret">Correct Score</span>
+            </div>
+            <div class="f">
+              <label>Odds format</label>
+              <span class="box caret">Decimal</span>
+            </div>
+            <span class="btn">Refresh</span>
+          </div>
+          <div class="match-context match-summary">
+            <div>
+              <div class="l2">AFC CHAMPIONS LEAGUE ELITE · T-10045</div>
+              <b>Pohang Steelers vs Gamba Osaka</b>
+              <div class="l2">Home · C-10644 &nbsp; / &nbsp; Away · C-7338</div>
+              <div class="l2">M-270101 · <time datetime="2026-11-30T18:00Z">2026-11-30 18:00</time></div>
+            </div>
+            <div>
+              Not started
+              <div class="l2">Template 16</div>
+            </div>
+          </div>
+          <div class="split odds-history-grid">
+            <aside class="panel">
+              <div class="ph">
+                Outcomes
+                <span class="n">2</span>
+              </div>
+              <div class="pb">
+                <div class="tabs">
+                  <span class="on">All</span>
+                  <span>Open</span>
+                </div>
+                <div class="list">
+                  <div><span>0:0</span> <span>Open</span></div>
+                  <div><span>1:0</span> <span>Open</span></div>
+                  <div><span>0:1</span> <span>Open</span></div>
+                  <div class="on"><span><a aria-current="location" href="#s8">1:1</a></span> <span>Open</span></div>
+                  <div><span>2:0</span> <span>Open</span></div>
+                  <div><span>0:2</span> <span>Open</span></div>
+                  <div><span>2:1</span> <span>Open</span></div>
+                  <div><span>1:2</span> <span>Open</span></div>
+                  <div><span>2:2</span> <span>Open</span></div>
+                  <div><span class="l2">7 more scores</span></div>
+                  <div><span>Other</span> <span>Open</span></div>
+                </div>
+              </div>
+            </aside>
+            <section class="panel">
+              <div class="ph"><strong>Correct Score · 1:1</strong></div>
+              <div class="pb">
+                <div class="fixture-scroll" tabindex="0" role="region" aria-label="Correct score odds history">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th rowspan="2">Date Time</th>
+                        <th rowspan="2">Elapsed</th>
+                        <th rowspan="2">Trigger</th>
+                        <th rowspan="2">Score</th>
+                        <th rowspan="2">Margin <span class="n">3</span></th>
+                        <th colspan="3" class="odds-market-heading">λ · BiPoisson</th>
+                        <th rowspan="2">Base <span class="n">4</span></th>
+                        <th rowspan="2">Canonical</th>
+                        <th rowspan="2">Status <span class="n">5</span></th>
+                      </tr>
+                      <tr>
+                        <th>λₕ</th>
+                        <th>λₐ</th>
+                        <th>λ₃</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><time datetime="2026-11-30T13:21:58Z">2026-11-30 13:21:58</time></td>
+                        <td>00:07:58</td>
+                        <td><span><img src="../assets/provider-icons/saba.png" width="16" height="16" alt="Saba" title="Saba" /> <img src="../assets/provider-icons/sbobet.png" width="16" height="16" alt="Sbobet" title="Sbobet" /></span></td>
+                        <td>0 : 0</td>
+                        <td class="odds-number">0.12</td>
+                        <td>1.20</td>
+                        <td>0.90</td>
+                        <td>0.20</td>
+                        <td class="odds-number">7.79</td>
+                        <td class="odds-number">6.90</td>
+                        <td>Open</td>
+                      </tr>
+                      <tr>
+                        <td><time datetime="2026-11-30T13:14:00Z">2026-11-30 13:14:00</time></td>
+                        <td>00:05:00</td>
+                        <td><span><img src="../assets/provider-icons/saba.png" width="16" height="16" alt="Saba" title="Saba" /></span></td>
+                        <td>0 : 0</td>
+                        <td class="odds-number">0.12</td>
+                        <td>1.18</td>
+                        <td>0.90</td>
+                        <td>0.19</td>
+                        <td class="odds-number">7.73</td>
+                        <td class="odds-number">6.90</td>
+                        <td>Open</td>
+                      </tr>
+                      <tr>
+                        <td><time datetime="2026-11-30T13:09:00Z">2026-11-30 13:09:00</time></td>
+                        <td>00:04:00</td>
+                        <td><span title="Trader">Trader · ops.chen</span></td>
+                        <td>0 : 0</td>
+                        <td class="odds-number">0.12</td>
+                        <td>1.16</td>
+                        <td>0.90</td>
+                        <td>0.18</td>
+                        <td class="odds-number">7.67</td>
+                        <td class="odds-number">6.80</td>
+                        <td>Open</td>
+                      </tr>
+                      <tr>
+                        <td><time datetime="2026-11-30T13:05:00Z">2026-11-30 13:05:00</time></td>
+                        <td>00:04:30</td>
+                        <td><span title="Trader">Trader · ops.chen</span></td>
+                        <td>0 : 0</td>
+                        <td class="odds-number">0.12</td>
+                        <td>1.16</td>
+                        <td>0.90</td>
+                        <td>0.18</td>
+                        <td class="odds-number">7.67</td>
+                        <td class="odds-number">—</td>
+                        <td>Suspended</td>
+                      </tr>
+                      <tr>
+                        <td><time datetime="2026-11-30T13:00:30Z">2026-11-30 13:00:30</time></td>
+                        <td>—</td>
+                        <td><span title="Template phase">Template · Phase 1D</span></td>
+                        <td>0 : 0</td>
+                        <td class="odds-number">0.12</td>
+                        <td>1.16</td>
+                        <td>0.90</td>
+                        <td>0.18</td>
+                        <td class="odds-number">7.67</td>
+                        <td class="odds-number">6.80</td>
+                        <td>Open</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+      <ol class="notes">
+        <li>
+          <span class="n">1</span>
+          <span>Market Type 選擇 Correct Score（波膽）。波膽是三項以上的玩法，基準格式是歐洲盤，因此 Odds format 為 Decimal；換成其他格式只改變價格的表示方式（R05-01、R05-18）。</span>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <span>投注項超過兩個的玩法沒有盤口線，也無法把投注項並列成主客兩欄，因此左側改列投注項（Outcomes），點選一項後，右側只列該投注項的變更紀錄，例如所選的 1:1。波膽列出目錄指定範圍內的每個最終比分，其餘比分合成 Other。All 含已不再開出的投注項；Open 只列目前開出的（R05B-03）。</span>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <span>三項以上的玩法，水位以超出的比例表示，0.12 即 12%（R05-12、R05A-08）。</span>
+        </li>
+        <li>
+          <span class="n">4</span>
+          <span>Base 是所選投注項的無水價，由比分格的機率換算。13:21:58 的 λ 下 1:1 的機率為 0.1283，Base 為 7.79；Canonical 是加水並取到報價階後的價格。波膽整板一起加水，任一來源更新都會使整板重算，因此每筆紀錄同時改變所有投注項，切換左側投注項即可查看其他比分（R05-03、R05-20、R05B-03）。</span>
+        </li>
+        <li>
+          <span class="n">5</span>
+          <span>Status 是玩法當時的狀態。13:05:00 ops.chen 暫停整個波膽，所有投注項同時暫停，Canonical 顯示「—」，不以前一筆價格填補；13:09:00 恢復報價（R05-11）。</span>
+        </li>
+      </ol>
+
+      <h2 id="s4">畫面 3：盤口線沒有留存變更</h2>
+      <div lang="en" class="frame">
+        <header class="top">
+          <nav aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../layout.html" title="Main menu">Matches</a> <span aria-hidden="true">›</span> Odds History</nav>
+          <span>Language: English ▾ · ops.user ▾</span>
+        </header>
+        <main class="main odds-workspace">
+          <div class="page-head">
+            <div>
+              <h3>Match Odds History</h3>
+              <div class="sub">Per-change canonical odds timeline</div>
+            </div>
+            <nav class="source-heading" aria-label="Match views">
+              <a class="btn" href="match-detail.html">Detail</a>
+              <a class="btn" href="match-commentary-history.html">Commentary</a>
+              <a class="btn" href="match-result.html">Result</a>
+              <a class="btn" href="match-odds.html#s1">Odds</a>
+              <span class="btn pri" aria-current="page">Odds History</span>
+            </nav>
+          </div>
+          <div class="filters odds-toolbar">
+            <div class="f">
+              <label for="s4-match">Match</label>
+              <input class="box" id="s4-match" type="search" list="match-options" placeholder="Team / match ID…" />
+            </div>
+            <div class="f">
+              <label>Market Type</label>
+              <span class="box caret">Handicap</span>
+            </div>
+            <div class="f">
+              <label>Odds format</label>
+              <span class="box caret">Malay</span>
+            </div>
+            <span class="btn">Refresh</span>
+          </div>
+          <div class="match-context match-summary">
+            <div>
+              <div class="l2">AFC CHAMPIONS LEAGUE ELITE · T-10045</div>
+              <b>Pohang Steelers vs Gamba Osaka</b>
+              <div class="l2">Home · C-10644 &nbsp; / &nbsp; Away · C-7338</div>
+              <div class="l2">M-270101 · <time datetime="2026-11-30T18:00Z">2026-11-30 18:00</time></div>
+            </div>
+            <div>
+              Not started
+              <div class="l2">Template 16</div>
+            </div>
+          </div>
+          <div class="split odds-history-grid">
+            <aside class="panel">
+              <div class="ph">
+                Lines
+                <span class="n">1</span>
+              </div>
+              <div class="pb">
+                <div class="tabs">
+                  <span class="on">All</span>
+                  <span>Open</span>
+                </div>
+                <div class="list">
+                  <div><span>−1.00</span> <span>Closed</span></div>
+                  <div><span>−0.75</span> <span>Open</span></div>
+                  <div><span>−0.50</span> <span>Open</span></div>
+                  <div><span><a href="#s1">−0.25</a></span> <span>Open</span></div>
+                  <div class="on"><span><a aria-current="location" href="#s4">0.00</a></span> <span>Open</span></div>
+                  <div><span>+0.25</span> <span>Open</span></div>
+                </div>
+              </div>
+            </aside>
+            <section class="panel">
+              <div class="ph"><strong>Handicap · 0.00</strong></div>
+              <div class="pb">
+                <div class="commentary-empty">No retained changes for this line. <span class="n">2</span></div>
+                <p>Current Canonical · Malay: Home 0.60 / Away −0.68 · Open</p>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+      <ol class="notes">
+        <li>
+          <span class="n">1</span>
+          <span>可從同一場次的 0.00 線切回 −0.25，分別核對兩條線的歷史（R04-11、R05-13）。</span>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <span>0.00 線在保存期間內沒有留存變更，畫面列出目前的 Canonical 及狀態，避免誤認為沒有報價。沒有紀錄時不補零價或推定當時的盤口狀態。保存期限另依非功能需求（R09-04）。</span>
+        </li>
+      </ol>
+
+      <h2 id="s7">畫面 4：尚未選擇賽事</h2>
+      <div lang="en" class="frame">
+        <header class="top">
+          <nav aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../layout.html" title="Main menu">Matches</a> <span aria-hidden="true">›</span> Odds History</nav>
+          <span>Language: English ▾ · ops.user ▾</span>
+        </header>
+        <main class="main odds-workspace">
+          <div class="page-head">
+            <div>
+              <h3>Match Odds History</h3>
+              <div class="sub">Per-change canonical odds timeline</div>
+            </div>
+          </div>
+          <div class="filters odds-toolbar">
+            <div class="f">
+              <label for="s7-match">Match <span class="n">1</span></label>
+              <input class="box" id="s7-match" type="search" list="match-options" placeholder="Team / match ID…" />
+            </div>
+          </div>
+          <div class="commentary-empty">Search for a match to view its odds history.</div>
+        </main>
+      </div>
+      <ol class="notes">
+        <li>
+          <span class="n">1</span>
+          <span>從選單開啟時尚未選擇賽事，頁面只提供 Match 搜尋，並提示先輸入隊名或賽事編號。選定賽事後才帶出賽事摘要、Market Type、Odds format、盤口線清單，以及頁首右上的 Detail、Commentary、Result、Odds 與 Odds History。</span>
+        </li>
+      </ol>
+
+      <h2 id="s6">畫面 5：單筆變更明細</h2>
+      <div lang="en" class="frame">
+        <div class="backdrop odds-generation-preview">
+          <dialog class="modal odds-generation-dialog" data-tick-detail open aria-labelledby="detail-caption">
+            <div class="mh">
+              <div>
+                <strong id="detail-caption">Change Detail · Handicap −0.25 <span class="n">1</span></strong>
+                <div>Pohang Steelers vs Gamba Osaka · M-270101</div>
+                <div class="l2">Goal · Regular time · Recorded <time data-detail-date datetime="2026-11-30T13:21:58Z">2026-11-30 13:21:58</time></div>
+              </div>
+              <div class="result-nav">
+                <button type="button" class="btn" data-step="1">Prev</button>
+                <button type="button" class="btn" data-step="-1">Next</button>
+                <a href="#price-update" data-close-detail aria-label="Close change detail">×</a>
+              </div>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Change detail sections">
+              <button type="button" class="on" role="tab" id="tab-providers" aria-selected="true" aria-controls="panel-providers" tabindex="0" data-detail-tab="0">Provider Odds <span class="n">2</span></button>
+              <button type="button" role="tab" id="tab-generation" aria-selected="false" aria-controls="panel-generation" tabindex="-1" data-detail-tab="1">Generation <span class="n">3</span></button>
+              <button type="button" role="tab" id="tab-setting" aria-selected="false" aria-controls="panel-setting" tabindex="-1" data-detail-tab="2">Setting <span class="n">4</span></button>
+              <button type="button" role="tab" id="tab-trigger" aria-selected="false" aria-controls="panel-trigger" tabindex="-1" data-detail-tab="3">Trigger <span class="n">5</span></button>
+            </div>
+            <div class="mb">
+              <section id="panel-providers" role="tabpanel" aria-labelledby="tab-providers" tabindex="0" data-detail-panel="0">
+                <table class="grid odds-matrix">
+                  <caption>Recorded inputs · 13:21:58</caption>
+                  <thead><tr><th scope="col">Market</th><th scope="col">Outcome</th><th scope="col">Saba</th><th scope="col">Sbobet</th><th scope="col">Pinnacle</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="rowgroup" rowspan="2">Handicap −0.25 · Malay</th><td>Home</td><td>0.88</td><td>0.95</td><td>0.89</td></tr>
+                    <tr><td>Away</td><td>0.97</td><td>0.94</td><td>—</td></tr>
+                  </tbody>
+                  <tbody>
+                    <tr><th scope="rowgroup" rowspan="2">Over/Under 2.25 · Malay</th><td>Over</td><td>0.86</td><td>0.92</td><td>—</td></tr>
+                    <tr><td>Under</td><td>−0.99</td><td>0.95</td><td>—</td></tr>
+                  </tbody>
+                  <tbody>
+                    <tr><th scope="rowgroup" rowspan="3">1X2 fit input · Decimal</th><td>Home</td><td>2.237125</td><td>—</td><td>—</td></tr>
+                    <tr><td>Draw</td><td>3.213560</td><td>—</td><td>—</td></tr>
+                    <tr><td>Away</td><td>3.427419</td><td>—</td><td>—</td></tr>
+                  </tbody>
+                </table>
+              </section>
+              <section id="panel-generation" role="tabpanel" aria-labelledby="tab-generation" tabindex="0" data-detail-panel="1" hidden>
+                <h4>Base consensus</h4>
+                <p class="change-detail-notice" data-fit-context></p>
+                <div class="change-detail-columns" data-fit-model></div>
+                <div data-fit-markets></div>
+                <details class="change-evidence">
+                  <summary>Fitting targets and recorded prices</summary>
+                  <div data-pricing-evidence></div>
+                </details>
+              </section>
+              <section id="panel-setting" role="tabpanel" aria-labelledby="tab-setting" tabindex="0" data-detail-panel="2" hidden></section>
+              <section id="panel-trigger" role="tabpanel" aria-labelledby="tab-trigger" tabindex="0" data-detail-panel="3" hidden></section>
+              <noscript>Enable JavaScript to inspect the four sections of this change.</noscript>
+            </div>
+          </dialog>
+        </div>
+      </div>
+      <ol class="notes">
+        <li>
+          <span class="n">1</span>
+          <span>標題顯示賽事、時段、盤口線與記錄時間。Prev、Next 顯示同一條線的相鄰時間，切換時保留目前頁籤，方便逐筆比對（R05-13、R09-04）。</span>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <span>來源報價按統一主客方向並列。13:21:58 可核對讓分 −0.25、大小 2.25 與輔助獨贏報價。Pinnacle 只回報讓分主隊價 0.89，缺少客隊價，整輪未參與反推（R04-08、R05-08～09、R05A-18）。</span>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <span>Generation 的 Base consensus 並列各來源原價與去水後的加權共識。13:21:58 的讓分與大小採用 Saba 一份、Sbobet 兩份權重，再以共同目標反推 Fused 參數。另列依單一來源報價試算的參數供比對。展開後可查反推目標，以及該筆的 Base 與 Canonical（R05-09～10、R05A-05、R05B-06、R09-04）。</span>
+        </li>
+        <li>
+          <span class="n">4</span>
+          <span>Setting 顯示當時採用的模板、階段與水位。切到 13:24:00 的操盤手偏移時，可查本次作用的線、主隊偏移 −0.02，以及主客 Canonical 調整前後的值（R05-11、R05A-10、R12-04～05）。</span>
+        </li>
+        <li>
+          <span class="n">5</span>
+          <span>Trigger 列出觸發者、時間及前後的 Canonical。13:21:58 可核對 Saba 與 Sbobet 的回報，13:24:00 可查操盤手與調整範圍，13:05:00 可查關閉的範圍與原因（R03-08、R05-11、R09-04）。</span>
+        </li>
+      </ol>
+    </div>
+    <script defer src="match-odds-snapshots.js"></script>
+    <script defer src="match-odds-history.js"></script>
+  </body>
+</html>

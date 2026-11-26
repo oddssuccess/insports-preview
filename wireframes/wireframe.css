@@ -52,8 +52,14 @@ ul.tight { margin: 4px 0; padding-left: 20px; }
 .box { border: 1px solid var(--line); background: var(--paper); padding: 3px 8px; min-width: 96px; height: 28px;
        display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; }
 .box.wide { min-width: 200px; }
-.box.ro { background: var(--fill); color: var(--muted); }
-.caret::after { content: "▾"; color: var(--muted); }
+.box.ro, select.box:disabled { background: var(--fill); color: var(--muted); }
+/* 原生選單保留鍵盤操作，與靜態欄位共用下拉箭頭。 */
+:is(.f, .odds-chart-tools label):has(> select.box) { position: relative; }
+select.box { appearance: none; padding-right: 24px; border-radius: 0; }
+.caret::after, :is(.f, .odds-chart-tools label):has(> select.box)::after { content: "▾" / ""; color: var(--muted); }
+:is(.f, .odds-chart-tools label):has(> select.box)::after {
+  position: absolute; right: 9px; bottom: 0; height: 28px; display: grid; align-items: center; pointer-events: none;
+}
 .btn { display: inline-block; border: 1px solid var(--mark); padding: 2px 10px; background: var(--paper);
        font-size: 13px; white-space: nowrap; }
 .btn.pri { background: var(--mark); color: #fff; }
@@ -83,12 +89,13 @@ table.grid tr.off td { color: #999; }
 .tabs, .strip, .detail-tabs, .provider-settings-tabs {
   display: flex; flex-wrap: wrap; gap: 0 4px; border-bottom: 1px solid var(--line); margin: 0 0 12px;
   font-size: 13px; font-weight: 400; }
-:is(.tabs, .strip, .detail-tabs, .provider-settings-tabs) > :is(a, span) {
+.tabs > button { border: 0; background: transparent; font: inherit; cursor: pointer; }
+:is(.tabs, .strip, .detail-tabs, .provider-settings-tabs) > :is(a, span), .tabs > button {
   padding: 6px 12px; margin-bottom: -1px; border-bottom: 3px solid transparent;
   color: var(--muted); text-decoration: none; white-space: nowrap; }
 :is(.tabs, .strip, .detail-tabs, .provider-settings-tabs) > .on { color: var(--ink); border-bottom-color: var(--mark); font-weight: 600; }
-:is(.tabs, .strip, .detail-tabs, .provider-settings-tabs) > a[href]:hover { background: var(--fill); }
-:is(.tabs, .strip, .detail-tabs, .provider-settings-tabs) a:focus-visible { outline: 2px solid var(--mark); outline-offset: -2px; }
+:is(.tabs, .strip, .detail-tabs, .provider-settings-tabs) > a[href]:hover, .tabs > button:hover { background: var(--fill); }
+:is(.tabs, .strip, .detail-tabs, .provider-settings-tabs) a:focus-visible, .tabs > button:focus-visible { outline: 2px solid var(--mark); outline-offset: -2px; }
 .modal .tabs { padding: 0 14px; margin: 0; }
 /* 與標題同列的頁籤：不畫整列底線；在區塊標題列內時，選中的底線壓在標題列的底線上 */
 .page-head .strip { margin: 0; border-bottom: 0; }
@@ -116,8 +123,10 @@ table.doc-t th { background: var(--fill); }
 
 /* 看板 */
 .bucket { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-.bucket span:not(.n) { border: 1px solid var(--line); padding: 2px 10px; background: var(--paper); }
-.bucket span.on { background: var(--mark); color: #fff; border-color: var(--mark); }
+.bucket span:not(.n), .bucket > .btn { border: 1px solid var(--line); padding: 2px 10px; background: var(--paper); }
+.bucket > .btn { font: inherit; color: inherit; text-decoration: none; }
+.bucket span.on, .bucket > button[aria-pressed="true"] { background: var(--mark); color: #fff; border-color: var(--mark); }
+.f > .bucket { margin-bottom: 0; }
 .bulk { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px dashed var(--mark);
         background: var(--fill); margin-bottom: 10px; }
 .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
@@ -187,12 +196,133 @@ a.btn.pri { color: #fff; }
 .publication-control .provider-switch.on { color: var(--ok); }
 .publication-control .provider-switch:disabled { cursor: not-allowed; }
 
+/* 單場賠率清單：盤口狀態、投注項價格與目前顯示的盤口線 */
+table.odds-board { min-width: 1080px; }
+table.odds-board th:first-child { width: 110px; }
+table.odds-board td:nth-child(2) { min-width: 200px; }
+table.odds-board td { padding: 10px; }
+table.odds-board th .l2 { font-weight: 400; }
+.odds-line { margin-top: 5px; font-weight: 600; white-space: nowrap; }
+.odds-price { margin: 5px 0; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.odds-status { display: inline-block; padding: 1px 6px; border: 1px solid var(--line); font-size: 12px; font-weight: 600; }
+.odds-status.open { color: var(--ok); border-color: var(--ok-line); background: var(--ok-bg); }
+.odds-status.suspended { color: var(--warn); border-color: var(--warn-line); background: var(--warn-bg); }
+.odds-status.closed, .odds-status.unavailable { color: var(--off); background: var(--fill); }
+
+/* 賠率矩陣、範圍切換、玩法卡與盤口線歷史。 */
+.odds-workspace .page-head { gap: 12px; flex-wrap: wrap; }
+.odds-workspace .btn:focus-visible, .odds-workspace a:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+.odds-workspace .panel { min-width: 0; }
+.odds-workspace .panel > .ph { gap: 8px; align-items: center; }
+.odds-market-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; margin: 12px 0; }
+.odds-market-grid > * { min-width: 0; margin-top: 0; }
+.odds-market-card { border: 1px solid var(--line); min-width: 0; background: var(--paper); }
+.odds-quote { display: inline-flex; justify-content: space-between; align-items: center; gap: 10px; min-width: 65px; padding: 4px 8px; border: 1px solid var(--line-soft); color: var(--ink); background: var(--paper); font-variant-numeric: tabular-nums; text-decoration: none; }
+.odds-quote b { font-size: 13px; }
+a.odds-quote:hover { background: var(--fill); border-color: var(--mark); }
+.odds-history-grid { align-items: start; margin: 12px 0; }
+.odds-history-grid > .panel { min-width: 0; margin: 0; }
+.odds-history-grid .list > div { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.odds-history-trend { margin: 0 0 8px; }
+.odds-history-trend canvas { display: block; width: 100%; height: auto; }
+.odds-history-trend figcaption { display: flex; justify-content: space-between; align-items: center; gap: 6px 8px; flex-wrap: wrap; }
+.odds-chart-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.odds-chart-tools label { display: inline-flex; align-items: center; gap: 4px; }
+.odds-chart-tools [data-odds-provider]::before { content: ""; display: inline-block; width: 16px; margin-right: 5px; border-top: 2px solid currentColor; vertical-align: middle; }
+.odds-chart-tools [data-odds-provider="Sbobet"]::before { border-top-style: dashed; }
+.odds-chart-tools [data-odds-provider="Pinnacle"]::before { border-top-style: dotted; }
+.odds-workspace [data-price-movement="up"] { color: var(--ok); }
+.odds-workspace [data-price-movement="down"] { color: var(--bad); }
+.odds-workspace table.odds-matrix[data-odds-stage-log] :is(th, td) { padding: 4px; }
+.odds-workspace table.odds-matrix[data-odds-stage-log] thead tr:last-child th { text-align: right; font-weight: 400; }
+.odds-workspace table.odds-matrix[data-odds-stage-log] .odds-number { min-width: 38px; }
+.odds-workspace table.odds-matrix[data-odds-stage-log] time { white-space: nowrap; }
+
+/* 賠率歷史：同一個產價明細視窗可在文件中預覽或從歷史列開啟。 */
+.odds-generation-preview { min-width: 0; padding: clamp(12px, 3vw, 32px); }
+.odds-generation-dialog { position: static; width: 940px; max-width: 100%; padding: 0; color: var(--ink); }
+.odds-generation-dialog:modal { position: fixed; inset: 0; max-width: calc(100% - 32px); max-height: calc(100% - 32px); margin: auto; }
+.odds-generation-dialog::backdrop { background: rgb(0 0 0 / 35%); }
+.odds-generation-dialog .mh { align-items: flex-start; gap: 12px; }
+.odds-generation-markets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 10px; align-items: start; }
+.odds-generation-times { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 10px 0 4px; }
+
+/* 變更明細的並排資料表、快照提示與補充明細。 */
+.change-detail-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 10px; align-items: start; }
+.change-detail-columns > * { min-width: 0; }
+.change-detail-notice { padding: 7px 10px; border: 1px solid var(--line); background: var(--fill); }
+.change-detail-cause { border: 1px solid var(--line); padding: 7px 10px; margin-bottom: 10px; }
+.change-detail-cause p { margin: 4px 0 0; }
+.change-evidence { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 6px; }
+.change-evidence > summary { width: fit-content; cursor: pointer; font-weight: 600; }
+.change-evidence[open] > summary { margin-bottom: 8px; }
+
+.odds-workspace table.odds-matrix { font-variant-numeric: tabular-nums; }
+.odds-workspace table.odds-matrix :is(th, td) { border: 1px solid var(--line-soft); vertical-align: middle; }
+.odds-workspace table.odds-matrix th { white-space: normal; font-size: 12px; }
+.odds-workspace table.odds-matrix .odds-number { min-width: 46px; text-align: right; font-weight: 600; white-space: nowrap; }
+.odds-workspace table.odds-matrix .odds-line-cell { text-align: center; min-width: 48px; white-space: nowrap; color: var(--muted); }
+.odds-workspace table.odds-matrix .odds-market-heading { text-align: center; }
+.odds-workspace table.odds-matrix .odds-identity { min-width: 165px; }
+.odds-workspace table.odds-matrix .odds-time { min-width: 85px; text-align: center; }
+.odds-workspace table.odds-matrix .odds-setting { width: 100px; min-width: 90px; }
+.odds-workspace .odds-focus { background: var(--fill-2); border-color: var(--mark); font-weight: 600; }
+.odds-workspace tr.odds-focus > td { background: var(--fill-2); }
+.odds-band { padding: 6px 9px; background: var(--fill); font-weight: 600; border-block: 1px solid var(--line); }
+.odds-band summary { cursor: pointer; }
+.odds-band-toggle { border: 0; padding: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; text-align: left; text-transform: uppercase; }
+.odds-workspace tr.grp td { background: var(--fill); padding: 6px 10px; font-size: 12px; letter-spacing: .03em; }
+.odds-workspace .odds-inline-prices { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.odds-outcome-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; }
+.odds-outcome-grid > .odds-market-card { border-radius: 0; padding: 6px 8px; }
+.odds-outcome-grid .odds-quote { display: flex; width: 100%; border: 0; padding: 0; }
+.odds-workspace table.odds-matrix[data-outright-board] { table-layout: fixed; min-width: 940px; }
+[data-outright-board] col:first-child { width: 235px; }
+[data-outright-board] col:nth-child(3) { width: 105px; }
+[data-outright-board] col:last-child { width: 142px; }
+.odds-workspace table.odds-matrix[data-outright-board] > tbody > tr > td { vertical-align: top; }
+[data-outright-board] .odds-outcome-grid .pb .l2 { margin: 4px 0; }
+
+
+/* 冠軍盤歷史：每筆變更並排投注項，來源證據從同一列展開。 */
+.odds-workspace table.odds-matrix[data-outright-history] { min-width: 760px; table-layout: fixed; }
+[data-outright-history] col:first-child { width: 104px; }
+[data-outright-history] col:nth-child(2) { width: 120px; }
+[data-outright-history] col:nth-child(4) { width: 100px; }
+[data-outright-history] col:last-child { width: 178px; }
+.odds-workspace table.odds-matrix[data-outright-history] td { vertical-align: top; }
+[data-outright-history] .odds-outcome-grid { grid-template-columns: repeat(auto-fill, minmax(114px, 1fr)); gap: 4px; }
+[data-outright-history] .odds-outcome-grid > .odds-market-card { padding: 5px 7px; background: var(--fill); }
+[data-outright-history] .odds-quote { min-width: 0; background: transparent; }
+[data-outright-history] details summary { cursor: pointer; }
+[data-outright-history] details > div { display: grid; gap: 5px; padding-top: 6px; }
+
+.odds-workspace [hidden] { display: none !important; }
+.odds-workspace details > summary.ph { display: list-item; cursor: pointer; list-style-position: inside; }
+
+/* 單場清單的競賽工具列及多線賠率表。 */
+[data-odds-board] .bucket { align-items: center; }
+[data-odds-board] > .fixture-scroll .odds-matrix .odds-number { min-width: 40px; }
+[data-odds-board] > .fixture-scroll .odds-matrix .odds-line-cell { min-width: 42px; }
+[data-odds-board] .odds-matrix [data-odds-line-row] > :is(.odds-time, .odds-identity, .odds-setting, .result-match) { vertical-align: top; }
+[data-odds-board] .odds-identity .match-team { justify-content: flex-start; align-items: center; gap: 6px; padding: 0; font-weight: 600; }
+[data-odds-board] .match-team img { flex: none; object-fit: contain; }
+[data-odds-board] .odds-match-meta { display: flex; flex-wrap: wrap; column-gap: 8px; }
+[data-odds-board] .odds-match-meta time { white-space: nowrap; }
+[data-odds-board] .odds-matrix .odds-line-cell.odds-focus { background: var(--fill-2); color: var(--ink); }
+[data-odds-board] .odds-matrix [data-odds-unused] { background: var(--bg); }
+.odds-workspace table.odds-matrix[data-provider-odds-grid] { min-width: 940px; }
+
+@media (max-width: 800px) {
+  .odds-market-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* 人工審核操作列：容納長標籤與多個按鈕，不受排序看板的固定寬度限制 */
 .savebar.wide { width: 100%; gap: 12px; flex-wrap: wrap; }
 .savebar.wide > div { display: flex; gap: 8px; flex-wrap: wrap; }
 
 /* 單場賽程：狀態頁籤數量、依競賽分組列、時間／比分欄與各運動比分子欄 */
-.bucket span.zero { color: #aaa; border-style: dashed; }
+.bucket span.zero, .bucket > a.zero, .bucket > button.zero:not([aria-pressed="true"]) { color: #aaa; border-style: dashed; }
 table.sched th.c, table.sched td.c { text-align: center; }
 table.sched td.t { text-align: center; white-space: nowrap; min-width: 84px; }
 table.sched td.t b { display: block; font-size: 15px; }
@@ -380,7 +510,7 @@ table.doc-t a[href^="#"] { white-space: nowrap; }
 
 /* index.html：階段表。各階段的表同寬，欄寬固定 */
 table.idx-phase { width: 100%; table-layout: fixed; }
-table.idx-phase th:nth-child(1) { width: 290px; }
+table.idx-phase th:first-child { width: 290px; }
 table.idx-phase th:nth-child(2) { width: 64px; }
 table.idx-phase td:nth-child(2) { white-space: nowrap; }
 
@@ -425,8 +555,8 @@ table.grid tr.changed td { background: var(--fill); }
 table.result-matrix { table-layout: fixed; border: 1px solid var(--line-soft); }
 /* 賽果矩陣的開賽欄：時間優先、日期次之，狀態用獨立灰階標籤；不影響來源回報時間與其他頁面的 chip。 */
 .result-time { width: 112px; }
-table.result-matrix th.result-kickoff-head { text-align: center; }
-table.result-matrix td.result-kickoff { padding: 10px 8px; text-align: center; vertical-align: top; font-variant-numeric: tabular-nums; }
+table.grid th.result-kickoff-head { text-align: center; }
+table.grid td.result-kickoff { padding: 10px 8px; text-align: center; vertical-align: top; font-variant-numeric: tabular-nums; }
 .result-kickoff time { display: block; font-size: 15px; font-weight: 600; line-height: 1.4; }
 .result-kickoff-date { display: block; color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 2px; }
 .result-kickoff-state { display: inline-block; margin-top: 6px; padding: 2px 6px; border-radius: 3px;

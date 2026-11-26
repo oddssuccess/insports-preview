@@ -14,7 +14,7 @@
 <nav class="jump" aria-label="本頁段落"><a href="#features">功能清單</a><span>畫面</span><a href="#s1">1 冠軍盤賽程</a></nav>
 
 <table class="doc-t">
-  <tr><th>服務的工作</th><td>Ops 依運動與統一狀態查看冠軍盤（Outright）：事件、玩法、開始日期與狀態，並從單筆進入<a href="outright-detail.html">冠軍盤明細</a>與唯讀的<a href="outright-mapping.html">冠軍盤對應</a>視窗。</td></tr>
+  <tr><th>服務的工作</th><td>Ops 依運動與統一狀態查看冠軍盤（Outright）：每筆事件及其玩法、開始日期與狀態，並從單筆進入<a href="outright-detail.html">冠軍盤明細</a>與唯讀的<a href="outright-mapping.html">冠軍盤對應</a>視窗。</td></tr>
   <tr><th>不在本頁</th><td><ul class="tight">
     <li>事件資料、投注項（Outcome）清單與變更紀錄：<a href="outright-detail.html">冠軍盤明細</a>（R01-13、R01-15、R04-19）。</li>
     <li>已連結來源的識別配對：<a href="outright-mapping.html">冠軍盤對應</a>（R04-18）；來源原始事件與名單：<a href="../provider/outrights/schedule.html">來源冠軍盤賽程</a>（R03-08）。</li>
@@ -29,7 +29,7 @@
 <table class="doc-t">
   <tr><th>#</th><th>功能</th><th>對應規則</th><th>畫面</th></tr>
   <tr><td>1</td><td>依運動、統一狀態與關鍵字（事件、玩法、識別）篩選冠軍盤，可清除篩選</td><td>R01-24；R04-04、R04-12</td><td><a href="#s1">畫面 1</a></td></tr>
-  <tr><td>2</td><td>每個玩法一列，顯示事件（競賽加期間）、玩法與開始日期</td><td>R01-12；R04-12、R04-18</td><td><a href="#s1">畫面 1</a></td></tr>
+  <tr><td>2</td><td>每筆冠軍盤一列，顯示事件（競賽加期間）、掛在其上的玩法與開始日期</td><td>R01-12；R04-12、R04-18</td><td><a href="#s1">畫面 1</a></td></tr>
   <tr><td>3</td><td>顯示四種統一狀態：未開始、進行中、賽果已確定、取消</td><td>R04-12</td><td><a href="#s1">畫面 1</a></td></tr>
   <tr><td>4</td><td>點選事件進入冠軍盤明細；列尾選單開啟冠軍盤對應視窗</td><td>R04-04、R04-18</td><td><a href="#s1">畫面 1</a></td></tr>
 </table>
@@ -48,7 +48,7 @@
       <span class="btn">Clear Filter</span>
     </div>
     <table class="grid schedule-grid">
-      <thead><tr><th>Event <span class="n">3</span></th><th>Market Type <span class="n">4</span></th><th>Start Date <span class="n">5</span></th><th>Status <span class="n">6</span></th><th></th></tr></thead>
+      <thead><tr><th>Event <span class="n">3</span></th><th>Market Types <span class="n">4</span></th><th>Start Date <span class="n">5</span></th><th>Status <span class="n">6</span></th><th></th></tr></thead>
       <tbody>
         <tr>
           <td><b><a href="outright-detail.html#s1">UEFA NATIONS LEAGUE B 2026/27 · GROUP 4</a></b><div class="l2">O-61002</div></td>
@@ -59,7 +59,7 @@
         </tr>
         <tr>
           <td><b><a href="outright-detail.html#s1">ENGLISH LEAGUE CHAMPIONSHIP 2026/27</a></b><div class="l2">O-61001</div></td>
-          <td>Winner</td>
+          <td>Winner<div>Top 2</div></td>
           <td>2026-08-08</td>
           <td><span class="pill on">Live</span></td>
           <td><details class="match-menu" open><summary>⋮ <span class="n">7</span></summary><div class="list"><div><a href="outright-mapping.html#s1">Outright Mapping</a></div></div></details></td>
@@ -86,8 +86,8 @@
 <ol class="notes">
   <li><span class="n">1</span><span>依運動篩選；電子競技每個遊戲各為一個運動（R01-24）。</span></li>
   <li><span class="n">2</span><span>統一狀態只有四種：未開始、進行中、賽果已確定、取消（R04-12）。</span></li>
-  <li><span class="n">3</span><span>冠軍盤以競賽加期間（賽季、屆次、階段或分組）為一筆事件，下方是統一識別（R01-12、R04-04、R04-18）。點選事件名稱開啟<a href="outright-detail.html">冠軍盤明細</a>。同一事件的多個玩法各佔一列，事件名稱重複顯示。</span></li>
-  <li><span class="n">4</span><span>玩法，例如「Group Winner」是小組第一名（分組屬於事件的期間，見標註 3），「Winner」是整個事件的冠軍。玩法定義在<a href="../catalog/market-types.html#s2">玩法目錄</a>維護（R01-12、R01-22）。</span></li>
+  <li><span class="n">3</span><span>冠軍盤以競賽加期間（賽季、屆次、階段或分組）為一筆事件，每筆一列，下方是統一識別（R01-12、R04-04、R04-18）。點選事件名稱開啟<a href="outright-detail.html">冠軍盤明細</a>。</span></li>
+  <li><span class="n">4</span><span>掛在這筆冠軍盤上的玩法，同一期間的多個玩法列在同一筆，例如英冠 2026/27 有 Winner 與 Top 2（R04-18）。「Group Winner」是小組第一名（分組屬於事件的期間，見標註 3），「Winner」是整個事件的冠軍。玩法定義在<a href="../catalog/market-types.html#s2">玩法目錄</a>維護（R01-12、R01-22）。</span></li>
   <li><span class="n">5</span><span>由建立者提供，沒有提供時由 Ops 輸入；不需要結束日期，結束由賽果確定決定（R04-12）。取消且沒有開始日期的事件顯示「—」。</span></li>
   <li><span class="n">6</span><span>統一狀態，由已對應來源與人工裁定整理；來源停止報價或從清單消失都不推論取消或結束，取消一律人工裁定（R04-12、R04-18）。</span></li>
   <li><span class="n">7</span><span>列尾選單開啟<a href="outright-mapping.html">冠軍盤對應</a>，唯讀顯示本冠軍盤連結的來源與投注項識別配對（R04-18）。</span></li>

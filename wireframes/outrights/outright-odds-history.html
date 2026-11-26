@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>冠軍盤賠率歷史 wireframe</title>
+    <link rel="stylesheet" href="../wireframe.css" />
+    <link rel="stylesheet" href="../phase-4.css" />
+  </head>
+  <body>
+    <div class="doc">
+      <h1>冠軍盤賠率歷史（Outright Odds History）</h1>
+      <p class="meta">
+        <b>日期</b>：2026-11-26 · <b>選單</b>：Outrights › Odds History · <b>對應 PRD</b>：<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/01-sports-and-markets-catalog.md">01 運動與玩法目錄</a>、
+        <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/03-sources-and-connectors.md">03 資料來源與連接器</a>、
+        <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/04-event-data-and-mapping.md">04 賽事資料與對應</a>、
+        <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/05-odds-and-trading.md">05 賠率與操盤</a>、
+        <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/05a-pricing-calculations.md">05A 定價計算</a>、
+        <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/09-risk-control.md">09 風險控管</a> · <a href="../index.html">畫面索引</a>
+      </p>
+      <nav class="jump" aria-label="本頁段落">
+        <a href="#features">功能清單</a>
+        <span>畫面</span>
+        <a href="#s1">1 投注項價格與狀態歷史</a>
+        <a href="#s2">2 來源關閉整個冠軍盤</a>
+        <a href="#s4">3 尚未選擇冠軍盤</a>
+        <a href="#s3">4 單筆變更明細</a>
+      </nav>
+      <table class="doc-t">
+        <tr><th>服務的工作</th><td>依投注項查看 InSports 冠軍盤統一報價的變更、生成依據與異動紀錄。</td></tr>
+        <tr><th>不在本頁</th><td><ul class="tight">
+          <li>各冠軍盤目前的統一報價：<a href="odds.html#s1">冠軍盤賠率</a>。</li>
+          <li>單一來源的異動批次與原始事件編號：<a href="../provider/outrights/outright-odds-history.html">來源冠軍盤賠率歷史</a>。</li>
+          <li>冠軍盤的玩法設定：12 玩法設定暫緩，與 05 的冠軍盤一起再議。</li>
+        </ul></td></tr>
+      </table>
+
+      <p class="disclaimer">本頁是需求示意，用來說明畫面要提供哪些資訊與操作，不約束版面、元件或資料模型（見 <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/README.md#prd-與-spec-的分工">PRD 與 SPEC 的分工</a>）。畫面中的名稱與數字都是範例，時間皆為 UTC。畫面只畫主內容區，側邊主選單見<a href="../layout.html">共用版面</a>。</p>
+
+      <h2 id="features">功能清單</h2>
+      <table class="doc-t">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>功能</th>
+            <th>對應規則</th>
+            <th>畫面</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>搜尋並切換冠軍盤賽事，再選擇賽事上的玩法。</td>
+            <td>R01-12、R04-18</td>
+            <td><a href="#s1">畫面 1</a></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>依投注項查閱基礎賠率、統一報價與狀態的變更紀錄。</td>
+            <td>R05-03、R05-11、R05-14、R09-04</td>
+            <td><a href="#s1">畫面 1</a></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>查看來源關閉整個冠軍盤造成的暫停。</td>
+            <td>R05-14</td>
+            <td><a href="#s2">畫面 2</a></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>尚未選擇冠軍盤時，提示先搜尋冠軍盤。</td>
+            <td>—</td>
+            <td><a href="#s4">畫面 3</a></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>查閱單筆變更的來源原價、去水與平均、加水與報價階，以及觸發紀錄。</td>
+            <td>R03-08、R05-08、R05-14、R05A-04、R05A-08、R05A-15～16、R09-04</td>
+            <td><a href="#s3">畫面 4</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="s1">畫面 1：投注項價格與狀態歷史</h2>
+      <div lang="en" class="frame">
+        <header class="top">
+          <nav aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../layout.html" title="Main menu">Outrights</a> <span aria-hidden="true">›</span> Odds History</nav>
+          <span>Language: English ▾ · ops.user ▾</span>
+        </header>
+        <main class="main odds-workspace">
+          <div class="page-head">
+            <div>
+              <h3>Outright Odds History</h3>
+              <div class="sub">Per-change canonical odds timeline</div>
+            </div>
+            <nav class="source-heading" aria-label="Outright views">
+              <a class="btn" href="outright-detail.html#s1">Detail</a>
+              <a class="btn" href="outright-odds.html#s1">Odds</a>
+              <span class="btn pri" aria-current="page">Odds History</span>
+            </nav>
+          </div>
+          <div class="filters odds-toolbar">
+            <div class="f">
+              <label for="s1-outright">Outright <span class="n">1</span></label>
+              <input class="box" id="s1-outright" type="search" list="outright-options" data-event-search placeholder="Competition / outright ID…" />
+            </div>
+            <div class="f">
+              <label for="s1-market">Market Type <span class="n">2</span></label>
+              <select class="box" id="s1-market"><option selected>Group Winner</option><option>Top 2</option></select>
+            </div>
+            <span class="btn">Refresh</span>
+          </div>
+          <datalist id="outright-options">
+            <option value="International Cup 2026 · Group A · O-81001" data-href="#s1"></option>
+            <option value="International Cup 2026 · Group B · O-81002" data-href="#s2"></option>
+            <option value="English Premier League 2026/2027 · O-81010"></option>
+            <option value="UEFA Nations League 2026/2027 · League B Group 4 · O-81020"></option>
+          </datalist>
+          <div class="match-context match-summary">
+            <div>
+              <div class="l2">INTERNATIONAL CUP 2026</div>
+              <b>Group A</b>
+              <div class="l2">O-81001 · End <time datetime="2026-12-05">2026-12-05</time></div>
+            </div>
+            <div>
+              Open
+            </div>
+          </div>
+          <div class="split odds-history-grid">
+            <aside class="panel">
+              <div class="ph">
+                Outcomes
+                <span class="n">3</span>
+              </div>
+              <div class="pb">
+                <div class="tabs">
+                  <span class="on">All</span>
+                  <span>Open</span>
+                </div>
+                <div class="list">
+                  <div class="on"><span><a aria-current="location" href="#s1">Denmark</a></span> <span>Open</span></div>
+                  <div><span>Greece</span> <span>Open</span></div>
+                  <div><span>Poland</span> <span>Open</span></div>
+                  <div><span>Scotland</span> <span>Open</span></div>
+                </div>
+              </div>
+            </aside>
+            <section class="panel">
+              <div class="ph"><strong>Group Winner · Denmark</strong></div>
+              <div class="pb">
+                <div class="fixture-scroll" tabindex="0" role="region" aria-label="Odds history">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th>Date Time <span class="n">4</span></th>
+                        <th>Elapsed</th>
+                        <th>Trigger <span class="n">5</span></th>
+                        <th>Base <span class="n">6</span></th>
+                        <th>Canonical</th>
+                        <th>Status <span class="n">7</span></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><a href="#s3" data-detail><time datetime="2026-11-30T13:21:57Z">2026-11-30 13:21:57</time></a></td>
+                        <td>00:00:01</td>
+                        <td><span><img src="../assets/provider-icons/sbobet.png" width="16" height="16" alt="Sbobet" title="Sbobet" /></span></td>
+                        <td class="odds-number">4.00</td>
+                        <td class="odds-number">3.80</td>
+                        <td>Open</td>
+                      </tr>
+                      <tr>
+                        <td><a href="#s3" data-detail><time datetime="2026-11-30T13:21:56Z">2026-11-30 13:21:56</time></a></td>
+                        <td>00:07:56</td>
+                        <td><span><img src="../assets/provider-icons/saba.png" width="16" height="16" alt="Saba" title="Saba" /></span></td>
+                        <td class="odds-number">3.73</td>
+                        <td class="odds-number">3.55</td>
+                        <td>Open</td>
+                      </tr>
+                      <tr>
+                        <td><a href="#s3" data-detail><time datetime="2026-11-30T13:14:00Z">2026-11-30 13:14:00</time></a></td>
+                        <td>00:05:00</td>
+                        <td><span><img src="../assets/provider-icons/saba.png" width="16" height="16" alt="Saba" title="Saba" /></span></td>
+                        <td class="odds-number">3.52</td>
+                        <td class="odds-number">3.30</td>
+                        <td>Open</td>
+                      </tr>
+                      <tr>
+                        <td><a href="#s3" data-detail><time datetime="2026-11-30T13:09:00Z">2026-11-30 13:09:00</time></a></td>
+                        <td>00:04:00</td>
+                        <td><span title="Trader">Trader · ops.chen</span></td>
+                        <td class="odds-number">3.47</td>
+                        <td class="odds-number">3.30</td>
+                        <td>Open</td>
+                      </tr>
+                      <tr>
+                        <td><a href="#s3" data-detail><time datetime="2026-11-30T13:05:00Z">2026-11-30 13:05:00</time></a></td>
+                        <td>00:00:40</td>
+                        <td><span title="Trader">Trader · ops.chen</span></td>
+                        <td class="odds-number">3.47</td>
+                        <td class="odds-number">—</td>
+                        <td>Suspended</td>
+                      </tr>
+                      <tr>
+                        <td><a href="#s3" data-detail><time datetime="2026-11-30T13:04:20Z">2026-11-30 13:04:20</time></a></td>
+                        <td>00:02:10</td>
+                        <td><span><img src="../assets/provider-icons/sbobet.png" width="16" height="16" alt="Sbobet" title="Sbobet" /></span></td>
+                        <td class="odds-number">3.47</td>
+                        <td class="odds-number">3.30</td>
+                        <td>Open</td>
+                      </tr>
+                      <tr>
+                        <td><a href="#s3" data-detail><time datetime="2026-11-30T13:02:10Z">2026-11-30 13:02:10</time></a></td>
+                        <td>—</td>
+                        <td><span><img src="../assets/provider-icons/saba.png" width="16" height="16" alt="Saba" title="Saba" /></span></td>
+                        <td class="odds-number">3.44</td>
+                        <td class="odds-number">3.25</td>
+                        <td>Open</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+      <ol class="notes">
+        <li>
+          <span class="n">1</span>
+          <span>輸入競賽名稱或統一冠軍盤編號，從建議清單切換到其他冠軍盤賽事，例如從 A 組切到 B 組（<a href="#s2">畫面 2</a>）。找到冠軍盤後，頁首右上才顯示 Detail、Odds 與 Odds History，切換到該冠軍盤的其他頁面。Refresh 重新查詢目前所選的投注項（R01-12、R04-18）。</span>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <span>Market Type 選擇本冠軍盤上的玩法。同一筆冠軍盤賽事上的多個玩法各自有參賽方名單，例如 O-81001 的 Group Winner 與 Top 2；切換玩法後，左側改列該玩法的投注項（R01-12、R01-13、R04-18）。</span>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <span>左側列出所選玩法的投注項及其目前狀態，名單來自該玩法的參賽方名單。All 含已關閉的投注項，仍可查閱其歷史；Open 只列目前開出的投注項（R01-13、R05-14）。</span>
+        </li>
+        <li>
+          <span class="n">4</span>
+          <span>紀錄由新到舊排列。Elapsed 是距上一筆紀錄的時間，例如 13:21:57 距 13:21:56 為 1 秒。點選時間可查看該筆變更明細（R09-04）。</span>
+        </li>
+        <li>
+          <span class="n">5</span>
+          <span>Trigger 顯示觸發變更的來源或操盤手。來源更新任一投注項，整個玩法都重新歸一，因此每個投注項都留下一筆紀錄（R03-08、R05-11、R05A-04、R09-04）。</span>
+        </li>
+        <li>
+          <span class="n">6</span>
+          <span>Base 是各來源等比例去水、等權平均再歸一後的無水價；Canonical 是 Base 以乘法加水、再往下取到報價階的價格。範例的水位為 5%：13:21:57 四隊無水價皆為 4.00，加水後 3.810，取報價階為 3.80。13:14:00 的 Base 由 3.47 變為 3.52，Canonical 仍為 3.30（R05-03、R05-14、R05A-08、R05A-16）。</span>
+        </li>
+        <li>
+          <span class="n">7</span>
+          <span>Status 是該筆紀錄當時玩法的報價狀態。13:05:00 ops.chen 暫停整個冠軍盤，暫停期間 Canonical 顯示「—」，不以前一筆價格填補；Base 照常計算，13:09:00 恢復後即依最新的 Base 報價。原因在變更明細的 Trigger 查看（R05-11、R05-14、R09-04）。</span>
+        </li>
+      </ol>
+
+      <h2 id="s2">畫面 2：來源關閉整個冠軍盤</h2>
+      <div lang="en" class="frame">
+        <header class="top">
+          <nav aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../layout.html" title="Main menu">Outrights</a> <span aria-hidden="true">›</span> Odds History</nav>
+          <span>Language: English ▾ · ops.user ▾</span>
+        </header>
+        <main class="main odds-workspace">
+          <div class="page-head">
+            <div>
+              <h3>Outright Odds History</h3>
+              <div class="sub">Per-change canonical odds timeline</div>
+            </div>
+            <nav class="source-heading" aria-label="Outright views">
+              <a class="btn" href="outright-detail.html#s1">Detail</a>
+              <a class="btn" href="outright-odds.html#s2">Odds</a>
+              <span class="btn pri" aria-current="page">Odds History</span>
+            </nav>
+          </div>
+          <div class="filters odds-toolbar">
+            <div class="f">
+              <label for="s2-outright">Outright</label>
+              <input class="box" id="s2-outright" type="search" list="outright-options" data-event-search placeholder="Competition / outright ID…" />
+            </div>
+            <div class="f">
+              <label for="s2-market">Market Type</label>
+              <select class="box" id="s2-market"><option selected>Group Winner</option></select>
+            </div>
+            <span class="btn">Refresh</span>
+          </div>
+          <div class="match-context match-summary">
+            <div>
+              <div class="l2">INTERNATIONAL CUP 2026</div>
+              <b>Group B</b>
+              <div class="l2">O-81002 · End <time datetime="2026-12-06">2026-12-06</time></div>
+            </div>
+            <div>
+              Suspended
+            </div>
+          </div>
+          <div class="split odds-history-grid">
+            <aside class="panel">
+              <div class="ph">Outcomes</div>
+              <div class="pb">
+                <div class="tabs">
+                  <span class="on">All</span>
+                  <span>Open</span>
+                </div>
+                <div class="list">
+                  <div class="on"><span><a aria-current="location" href="#s2">Japan</a></span> <span>Suspended</span></div>
+                  <div><span>Korea Republic</span> <span>Suspended</span></div>
+                </div>
+              </div>
+            </aside>
+            <section class="panel">
+              <div class="ph"><strong>Group Winner · Japan</strong></div>
+              <div class="pb">
+                <div class="fixture-scroll" tabindex="0" role="region" aria-label="Odds history">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th>Date Time</th>
+                        <th>Elapsed</th>
+                        <th>Trigger</th>
+                        <th>Base</th>
+                        <th>Canonical</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><time datetime="2026-11-30T12:40:00Z">2026-11-30 12:40:00</time></td>
+                        <td>00:42:00</td>
+                        <td><span><img src="../assets/provider-icons/saba.png" width="16" height="16" alt="Saba" title="Saba" /></span> <span class="n">1</span></td>
+                        <td class="odds-number">—</td>
+                        <td class="odds-number">—</td>
+                        <td>Suspended</td>
+                      </tr>
+                      <tr>
+                        <td><time datetime="2026-11-30T11:58:00Z">2026-11-30 11:58:00</time></td>
+                        <td>00:28:00</td>
+                        <td><span><img src="../assets/provider-icons/saba.png" width="16" height="16" alt="Saba" title="Saba" /></span></td>
+                        <td class="odds-number">1.70</td>
+                        <td class="odds-number">1.61</td>
+                        <td>Open</td>
+                      </tr>
+                      <tr>
+                        <td><time datetime="2026-11-30T11:30:00Z">2026-11-30 11:30:00</time></td>
+                        <td>—</td>
+                        <td><span><img src="../assets/provider-icons/saba.png" width="16" height="16" alt="Saba" title="Saba" /></span></td>
+                        <td class="odds-number">1.75</td>
+                        <td class="odds-number">1.66</td>
+                        <td>Open</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+      <ol class="notes">
+        <li>
+          <span class="n">1</span>
+          <span>B 組只對應 Saba 一個來源。12:40:00 Saba 關閉整個冠軍盤，所有來源都已關閉，玩法自動暫停：Base 與 Canonical 都顯示「—」，兩個投注項保留在名單上。Saba 重新開出後才恢復報價（R05-14）。</span>
+        </li>
+      </ol>
+
+      <h2 id="s4">畫面 3：尚未選擇冠軍盤</h2>
+      <div lang="en" class="frame">
+        <header class="top">
+          <nav aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../layout.html" title="Main menu">Outrights</a> <span aria-hidden="true">›</span> Odds History</nav>
+          <span>Language: English ▾ · ops.user ▾</span>
+        </header>
+        <main class="main odds-workspace">
+          <div class="page-head">
+            <div>
+              <h3>Outright Odds History</h3>
+              <div class="sub">Per-change canonical odds timeline</div>
+            </div>
+          </div>
+          <div class="filters odds-toolbar">
+            <div class="f">
+              <label for="s4-outright">Outright <span class="n">1</span></label>
+              <input class="box" id="s4-outright" type="search" list="outright-options" data-event-search placeholder="Competition / outright ID…" />
+            </div>
+          </div>
+          <div class="commentary-empty">Search for an outright to view its odds history.</div>
+        </main>
+      </div>
+      <ol class="notes">
+        <li>
+          <span class="n">1</span>
+          <span>從選單開啟時尚未選擇冠軍盤，頁面只提供 Outright 搜尋，並提示先輸入競賽名稱或統一冠軍盤編號。選定後才帶出冠軍盤摘要、Market Type、投注項清單，以及頁首右上的 Detail、Odds 與 Odds History。</span>
+        </li>
+      </ol>
+
+      <h2 id="s3">畫面 4：單筆變更明細</h2>
+      <div lang="en" class="frame">
+        <div class="backdrop odds-generation-preview">
+          <dialog class="modal odds-generation-dialog" data-tick-detail open aria-labelledby="detail-caption">
+            <div class="mh">
+              <div>
+                <strong id="detail-caption">Change Detail · Group Winner · Denmark <span class="n">1</span></strong>
+                <div>International Cup 2026 · Group A · O-81001</div>
+                <div class="l2">Recorded <time data-detail-date datetime="2026-11-30T13:21:57Z">2026-11-30 13:21:57</time></div>
+              </div>
+              <div class="result-nav">
+                <button type="button" class="btn" data-step="1">Prev</button>
+                <button type="button" class="btn" data-step="-1">Next</button>
+                <a href="#s1" data-close-detail aria-label="Close change detail">×</a>
+              </div>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Change detail sections">
+              <button type="button" class="on" role="tab" id="tab-providers" aria-selected="true" aria-controls="panel-providers" tabindex="0">Provider Odds <span class="n">2</span></button>
+              <button type="button" role="tab" id="tab-generation" aria-selected="false" aria-controls="panel-generation" tabindex="-1">Generation <span class="n">3</span></button>
+              <button type="button" role="tab" id="tab-trigger" aria-selected="false" aria-controls="panel-trigger" tabindex="-1">Trigger <span class="n">4</span></button>
+            </div>
+            <div class="mb">
+              <section id="panel-providers" role="tabpanel" aria-labelledby="tab-providers" tabindex="0"></section>
+              <section id="panel-generation" role="tabpanel" aria-labelledby="tab-generation" tabindex="0" hidden></section>
+              <section id="panel-trigger" role="tabpanel" aria-labelledby="tab-trigger" tabindex="0" hidden></section>
+              <noscript>Enable JavaScript to inspect the three sections of this change.</noscript>
+            </div>
+          </dialog>
+        </div>
+      </div>
+      <ol class="notes">
+        <li>
+          <span class="n">1</span>
+          <span>標題顯示冠軍盤賽事、玩法、投注項與記錄時間。Prev、Next 顯示同一投注項的相鄰紀錄，切換時保留目前頁籤，方便逐筆比對（R09-04）。</span>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <span>列出該筆當時各來源最新的原價，含同一玩法的全部投注項，因為去水與歸一要用到整組報價。13:21:57 可核對 Saba 四隊皆報 3.60、Sbobet 四隊皆報 3.80（R03-08、R05-08、R05-14）。</span>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <span>Generation 逐步列出各來源等比例去水後的無水機率、有開出該投注項的來源等權平均、歸一後的 Base，以及加水與取報價階後的 Canonical。13:21:56 Saba 四隊同價、Sbobet 仍為舊價，平均後丹麥的無水機率為 26.8%（R05A-04、R05A-08、R05A-15～16）。</span>
+        </li>
+        <li>
+          <span class="n">4</span>
+          <span>Trigger 列出觸發者、時間及前後的 Canonical。來源觸發的紀錄可核對來源時間與收到時間；13:05:00 可查暫停的操盤手與原因（R03-08、R05-11、R09-04）。</span>
+        </li>
+      </ol>
+    </div>
+    <script defer src="outright-odds-history.js"></script>
+  </body>
+</html>

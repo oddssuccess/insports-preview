@@ -1,0 +1,1116 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>單場賠率明細 wireframe</title>
+    <link rel="stylesheet" href="../wireframe.css" />
+    <link rel="stylesheet" href="../phase-4.css" />
+  </head>
+  <body>
+    <div class="doc">
+      <h1>單場賠率明細（Match Odds）</h1>
+      <p class="meta">
+        <b>日期</b>：2026-11-24 · <b>選單</b>：Matches › Odds › Match Odds · <b>對應 PRD</b>：<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/01-sports-and-markets-catalog.md">01 運動與玩法目錄</a>、
+        <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/04-event-data-and-mapping.md">04 賽事資料與對應</a>、
+        <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/05-odds-and-trading.md">05 賠率與操盤</a>、
+        <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/10-distributor-settings.md">10 經銷商設定</a>、
+        <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/12-market-settings.md">12 玩法設定</a> · <a href="../index.html">畫面索引</a>
+      </p>
+      <nav class="jump" aria-label="本頁段落">
+        <a href="#features">功能清單</a>
+        <span>畫面</span>
+        <a href="#s1">1 單場統一盤口</a>
+        <a href="#s4">2 僅有部分玩法的場次</a>
+        <a href="#s5">3 籃球盤口</a>
+        <a href="#s6">4 網球盤口</a>
+      </nav>
+      <table class="doc-t">
+        <tr><th>服務的工作</th><td>依計分項目、時段與玩法查看單場統一報價。</td></tr>
+        <tr><th>不在本頁</th><td><ul class="tight">
+          <li>多場並列的主要玩法：<a href="odds.html">單場賠率清單</a>。</li>
+          <li>經銷商提供哪些賠率格式、玩家看到的價格：10 的 R10-01、05 的 R05-20。</li>
+          <li>玩法設定模板的內容與指定：12 玩法設定。</li>
+        </ul></td></tr>
+      </table>
+
+      <p class="disclaimer">本頁是需求示意，用來說明畫面要提供哪些資訊與操作，不約束版面、元件或資料模型（見 <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/README.md#prd-與-spec-的分工">PRD 與 SPEC 的分工</a>）。畫面中的名稱與數字都是範例，時間皆為 UTC。畫面只畫主內容區，側邊主選單見<a href="../layout.html">共用版面</a>。</p>
+
+      <h2 id="features">功能清單</h2>
+      <table class="doc-t">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>功能</th>
+            <th>對應規則</th>
+            <th>畫面</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>查看賽事摘要：競賽與競賽 ID、主客隊與參賽方 ID、統一賽事識別、開賽時間、統一狀態與套用的玩法設定模板；網球另顯示賽制，滾球中另顯示比分與時段。</td>
+            <td>R01-25、R04-04、R04-12～14、R12-05</td>
+            <td><a href="#s1">畫面 1</a>、<a href="#s4">畫面 2</a>、<a href="#s5">畫面 3</a>、<a href="#s6">畫面 4</a></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>切換到本場的賽事明細、賠率歷史、文字轉播歷史與賽果。</td>
+            <td>R03-08、R04-04、R04-13、R09-04</td>
+            <td><a href="#s1">畫面 1</a></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>依計分項目與時段查閱已發布的盤口與各條盤口線，可重新整理。</td>
+            <td>R01-17、R04-11、R05-03～09、R05-13</td>
+            <td><a href="#s1">畫面 1</a>、<a href="#s5">畫面 3</a>、<a href="#s6">畫面 4</a></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>切換賠率格式：玩法支援所選格式時換算顯示，不支援時維持該玩法的預設格式。</td>
+            <td>R05-01、R05-02、R05-18、R10-01</td>
+            <td><a href="#s1">畫面 1</a></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>查看只有部分玩法的場次。</td>
+            <td>R01-17、R05-06～07、R12-09～10</td>
+            <td><a href="#s4">畫面 2</a></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>標示價格上升或下降的投注項</td>
+            <td>—</td>
+            <td><a href="#s1">畫面 1</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="s1">畫面 1：單場統一盤口</h2>
+      <div lang="en" class="frame">
+        <header class="top">
+          <nav aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../layout.html" title="Main menu">Matches</a> <span aria-hidden="true">›</span> Odds <span aria-hidden="true">›</span> Match Odds</nav>
+          <span>Language: English ▾ · ops.user ▾</span>
+        </header>
+        <main class="main odds-workspace" data-more-markets>
+          <div class="page-head">
+            <div>
+              <a href="odds.html">‹ Back to Odds</a>
+              <h3>Match Odds</h3>
+              <div class="sub">Every canonical market offered for this match</div>
+            </div>
+            <nav class="source-heading" aria-label="Match views">
+              <span class="n">1</span>
+              <a class="btn" href="match-detail.html">Detail</a>
+              <a class="btn" href="match-commentary-history.html">Commentary</a>
+              <a class="btn" href="match-result.html">Result</a>
+              <span class="btn pri" aria-current="page">Odds</span>
+              <a class="btn" href="match-odds-history.html#s1">Odds History</a>
+            </nav>
+          </div>
+          <div class="match-context match-summary">
+            <div>
+              <div class="l2">AFC CHAMPIONS LEAGUE ELITE · T-10045 <span class="n">2</span></div>
+              <b>Pohang Steelers vs Gamba Osaka</b>
+              <div class="l2">Home · C-10644 &nbsp; / &nbsp; Away · C-7338</div>
+              <div class="l2">M-270101 · <time datetime="2026-11-30T18:00Z">2026-11-30 18:00</time></div>
+            </div>
+            <div>
+              Not started
+              <div class="l2">Template 16</div>
+            </div>
+          </div>
+          <div class="filters odds-toolbar" data-match-market-toolbar>
+            <div class="f">
+              <label>
+                Score unit
+                <span class="n">3</span>
+              </label>
+              <div class="bucket" role="group" aria-label="Score unit">
+                <button type="button" data-unit="Goal" aria-pressed="true" class="btn on">Goal (6)</button>
+                <button type="button" data-unit="Corner" aria-pressed="false" class="btn">Corner (1)</button>
+              </div>
+            </div>
+            <div class="f">
+              <label>Period</label>
+              <div class="bucket" role="group" aria-label="Period">
+                <button class="btn" type="button" data-period="Regular Time" data-under="Goal">Regular Time (4)</button>
+                <button class="btn" type="button" data-period="1st Half" data-under="Goal">1st Half (2)</button>
+                <button class="btn" type="button" data-period="Regular Time" data-under="Corner" hidden>Regular Time (1)</button>
+              </div>
+            </div>
+            <div class="f">
+              <label>Odds format <span class="n">4</span></label>
+              <select class="box" data-format aria-label="Odds format">
+                <option>Decimal</option>
+                <option>Malay</option>
+                <option>Hong Kong</option>
+                <option>Indonesian</option>
+              </select>
+            </div>
+            <button type="button" class="btn" data-refresh-markets>Refresh</button> <span class="n">5</span>
+          </div>
+          <section data-market-scope="Goal" data-period-name="Regular Time">
+            <div class="bar">
+              <b>Regular Time</b>
+              <span class="l2">4 markets</span>
+            </div>
+            <div class="odds-market-grid">
+              <section class="panel">
+                <div class="ph">Handicap <span class="n">6</span></div>
+                <div class="pb">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th scope="col">Line</th>
+                        <th scope="col">Home</th>
+                        <th scope="col">Away</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>−0.75</td>
+                        <td data-price-movement="up"><b data-decimal="2.72">2.72</b> <span aria-label="Price increased">↑</span> <span class="n">10</span></td>
+                        <td data-price-movement="down"><b data-decimal="1.51">1.51</b> <span aria-label="Price decreased">↓</span></td>
+                      </tr>
+                      <tr>
+                        <td>−0.50</td>
+                        <td><b data-decimal="2.27">2.27</b></td>
+                        <td><b data-decimal="1.71">1.71</b></td>
+                      </tr>
+                      <tr>
+                        <td>−0.25</td>
+                        <td><b data-decimal="1.93">1.93</b></td>
+                        <td><b data-decimal="1.99">1.99</b></td>
+                      </tr>
+                      <tr>
+                        <td>0.00</td>
+                        <td><b data-decimal="1.60">1.60</b></td>
+                        <td><b data-decimal="2.47">2.47</b></td>
+                      </tr>
+                      <tr>
+                        <td>+0.25</td>
+                        <td><b data-decimal="1.45">1.45</b></td>
+                        <td><b data-decimal="2.93">2.93</b></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="panel">
+                <div class="ph">Over/Under <span class="n">7</span></div>
+                <div class="pb">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th scope="col">Line</th>
+                        <th scope="col">Over</th>
+                        <th scope="col">Under</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>1.75</td>
+                        <td><b data-decimal="1.51">1.51</b></td>
+                        <td><b data-decimal="2.72">2.72</b></td>
+                      </tr>
+                      <tr>
+                        <td>2.00</td>
+                        <td><b data-decimal="1.65">1.65</b></td>
+                        <td><b data-decimal="2.35">2.35</b></td>
+                      </tr>
+                      <tr>
+                        <td>2.25</td>
+                        <td><b data-decimal="1.92">1.92</b></td>
+                        <td><b data-decimal="2.00">2.00</b></td>
+                      </tr>
+                      <tr>
+                        <td>2.50</td>
+                        <td><b data-decimal="2.16">2.16</b></td>
+                        <td><b data-decimal="1.76">1.76</b></td>
+                      </tr>
+                      <tr>
+                        <td>2.75</td>
+                        <td><b data-decimal="2.49">2.49</b></td>
+                        <td><b data-decimal="1.60">1.60</b></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="panel">
+                <div class="ph">1X2 <span class="n">8</span></div>
+                <div class="pb">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th scope="col">Home</th>
+                        <th scope="col">Draw</th>
+                        <th scope="col">Away</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><b data-decimal="2.20" data-three-way>2.20</b></td>
+                        <td><b data-decimal="3.20" data-three-way>3.20</b></td>
+                        <td><b data-decimal="3.40" data-three-way>3.40</b></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="panel">
+                <div class="ph">Odd/Even <span class="n">9</span></div>
+                <div class="pb">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th scope="col">Odd</th>
+                        <th scope="col">Even</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><b data-decimal="1.99">1.99</b></td>
+                        <td><b data-decimal="1.93">1.93</b></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </section>
+          <section data-market-scope="Goal" data-period-name="1st Half">
+            <div class="bar">
+              <b>1st Half</b>
+              <span class="l2">2 markets</span>
+            </div>
+            <div class="odds-market-grid">
+              <section class="panel">
+                <div class="ph">1H Handicap</div>
+                <div class="pb">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th scope="col">Line</th>
+                        <th scope="col">Home</th>
+                        <th scope="col">Away</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>0.00</td>
+                        <td><b data-decimal="1.68">1.68</b></td>
+                        <td><b data-decimal="2.32">2.32</b></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="panel">
+                <div class="ph">1H Over/Under</div>
+                <div class="pb">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th scope="col">Line</th>
+                        <th scope="col">Over</th>
+                        <th scope="col">Under</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>1.00</td>
+                        <td><b data-decimal="1.83">1.83</b></td>
+                        <td><b data-decimal="2.08">2.08</b></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </section>
+          <section data-market-scope="Corner" data-period-name="Regular Time" hidden>
+            <div class="bar">
+              <b>Regular Time</b>
+              <span class="l2">1 market</span>
+            </div>
+            <div class="odds-market-grid">
+              <section class="panel">
+                <div class="ph">Corner Over/Under</div>
+                <div class="pb">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th scope="col">Line</th>
+                        <th scope="col">Over</th>
+                        <th scope="col">Under</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>9.5</td>
+                        <td><b data-decimal="2.04">2.04</b></td>
+                        <td><b data-decimal="1.88">1.88</b></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </section>
+        </main>
+      </div>
+      <ol class="notes">
+        <li>
+          <span class="n">1</span>
+          <span>Detail、Commentary、Result、Odds History 分別開啟本場的賽事明細、文字轉播歷史、賽果與賠率歷史（R03-08、R04-04、R04-13、R09-04）。</span>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <span>賽事摘要沿用<a href="match-detail.html#s1">賽事明細</a>的版面：比賽資訊（競賽與競賽 ID、主客隊與參賽方 ID、統一賽事識別、開賽時間）、比分與統一狀態，下方為本場套用的玩法設定模板；未開始的場次不顯示比分。主隊在前、客隊在後，Pohang 為主隊；Not started 是統一狀態的未開始（R01-25、R04-04、R04-12、R12-05）。</span>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <span>計分項目與時段按鈕括號內的數字是已發布的玩法數。本場進球共有六個玩法，四個屬常規時間，兩個屬上半場；切到角球只顯示常規時間大小 9.5。再點一次已選的時段可取消篩選（R01-17、R04-11）。</span>
+        </li>
+        <li>
+          <span class="n">4</span>
+          <span>賠率格式可選 Decimal（歐洲盤）、Malay（馬來盤）、Hong Kong（香港盤）與 Indonesian（印尼盤），只改變價格的表示方式。玩法支援所選格式時，價格換算成該格式顯示；不支援時維持該玩法的預設格式，見 1X2（R05-01、R05-02、R05-18、R10-01）。</span>
+        </li>
+        <li>
+          <span class="n">5</span>
+          <span>Refresh 重新讀取本場目前已發布的報價。</span>
+        </li>
+        <li>
+          <span class="n">6</span>
+          <span>讓分線以主隊為準。例如 −0.25 這一列報的是主隊 −0.25、客隊 +0.25 的價格。常規時間的讓分與大小是進球模型的必要錨定玩法；模型以自己的平衡線為中心開出多條線，本例是五條（R01-25、R05-06、R05-13）。</span>
+        </li>
+        <li>
+          <span class="n">7</span>
+          <span>大小線以進球數為準，Over、Under 分別是大、小的價格；同樣以平衡線 2.25 為中心開出五條（R05-13）。</span>
+        </li>
+        <li>
+          <span class="n">8</span>
+          <span>獨贏（三項）有主、和、客三個投注項，預設格式為歐洲盤；所選格式不支援時維持歐洲盤（R05-18）。</span>
+        </li>
+        <li>
+          <span class="n">9</span>
+          <span>常規時間的讓分、大小、獨贏與單雙都由進球模型定價；單雙屬衍生玩法，用同一組模型參數算出總進球為單數與雙數的機率（R05-04～05、R05B-03）。</span>
+        </li>
+        <li>
+          <span class="n">10</span>
+          <span>↑、↓ 表示該價格與同一投注項的上一筆統一報價相比上升或下降，以歐洲盤比較，換算其他格式時箭頭不變；例如 讓分 −0.75 的主隊價上升到 2.72，客隊價下降到 1.51。價格沒有變動的不標示。</span>
+        </li>
+      </ol>
+
+      <h2 id="s4">畫面 2：僅有部分玩法的場次</h2>
+      <div lang="en" class="frame">
+        <header class="top">
+          <nav aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../layout.html" title="Main menu">Matches</a> <span aria-hidden="true">›</span> Odds <span aria-hidden="true">›</span> Match Odds</nav>
+          <span>Language: English ▾ · ops.user ▾</span>
+        </header>
+        <main class="main odds-workspace" data-more-markets>
+          <div class="page-head">
+            <div>
+              <a href="odds.html">‹ Back to Odds</a>
+              <h3>Match Odds</h3>
+              <div class="sub">Every canonical market offered for this match</div>
+            </div>
+            <nav class="source-heading" aria-label="Match views">
+              <a class="btn" href="match-detail.html">Detail</a>
+              <a class="btn" href="match-commentary-history.html">Commentary</a>
+              <a class="btn" href="match-result.html">Result</a>
+              <span class="btn pri" aria-current="page">Odds</span>
+              <a class="btn" href="match-odds-history.html#s1">Odds History</a>
+            </nav>
+          </div>
+          <div class="match-context match-summary">
+            <div>
+              <div class="l2">AFC CHAMPIONS LEAGUE ELITE · T-10045</div>
+              <b>Buriram United vs Kashima Antlers</b>
+              <div class="l2">Home · C-23211 &nbsp; / &nbsp; Away · C-7331</div>
+              <div class="l2">M-270102 · <time datetime="2026-11-30T18:30Z">2026-11-30 18:30</time></div>
+            </div>
+            <div>
+              Not started
+              <div class="l2">Template 16</div>
+            </div>
+          </div>
+          <div class="filters odds-toolbar" data-match-market-toolbar>
+            <div class="f">
+              <label>
+                Score unit
+                <span class="n">1</span>
+              </label>
+              <div class="bucket" role="group" aria-label="Score unit">
+                <button type="button" data-unit="Goal" aria-pressed="true" class="btn on">Goal (1)</button>
+                <button type="button" data-unit="Corner" aria-pressed="false" class="btn">Corner (1)</button>
+              </div>
+            </div>
+            <div class="f">
+              <label>Period</label>
+              <div class="bucket" role="group" aria-label="Period">
+                <button class="btn" type="button" data-period="1st Half" data-under="Goal">1st Half (1)</button>
+                <button class="btn" type="button" data-period="Regular Time" data-under="Corner" hidden>Regular Time (1)</button>
+              </div>
+            </div>
+            <div class="f">
+              <label>Odds format</label>
+              <select class="box" data-format aria-label="Odds format">
+                <option>Decimal</option>
+                <option>Malay</option>
+                <option>Hong Kong</option>
+                <option>Indonesian</option>
+              </select>
+            </div>
+            <button type="button" class="btn" data-refresh-markets>Refresh</button>
+          </div>
+          <section data-market-scope="Corner" data-period-name="Regular Time" hidden>
+            <div class="bar">
+              <b>Regular Time</b>
+              <span class="l2">1 market</span>
+            </div>
+            <div class="odds-market-grid">
+              <section class="panel">
+                <div class="ph">Corner Over/Under</div>
+                <div class="pb">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th scope="col">Line</th>
+                        <th scope="col">Over</th>
+                        <th scope="col">Under</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>8.5</td>
+                        <td><b data-decimal="1.96">1.96</b></td>
+                        <td><b data-decimal="1.96">1.96</b></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </section>
+          <section data-market-scope="Goal" data-period-name="1st Half">
+            <div class="bar">
+              <b>1st Half</b>
+              <span class="l2">1 market</span>
+            </div>
+            <div class="odds-market-grid">
+              <section class="panel">
+                <div class="ph">1H Handicap <span class="n">2</span></div>
+                <div class="pb">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th scope="col">Line</th>
+                        <th scope="col">Home</th>
+                        <th scope="col">Away</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>0.00</td>
+                        <td><b data-decimal="1.88">1.88</b></td>
+                        <td><b data-decimal="2.04">2.04</b></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </section>
+        </main>
+      </div>
+      <ol class="notes">
+        <li>
+          <span class="n">1</span>
+          <span>Buriram 本場有兩個不同範圍的統一盤口。選進球可查上半場讓分，選角球可查常規時間大小。計分項目依目錄的順序排列，預設選第一個，本例為進球。按鈕只計入該範圍已發布的玩法（R01-17、R04-11、R05-07）。</span>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <span>上半場讓分 0.00 的主、客各報 1.88、2.04。各玩法須分別符合自己的開盤條件，單憑某項已有報價，無法判定本場其他玩法的供價狀態（R05-06～07、R12-09～10）。</span>
+        </li>
+      </ol>
+
+      <h2 id="s5">畫面 3：籃球盤口</h2>
+      <div lang="en" class="frame">
+        <header class="top">
+          <nav aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../layout.html" title="Main menu">Matches</a> <span aria-hidden="true">›</span> Odds <span aria-hidden="true">›</span> Match Odds</nav>
+          <span>Language: English ▾ · ops.user ▾</span>
+        </header>
+        <main class="main odds-workspace" data-more-markets>
+          <div class="page-head">
+            <div>
+              <a href="odds.html">‹ Back to Odds</a>
+              <h3>Match Odds</h3>
+              <div class="sub">Every canonical market offered for this match</div>
+            </div>
+            <nav class="source-heading" aria-label="Match views">
+              <a class="btn" href="match-detail.html#s1-basketball">Detail</a>
+              <button class="btn" type="button" disabled title="No commentary available for this sport">Commentary</button> <span class="n">1</span>
+              <a class="btn" href="match-result.html#s3-basketball">Result</a>
+              <span class="btn pri" aria-current="page">Odds</span>
+              <a class="btn" href="match-odds-history.html#s1">Odds History</a>
+            </nav>
+          </div>
+          <div class="match-context match-summary">
+            <div>
+              <div class="l2">BSKT CUP · T-60200</div>
+              <b>Sharks vs Tigers</b>
+              <div class="l2">Home · C-60211 &nbsp; / &nbsp; Away · C-60214</div>
+              <div class="l2">M-287113 · <time datetime="2026-11-24T17:00Z">2026-11-24 17:00</time></div>
+            </div>
+            <div>
+              <b>11 : 9</b> <span class="n">2</span>
+              <div class="l2">Q1 4:13 · Live</div>
+              <div class="l2">Template 30</div>
+            </div>
+          </div>
+          <div class="filters odds-toolbar" data-match-market-toolbar>
+            <div class="f">
+              <label>Score unit</label>
+              <div class="bucket" role="group" aria-label="Score unit">
+                <button type="button" data-unit="Points" aria-pressed="true" class="btn on">Points (5)</button>
+              </div>
+            </div>
+            <div class="f">
+              <label>Period <span class="n">3</span></label>
+              <div class="bucket" role="group" aria-label="Period">
+                <button class="btn" type="button" data-period="Whole Match" data-under="Points">Whole Match (3)</button>
+                <button class="btn" type="button" data-period="1st Half" data-under="Points">1st Half (2)</button>
+              </div>
+            </div>
+            <div class="f">
+              <label>Odds format</label>
+              <select class="box" data-format aria-label="Odds format">
+                <option>Decimal</option>
+                <option>Malay</option>
+                <option>Hong Kong</option>
+                <option>Indonesian</option>
+              </select>
+            </div>
+            <button type="button" class="btn" data-refresh-markets>Refresh</button>
+          </div>
+          <section data-market-scope="Points" data-period-name="Whole Match">
+            <div class="bar">
+              <b>Whole Match</b>
+              <span class="l2">3 markets</span>
+            </div>
+            <div class="odds-market-grid">
+              <section class="panel">
+                <div class="ph">Moneyline <span class="n">4</span></div>
+                <div class="pb">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th scope="col">Home</th>
+                        <th scope="col">Away</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><b data-decimal="1.42">1.42</b></td>
+                        <td><b data-decimal="2.39">2.39</b></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="panel">
+                <div class="ph">Handicap</div>
+                <div class="pb">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th scope="col">Line</th>
+                        <th scope="col">Home</th>
+                        <th scope="col">Away</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>−5.5</td>
+                        <td><b data-decimal="1.84">1.84</b></td>
+                        <td><b data-decimal="1.86">1.86</b></td>
+                      </tr>
+                      <tr>
+                        <td>−4.5</td>
+                        <td><b data-decimal="1.76">1.76</b></td>
+                        <td><b data-decimal="1.94">1.94</b></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="panel">
+                <div class="ph">Over/Under <span class="n">5</span></div>
+                <div class="pb">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th scope="col">Line</th>
+                        <th scope="col">Over</th>
+                        <th scope="col">Under</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>152.5</td>
+                        <td><b data-decimal="1.85">1.85</b></td>
+                        <td><b data-decimal="1.85">1.85</b></td>
+                      </tr>
+                      <tr>
+                        <td>153.5</td>
+                        <td><b data-decimal="1.85">1.85</b></td>
+                        <td><b data-decimal="1.85">1.85</b></td>
+                      </tr>
+                      <tr>
+                        <td>154.5</td>
+                        <td><b data-decimal="1.89">1.89</b></td>
+                        <td><b data-decimal="1.81">1.81</b></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </section>
+          <section data-market-scope="Points" data-period-name="1st Half">
+            <div class="bar">
+              <b>1st Half</b>
+              <span class="l2">2 markets</span>
+            </div>
+            <div class="odds-market-grid">
+              <section class="panel">
+                <div class="ph">1H Handicap</div>
+                <div class="pb">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th scope="col">Line</th>
+                        <th scope="col">Home</th>
+                        <th scope="col">Away</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>−4.5</td>
+                        <td><b data-decimal="1.82">1.82</b></td>
+                        <td><b data-decimal="1.88">1.88</b></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="panel">
+                <div class="ph">1H Over/Under</div>
+                <div class="pb">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th scope="col">Line</th>
+                        <th scope="col">Over</th>
+                        <th scope="col">Under</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>75.5</td>
+                        <td><b data-decimal="1.89">1.89</b></td>
+                        <td><b data-decimal="1.81">1.81</b></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </section>
+        </main>
+      </div>
+      <ol class="notes">
+        <li>
+          <span class="n">1</span>
+          <span>只有提供文字轉播的運動可開啟 Commentary；籃球與網球沒有文字轉播，按鈕停用，與<a href="match-detail.html#s1-basketball">賽事明細</a>相同。</span>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <span>滾球中的場次在摘要顯示統一比分與目前節次，Q1 4:13 是第 1 節及該節剩餘時間（R04-12～14）。</span>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <span>Points 表示以得分計算。Whole Match（全場）含加時賽，1st Half 只計第 1、2 節（R01-17，見<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/catalog/sports/02-basketball.md">籃球時段</a>）。</span>
+        </li>
+        <li>
+          <span class="n">4</span>
+          <span>籃球採共識定價。每個完整來源先各自去水，再將同一線的無水機率等權平均、歸一，取倒數得到基礎賠率（R05-03、R05-05、R05-08～09、R05A-04）。</span>
+        </li>
+        <li>
+          <span class="n">5</span>
+          <span>大小只列來源實際開出且至少有一個完整來源參與的線，本例是 152.5、153.5 與 154.5。某來源只提供一邊時，該來源不參與這條線的定價（R05-08～09、R05-13）。</span>
+        </li>
+      </ol>
+
+      <h2 id="s6">畫面 4：網球盤口</h2>
+      <div lang="en" class="frame">
+        <header class="top">
+          <nav aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../layout.html" title="Main menu">Matches</a> <span aria-hidden="true">›</span> Odds <span aria-hidden="true">›</span> Match Odds</nav>
+          <span>Language: English ▾ · ops.user ▾</span>
+        </header>
+        <main class="main odds-workspace" data-more-markets>
+          <div class="page-head">
+            <div>
+              <a href="odds.html">‹ Back to Odds</a>
+              <h3>Match Odds</h3>
+              <div class="sub">Every canonical market offered for this match</div>
+            </div>
+            <nav class="source-heading" aria-label="Match views">
+              <a class="btn" href="match-detail.html#s1-tennis">Detail</a>
+              <button class="btn" type="button" disabled title="No commentary available for this sport">Commentary</button>
+              <a class="btn" href="match-result.html#s3-tennis">Result</a>
+              <span class="btn pri" aria-current="page">Odds</span>
+              <a class="btn" href="match-odds-history.html#s1">Odds History</a>
+            </nav>
+          </div>
+          <div class="match-context match-summary">
+            <div>
+              <div class="l2">ATP FINALS · T-40112</div>
+              <b>Carlos Alcaraz vs Jannik Sinner</b>
+              <div class="l2">Home · C-4101 &nbsp; / &nbsp; Away · C-4102 &nbsp; · &nbsp; Best of 3 <span class="n">1</span></div>
+              <div class="l2">M-287205 · <time datetime="2026-11-30T13:00Z">2026-11-30 13:00</time></div>
+            </div>
+            <div>
+              Not started
+              <div class="l2">Template 22</div>
+            </div>
+          </div>
+          <div class="filters odds-toolbar" data-match-market-toolbar>
+            <div class="f">
+              <label>Score unit <span class="n">2</span></label>
+              <div class="bucket" role="group" aria-label="Score unit">
+                <button type="button" data-unit="Set" aria-pressed="true" class="btn on">Set (3)</button>
+                <button type="button" data-unit="Game" aria-pressed="false" class="btn">Game (6)</button>
+              </div>
+            </div>
+            <div class="f">
+              <label>Period</label>
+              <div class="bucket" role="group" aria-label="Period">
+                <button class="btn" type="button" data-period="Whole Match" data-under="Set">Whole Match (3)</button>
+                <button class="btn" type="button" data-period="Whole Match" data-under="Game">Whole Match (3)</button>
+                <button class="btn" type="button" data-period="Set 1" data-under="Game">Set 1 (3)</button>
+              </div>
+            </div>
+            <div class="f">
+              <label>Odds format</label>
+              <select class="box" data-format aria-label="Odds format">
+                <option>Decimal</option>
+                <option>Malay</option>
+                <option>Hong Kong</option>
+                <option>Indonesian</option>
+              </select>
+            </div>
+            <button type="button" class="btn" data-refresh-markets>Refresh</button>
+          </div>
+          <section data-market-scope="Set" data-period-name="Whole Match">
+            <div class="bar">
+              <b>Whole Match</b>
+              <span class="l2">3 markets</span>
+            </div>
+            <div class="odds-market-grid">
+              <section class="panel">
+                <div class="ph">Moneyline <span class="n">3</span></div>
+                <div class="pb">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th scope="col">Home</th>
+                        <th scope="col">Away</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><b data-decimal="1.68">1.68</b></td>
+                        <td><b data-decimal="2.22">2.22</b></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="panel">
+                <div class="ph">Handicap <span class="n">4</span></div>
+                <div class="pb">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th scope="col">Line</th>
+                        <th scope="col">Home</th>
+                        <th scope="col">Away</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>−1.5</td>
+                        <td><b data-decimal="2.62">2.62</b></td>
+                        <td><b data-decimal="1.50">1.50</b></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="panel">
+                <div class="ph">Over/Under</div>
+                <div class="pb">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th scope="col">Line</th>
+                        <th scope="col">Over</th>
+                        <th scope="col">Under</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>2.5</td>
+                        <td><b data-decimal="2.10">2.10</b></td>
+                        <td><b data-decimal="1.74">1.74</b></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </section>
+          <section data-market-scope="Game" data-period-name="Whole Match" hidden>
+            <div class="bar">
+              <b>Whole Match</b>
+              <span class="l2">3 markets</span>
+            </div>
+            <div class="odds-market-grid">
+              <section class="panel">
+                <div class="ph">Handicap</div>
+                <div class="pb">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th scope="col">Line</th>
+                        <th scope="col">Home</th>
+                        <th scope="col">Away</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>−3.5</td>
+                        <td><b data-decimal="2.05">2.05</b></td>
+                        <td><b data-decimal="1.78">1.78</b></td>
+                      </tr>
+                      <tr>
+                        <td>−2.5</td>
+                        <td><b data-decimal="1.86">1.86</b></td>
+                        <td><b data-decimal="1.95">1.95</b></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="panel">
+                <div class="ph">Over/Under</div>
+                <div class="pb">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th scope="col">Line</th>
+                        <th scope="col">Over</th>
+                        <th scope="col">Under</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>22.5</td>
+                        <td><b data-decimal="1.83">1.83</b></td>
+                        <td><b data-decimal="1.98">1.98</b></td>
+                      </tr>
+                      <tr>
+                        <td>23.5</td>
+                        <td><b data-decimal="2.02">2.02</b></td>
+                        <td><b data-decimal="1.80">1.80</b></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="panel">
+                <div class="ph">Odd/Even</div>
+                <div class="pb">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th scope="col">Odd</th>
+                        <th scope="col">Even</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><b data-decimal="1.90">1.90</b></td>
+                        <td><b data-decimal="1.90">1.90</b></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </section>
+          <section data-market-scope="Game" data-period-name="Set 1" hidden>
+            <div class="bar">
+              <b>Set 1</b>
+              <span class="l2">3 markets</span>
+            </div>
+            <div class="odds-market-grid">
+              <section class="panel">
+                <div class="ph">Set 1 Moneyline</div>
+                <div class="pb">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th scope="col">Home</th>
+                        <th scope="col">Away</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><b data-decimal="1.80">1.80</b></td>
+                        <td><b data-decimal="2.02">2.02</b></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="panel">
+                <div class="ph">Set 1 Handicap</div>
+                <div class="pb">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th scope="col">Line</th>
+                        <th scope="col">Home</th>
+                        <th scope="col">Away</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>−1.5</td>
+                        <td><b data-decimal="2.00">2.00</b></td>
+                        <td><b data-decimal="1.82">1.82</b></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="panel">
+                <div class="ph">Set 1 Over/Under</div>
+                <div class="pb">
+                  <table class="grid odds-matrix">
+                    <thead>
+                      <tr>
+                        <th scope="col">Line</th>
+                        <th scope="col">Over</th>
+                        <th scope="col">Under</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>9.5</td>
+                        <td><b data-decimal="1.88">1.88</b></td>
+                        <td><b data-decimal="1.92">1.92</b></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </section>
+        </main>
+      </div>
+      <ol class="notes">
+        <li>
+          <span class="n">1</span>
+          <span>網球摘要另顯示賽制，本場為三盤兩勝（Best of 3）。賽制決定有哪些盤可開玩法，三盤兩勝只有 Set 1～Set 3（見<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/catalog/sports/03-tennis.md">網球</a>）。</span>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <span>網球的計分項目是 Set（盤數）與 Game（局數）。盤數玩法只有全場（Whole Match）；局數玩法另有各盤（Set 1～Set 5），本例只發布第 1 盤，沒有玩法的時段不列出（R01-17，見<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/catalog/sports/03-tennis.md">網球時段</a>）。切到 Game 可看全場局數的讓分、大小與單雙，以及第 1 盤的獨贏、讓分與大小。</span>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <span>網球目前不在模型範圍內，所有玩法都採共識定價：每個完整來源先各自去水，再將同一線的無水機率等權平均、歸一，取倒數得到基礎賠率（R05-03、R05-05、R05-08～09、R05A-04）。</span>
+        </li>
+        <li>
+          <span class="n">4</span>
+          <span>盤數讓分 −1.5 表示主隊（Alcaraz）須以 2 : 0 獲勝才算贏；局數讓分同樣以主隊為準（R01-25）。</span>
+        </li>
+      </ol>
+
+    </div>
+    <script>
+      for (const view of document.querySelectorAll('[data-more-markets]')) {
+        const units = [...view.querySelectorAll('[data-unit]')];
+        const periods = [...view.querySelectorAll('[data-period]')];
+        const format = view.querySelector('[data-format]');
+        let unit = (units.find((b) => b.getAttribute('aria-pressed') === 'true') || units[0]).dataset.unit;
+        let period = '';
+        function update() {
+          for (const b of units) {
+            b.classList.toggle('on', b.dataset.unit === unit);
+            b.setAttribute('aria-pressed', String(b.dataset.unit === unit));
+          }
+          for (const b of periods) {
+            b.hidden = b.dataset.under !== unit;
+            const on = !b.hidden && b.dataset.period === period;
+            b.classList.toggle('on', on);
+            b.setAttribute('aria-pressed', String(on));
+          }
+          for (const group of view.querySelectorAll('[data-market-scope]'))
+            group.hidden = group.dataset.marketScope !== unit || (period && group.dataset.periodName !== period);
+          for (const cell of view.querySelectorAll('[data-decimal]')) {
+            const d = Number(cell.dataset.decimal),
+              profit = d - 1;
+            let price = d;
+            switch (cell.hasAttribute('data-three-way') ? 'Decimal' : format.value) {
+              case 'Malay':
+                price = profit > 1 ? -1 / profit : profit;
+                break;
+              case 'Hong Kong':
+                price = profit;
+                break;
+              case 'Indonesian':
+                price = profit < 1 ? -1 / profit : profit;
+                break;
+            }
+            cell.textContent = price.toFixed(2);
+          }
+        }
+        units.forEach(
+          (b) =>
+            (b.onclick = () => {
+              unit = b.dataset.unit;
+              period = '';
+              update();
+            }),
+        );
+        periods.forEach(
+          (b) =>
+            (b.onclick = () => {
+              period = period === b.dataset.period ? '' : b.dataset.period;
+              update();
+            }),
+        );
+        format.onchange = update;
+        view.querySelector('[data-refresh-markets]').onclick = update;
+        update();
+      }
+    </script>
+  </body>
+</html>

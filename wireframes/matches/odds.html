@@ -1,0 +1,1076 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>單場賠率清單 wireframe</title>
+    <link rel="stylesheet" href="../wireframe.css" />
+    <link rel="stylesheet" href="../phase-4.css" />
+  </head>
+  <body>
+    <div class="doc">
+      <h1>單場賠率清單（Matches › Odds）</h1>
+      <p class="meta">
+        <b>日期</b>：2026-11-24 · <b>選單</b>：Matches › Odds · <b>對應 PRD</b>：<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/01-sports-and-markets-catalog.md">01 運動與玩法目錄</a>、
+        <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/04-event-data-and-mapping.md">04 賽事資料與對應</a>、
+        <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/05-odds-and-trading.md">05 賠率與操盤</a>、
+        <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/10-distributor-settings.md">10 經銷商設定</a>、
+        <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/12-market-settings.md">12 玩法設定</a> · <a href="../index.html">畫面索引</a>
+      </p>
+      <nav class="jump" aria-label="本頁段落">
+        <a href="#features">功能清單</a>
+        <span>畫面</span>
+        <a href="#s1">1 滾球賠率</a>
+        <a href="#s2">2 賽前賠率</a>
+        <a href="#s3">3 沒有符合條件的統一賠率</a>
+        <a href="#s4">4 選擇競賽</a>
+      </nav>
+      <table class="doc-t">
+        <tr><th>服務的工作</th><td>依運動與競賽查看滾球與賽前場次，比較同場各主要玩法的統一報價。</td></tr>
+        <tr><th>不在本頁</th><td><ul class="tight">
+          <li>單一盤口線的價格走勢與產價過程：<a href="match-odds-history.html">單場賠率歷史</a>。</li>
+          <li>單場所有玩法的報價：<a href="match-odds.html">單場賠率明細</a>。</li>
+          <li>各來源自己的賠率清單：<a href="../provider/matches/odds.html">Provider › Matches › Odds</a>。</li>
+          <li>經銷商提供哪些賠率格式、玩家看到的價格：10 的 R10-01、05 的 R05-20。</li>
+          <li>玩法設定模板的內容與指定：12 玩法設定。</li>
+        </ul></td></tr>
+      </table>
+
+      <p class="disclaimer">本頁是需求示意，用來說明畫面要提供哪些資訊與操作，不約束版面、元件或資料模型（見 <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/README.md#prd-與-spec-的分工">PRD 與 SPEC 的分工</a>）。畫面中的名稱與數字都是範例，時間皆為 UTC。畫面只畫主內容區，側邊主選單見<a href="../layout.html">共用版面</a>。</p>
+
+      <h2 id="features">功能清單</h2>
+      <table class="doc-t">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>功能</th>
+            <th>對應規則</th>
+            <th>畫面</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>按運動、日期、名稱或識別查詢，依競賽分組並可收合，可依競賽篩選。</td>
+            <td>R01-28、R04-04</td>
+            <td><a href="#s1">畫面 1</a>、<a href="#s3">畫面 3</a>、<a href="#s4">畫面 4</a></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>切換賠率格式：歐洲盤、馬來盤、香港盤、印尼盤。</td>
+            <td>R05-01、R05-02、R05-18、R10-01</td>
+            <td><a href="#s1">畫面 1</a></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>依運動列出主要玩法的各條盤口線，查看滾球比分、時段與套用的玩法設定模板。</td>
+            <td>R01-17、R01-25、R04-12～14、R05-07、R05-13、R12-05、HDP-02</td>
+            <td><a href="#s1">畫面 1</a></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>查看賽前場次的開賽時間與報價，由盤口線進入價格歷史。</td>
+            <td>R04-12、R05-13、R09-04</td>
+            <td><a href="#s2">畫面 2</a></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>顯示查無統一報價的狀態。</td>
+            <td>R04-04、R05-06～07</td>
+            <td><a href="#s3">畫面 3</a></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>標示價格上升或下降的投注項</td>
+            <td>—</td>
+            <td><a href="#s1">畫面 1</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="s1">畫面 1：滾球賠率</h2>
+      <p>各運動列出的玩法不同（R01-17）。以下以足球、籃球、網球為例，其餘欄位與操作各運動相同，說明見足球範例。</p>
+
+      <h3 class="example" id="s1-soccer">足球</h3>
+      <div lang="en" class="frame">
+        <header class="top">
+          <nav aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../layout.html" title="Main menu">Matches</a> <span aria-hidden="true">›</span> Odds</nav>
+          <span>Language: English ▾ · ops.user ▾</span>
+        </header>
+        <main class="main odds-workspace" data-odds-board>
+          <div class="page-head">
+            <div>
+              <h3>Match Odds</h3>
+              <div class="sub">Canonical match odds <span class="n">1</span></div>
+            </div>
+          </div>
+          <div class="filters odds-toolbar">
+            <div class="f">
+              <label>Sport</label>
+              <span class="box caret">Soccer</span>
+            </div>
+            <div class="f">
+              <label>Date range</label>
+              <span class="box">2026-11-24 – 2026-11-24</span>
+            </div>
+            <div class="f">
+              <label>Sort <span class="n">2</span></label>
+              <span class="box caret">System sorting</span>
+            </div>
+            <div class="f">
+              <label>Search</label>
+              <input class="box wide" data-search aria-label="Search" placeholder="Names and IDs" value="" />
+            </div>
+            <button type="button" class="btn" data-clear>Clear filter</button>
+          </div>
+          <div class="bar">
+            <div class="bucket">
+              <span class="on" aria-current="page">Live <output data-phase-count>3</output></span> <a class="btn" href="#s2">Prematch 81</a> <span class="n">3</span>
+            </div>
+            <div>
+              <span class="l2" data-odds-shown role="status"></span> <span class="n">10</span>
+              <button class="btn" type="button" data-odds-collapse>Collapse matches</button> <span class="n">4</span>
+              <a class="btn" href="#s4" data-odds-tournaments>Tournaments (All)</a>
+              <div class="f">
+                <select class="box" data-board-format aria-label="Odds format">
+                  <option>Decimal</option>
+                  <option>Malay</option>
+                  <option>Hong Kong</option>
+                  <option>Indonesian</option>
+                </select>
+              </div> <span class="n">5</span>
+            </div>
+          </div>
+          <div class="fixture-scroll" tabindex="0" role="region" aria-label="Match odds">
+            <table class="grid sched odds-matrix">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="c">Time <span class="n">6</span></th>
+                  <th rowspan="2">Match <span class="n">7</span></th>
+                  <th class="odds-market-heading" colspan="3">Handicap <span class="n">8</span></th>
+                  <th class="odds-market-heading" colspan="3">Over/Under</th>
+                  <th class="odds-market-heading" colspan="3">1H Handicap</th>
+                  <th class="odds-market-heading" colspan="3">1H Over/Under</th>
+                </tr>
+                <tr>
+                  <th>HDP</th>
+                  <th>H</th>
+                  <th>A</th>
+                  <th>Goal</th>
+                  <th>O</th>
+                  <th>U</th>
+                  <th>HDP</th>
+                  <th>H</th>
+                  <th>A</th>
+                  <th>Goal</th>
+                  <th>O</th>
+                  <th>U</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="grp">
+                  <td colspan="14">
+                    <button class="odds-band-toggle" type="button" aria-expanded="false">
+                      ▸ AFC Champions League Elite
+                      <small>1</small>
+                    </button>
+                  </td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td class="t odds-time" rowspan="2"><b>1 : 0</b>2H 12'</td>
+                  <td class="result-match" rowspan="2" data-match><div class="match-team"><a href="match-odds.html#s1">Shanghai Port</a><span class="ids">C-31840</span></div><div class="match-team"><a href="match-odds.html#s1">Ulsan HD</a><span class="ids">C-7352</span></div><div class="l2">M-287051 · 2026-11-24 16:00</div><div class="l2">Template 16</div></td>
+                  <td class="odds-line-cell">−0.50</td>
+                  <td class="odds-number" data-decimal="1.88">1.88</td>
+                  <td class="odds-number" data-decimal="1.96">1.96</td>
+                  <td class="odds-line-cell">2.50</td>
+                  <td class="odds-number" data-decimal="1.92">1.92</td>
+                  <td class="odds-number" data-decimal="1.92">1.92</td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                </tr>
+                <tr class="grp">
+                  <td colspan="14">
+                    <button class="odds-band-toggle" type="button" aria-expanded="true">
+                      ▾ Ukraine 1st League
+                      <small>1</small>
+                    </button>
+                  </td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td class="t odds-time" rowspan="5"><b>0 : 1</b>1H 6'</td>
+                  <td class="result-match" rowspan="5" data-match><div class="match-team"><a href="match-odds.html#s1">Ahrobiznes Volochysk</a><span class="ids">C-52107</span></div><div class="match-team"><a href="match-odds.html#s1">FC Chernihiv</a><span class="ids">C-52118</span></div><div class="l2">M-287068 · 2026-11-24 17:00</div><div class="l2">Template 4</div></td>
+                  <td class="odds-line-cell">−1.00</td>
+                  <td class="odds-number" data-price-movement="up"><span data-decimal="2.05">2.05</span> <span aria-label="Price increased">↑</span> <span class="n">9</span></td>
+                  <td class="odds-number" data-decimal="1.79">1.79</td>
+                  <td class="odds-line-cell">3.50</td>
+                  <td class="odds-number" data-decimal="1.94">1.94</td>
+                  <td class="odds-number" data-price-movement="down"><span data-decimal="1.88">1.88</span> <span aria-label="Price decreased">↓</span></td>
+                  <td class="odds-line-cell">−0.25</td>
+                  <td class="odds-number" data-decimal="1.79">1.79</td>
+                  <td class="odds-number" data-decimal="2.03">2.03</td>
+                  <td class="odds-line-cell">2.00</td>
+                  <td class="odds-number" data-decimal="1.91">1.91</td>
+                  <td class="odds-number" data-decimal="1.89">1.89</td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td class="odds-line-cell">−0.75</td>
+                  <td class="odds-number" data-decimal="1.78">1.78</td>
+                  <td class="odds-number" data-decimal="2.06">2.06</td>
+                  <td class="odds-line-cell">3.25</td>
+                  <td class="odds-number" data-decimal="1.70">1.70</td>
+                  <td class="odds-number" data-decimal="2.14">2.14</td>
+                  <td class="odds-line-cell">−0.50</td>
+                  <td class="odds-number" data-decimal="2.19">2.19</td>
+                  <td class="odds-number" data-decimal="1.66">1.66</td>
+                  <td class="odds-line-cell">1.75</td>
+                  <td class="odds-number" data-decimal="1.57">1.57</td>
+                  <td class="odds-number" data-decimal="2.30">2.30</td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td class="odds-line-cell">−0.50</td>
+                  <td class="odds-number" data-decimal="1.61">1.61</td>
+                  <td class="odds-number" data-decimal="2.30">2.30</td>
+                  <td class="odds-line-cell">3.75</td>
+                  <td class="odds-number" data-decimal="2.18">2.18</td>
+                  <td class="odds-number" data-decimal="1.67">1.67</td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td class="odds-line-cell">−1.25</td>
+                  <td class="odds-number" data-decimal="2.35">2.35</td>
+                  <td class="odds-number" data-decimal="1.58">1.58</td>
+                  <td class="odds-line-cell">4.00</td>
+                  <td class="odds-number" data-decimal="2.54">2.54</td>
+                  <td class="odds-number" data-decimal="1.47">1.47</td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td class="odds-line-cell">−0.25</td>
+                  <td class="odds-number" data-decimal="1.42">1.42</td>
+                  <td class="odds-number" data-decimal="2.72">2.72</td>
+                  <td class="odds-line-cell">3.00</td>
+                  <td class="odds-number" data-decimal="1.46">1.46</td>
+                  <td class="odds-number" data-decimal="2.56">2.56</td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                </tr>
+                <tr class="grp">
+                  <td colspan="14">
+                    <button class="odds-band-toggle" type="button" aria-expanded="true">
+                      ▾ India Karnataka Super Division
+                      <small>1</small>
+                    </button>
+                  </td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td class="t odds-time" rowspan="2"><b>2 : 2</b>2H 13'</td>
+                  <td class="result-match" rowspan="2" data-match><div class="match-team"><a href="match-odds.html#s1">ASC Football Club</a><span class="ids">C-48310</span></div><div class="match-team"><a href="match-odds.html#s1">Kickstart FC</a><span class="ids">C-48327</span></div><div class="l2">M-287092 · 2026-11-24 16:30</div><div class="l2">Template 12</div></td>
+                  <td class="odds-line-cell">−0.75</td>
+                  <td class="odds-number" data-decimal="1.81">1.81</td>
+                  <td class="odds-number" data-decimal="1.95">1.95</td>
+                  <td class="odds-line-cell">6.00</td>
+                  <td class="odds-number" data-decimal="1.94">1.94</td>
+                  <td class="odds-number" data-decimal="1.80">1.80</td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                </tr>
+                <tr data-empty-row hidden><td colspan="14"><div class="commentary-empty">No canonical odds for these filters.</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </main>
+      </div>
+      <ol class="notes">
+        <li><span class="n">1</span><span>清單顯示各場已發布的統一賠率（R05-03、R05-20）。</span></li>
+        <li><span class="n">2</span><span>System sorting 依<a href="../catalog/tournaments.html">競賽目錄</a>的排序號排列競賽，同一競賽內依開賽時間排列（R01-28）。</span></li>
+        <li><span class="n">3</span><span>Live 與 Prematch 依比賽進度分列場數，同場有多條盤口線仍只算一場。本例有三場滾球；點 Prematch 切換到賽前場次，見<a href="#s2">畫面 2</a>（R04-04、R04-12）。</span></li>
+        <li><span class="n">4</span><span>點競賽名稱可收合該競賽，Collapse matches 可一次收合所有競賽。本例 AFC Champions League Elite 已收合，因此顯示 2 / 3 shown - 0 hidden（R01-28、R04-04）。</span></li>
+        <li><span class="n">5</span><span>賠率格式可選 Decimal（歐洲盤）、Malay（馬來盤）、Hong Kong（香港盤）與 Indonesian（印尼盤），只改變價格的表示方式，盤口線與投注項不變。例如 Ahrobiznes Volochysk 讓 1 球的主隊歐洲盤 2.05，馬來盤為 −0.95，香港盤與印尼盤皆為 1.05。緬甸盤只用於緬甸讓分與緬甸大小，不在本清單的玩法中（R05-01、R05-02、R05-18、R10-01）。</span></li>
+        <li><span class="n">6</span><span>Time 欄的寫法同<a href="schedule.html">賽程</a>頁：上行是統一比分，下行是目前時段與比賽時間，例如 1H 6' 是上半場第 6 分鐘（R04-12～14）。</span></li>
+        <li><span class="n">7</span><span>Match 欄的寫法同<a href="schedule.html">賽程</a>頁：上方是主隊、下方是客隊，右側是參賽方的統一識別；下方是賽事的統一識別與開賽時間，再下一行是本場套用的玩法設定模板（R01-25、R04-04～06、R12-05）。點隊名可看單場盤口。</span></li>
+        <li><span class="n">8</span><span>足球列出讓分、大小、上半場讓分與上半場大小。讓分線以主隊為準，H、A 分別是主、客隊價格；Goal 是進球數，O、U 分別是大、小的價格。各玩法獨立排列盤口線，同一列的不同玩法彼此無關。滾球的進球讓分只計下注之後的進球，因此 Ahrobiznes Volochysk 落後 0：1 時，讓分線仍以接下來的進球計（R01-17、R01-25、R05-13、HDP-02）。</span></li>
+        <li><span class="n">9</span><span>↑、↓ 表示該價格與同一投注項的上一筆統一報價相比上升或下降，以歐洲盤比較，換算其他格式時箭頭不變；例如 Ahrobiznes Volochysk 讓 −1.00 的主隊價上升到 2.05，大小 3.50 的小分下降到 1.88。價格沒有變動的不標示。</span></li>
+        <li><span class="n">10</span><span>「X / Y shown - Z hidden」：X 是目前已展開的 Match 數量；Y 是依搜尋條件取得的 Match 總數；Z 是因 Tournament 選擇而被隱藏的 Match 數量。Tournament 選擇只是畫面層級的過濾條件，不影響底層的搜尋結果。Tournaments 開啟競賽選擇，見<a href="#s4">畫面 4</a>。</span></li>
+      </ol>
+
+      <h3 class="example" id="s1-basketball">籃球</h3>
+      <div lang="en" class="frame">
+        <header class="top">
+          <nav aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../layout.html" title="Main menu">Matches</a> <span aria-hidden="true">›</span> Odds</nav>
+          <span>Language: English ▾ · ops.user ▾</span>
+        </header>
+        <main class="main odds-workspace" data-odds-board>
+          <div class="page-head">
+            <div>
+              <h3>Match Odds</h3>
+              <div class="sub">Canonical match odds</div>
+            </div>
+          </div>
+          <div class="filters odds-toolbar">
+            <div class="f">
+              <label>Sport</label>
+              <span class="box caret">Basketball</span>
+            </div>
+            <div class="f">
+              <label>Date range</label>
+              <span class="box">2026-11-24 – 2026-11-24</span>
+            </div>
+            <div class="f">
+              <label>Sort</label>
+              <span class="box caret">System sorting</span>
+            </div>
+            <div class="f">
+              <label>Search</label>
+              <input class="box wide" data-search aria-label="Search" placeholder="Names and IDs" value="" />
+            </div>
+            <button type="button" class="btn" data-clear>Clear filter</button>
+          </div>
+          <div class="bar">
+            <div class="bucket">
+              <span class="on" aria-current="page">Live <output data-phase-count>3</output></span> <span>Prematch 93</span>
+            </div>
+            <div>
+              <span class="l2" data-odds-shown role="status"></span>
+              <button class="btn" type="button" data-odds-collapse>Collapse matches</button>
+              <a class="btn" href="#s4" data-odds-tournaments>Tournaments (All)</a>
+              <div class="f">
+                <select class="box" data-board-format aria-label="Odds format">
+                  <option>Decimal</option>
+                  <option>Malay</option>
+                  <option>Hong Kong</option>
+                  <option>Indonesian</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="fixture-scroll" tabindex="0" role="region" aria-label="Match odds">
+            <table class="grid sched odds-matrix">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="c">Time <span class="n">1</span></th>
+                  <th rowspan="2">Match</th>
+                  <th class="odds-market-heading" colspan="2">Moneyline <span class="n">2</span></th>
+                  <th class="odds-market-heading" colspan="3">Handicap</th>
+                  <th class="odds-market-heading" colspan="3">Over/Under</th>
+                  <th class="odds-market-heading" colspan="2">1H Moneyline</th>
+                  <th class="odds-market-heading" colspan="3">1H Handicap</th>
+                  <th class="odds-market-heading" colspan="3">1H Over/Under</th>
+                </tr>
+                <tr>
+                  <th>H</th>
+                  <th>A</th>
+                  <th>HDP</th>
+                  <th>H</th>
+                  <th>A</th>
+                  <th>Total</th>
+                  <th>O</th>
+                  <th>U</th>
+                  <th>H</th>
+                  <th>A</th>
+                  <th>HDP</th>
+                  <th>H</th>
+                  <th>A</th>
+                  <th>Total</th>
+                  <th>O</th>
+                  <th>U</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="grp">
+                  <td colspan="18">
+                    <button class="odds-band-toggle" type="button" aria-expanded="true">
+                      ▾ BSKT Cup
+                      <small>1</small>
+                    </button>
+                  </td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td class="t odds-time" rowspan="3"><b>11 : 9</b>Q1 4:13</td>
+                  <td class="result-match" rowspan="3" data-match><div class="match-team"><a href="match-odds.html#s5">Sharks</a><span class="ids">C-60211</span></div><div class="match-team"><a href="match-odds.html#s5">Tigers</a><span class="ids">C-60214</span></div><div class="l2">M-287113 · 2026-11-24 17:00</div><div class="l2">Template 30</div></td>
+                  <td class="odds-number" data-decimal="1.42">1.42</td>
+                  <td class="odds-number" data-decimal="2.39">2.39</td>
+                  <td class="odds-line-cell">−5.5</td>
+                  <td class="odds-number" data-decimal="1.84">1.84</td>
+                  <td class="odds-number" data-decimal="1.86">1.86</td>
+                  <td class="odds-line-cell">152.5</td>
+                  <td class="odds-number" data-decimal="1.85">1.85</td>
+                  <td class="odds-number" data-decimal="1.85">1.85</td>
+                  <td colspan="2" data-odds-unused></td>
+                  <td class="odds-line-cell">−4.5</td>
+                  <td class="odds-number" data-decimal="1.82">1.82</td>
+                  <td class="odds-number" data-decimal="1.88">1.88</td>
+                  <td class="odds-line-cell">75.5</td>
+                  <td class="odds-number" data-decimal="1.89">1.89</td>
+                  <td class="odds-number" data-decimal="1.81">1.81</td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td colspan="2" data-odds-unused></td>
+                  <td class="odds-line-cell">−4.5</td>
+                  <td class="odds-number" data-decimal="1.76">1.76</td>
+                  <td class="odds-number" data-decimal="1.94">1.94</td>
+                  <td class="odds-line-cell">153.5</td>
+                  <td class="odds-number" data-decimal="1.85">1.85</td>
+                  <td class="odds-number" data-decimal="1.85">1.85</td>
+                  <td colspan="2" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td colspan="2" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td class="odds-line-cell">154.5</td>
+                  <td class="odds-number" data-decimal="1.89">1.89</td>
+                  <td class="odds-number" data-decimal="1.81">1.81</td>
+                  <td colspan="2" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                </tr>
+                <tr class="grp">
+                  <td colspan="18">
+                    <button class="odds-band-toggle" type="button" aria-expanded="true">
+                      ▾ Russia IPBL 3x3 Prime Division
+                      <small>2</small>
+                    </button>
+                  </td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td class="t odds-time" rowspan="3"><b>67 : 63</b>Q2 1:05</td>
+                  <td class="result-match" rowspan="3" data-match><div class="match-team"><a href="match-odds.html#s5">Ravens</a><span class="ids">C-60530</span></div><div class="match-team"><a href="match-odds.html#s5">Octopus</a><span class="ids">C-60533</span></div><div class="l2">M-287073 · 2026-11-24 16:45</div><div class="l2">Template 7</div></td>
+                  <td class="odds-number" data-decimal="1.38">1.38</td>
+                  <td class="odds-number" data-decimal="2.47">2.47</td>
+                  <td class="odds-line-cell">−6.5</td>
+                  <td class="odds-number" data-decimal="1.86">1.86</td>
+                  <td class="odds-number" data-decimal="1.84">1.84</td>
+                  <td class="odds-line-cell">267.5</td>
+                  <td class="odds-number" data-decimal="1.85">1.85</td>
+                  <td class="odds-number" data-decimal="1.85">1.85</td>
+                  <td colspan="2" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td colspan="2" data-odds-unused></td>
+                  <td class="odds-line-cell">−5.5</td>
+                  <td class="odds-number" data-decimal="1.82">1.82</td>
+                  <td class="odds-number" data-decimal="1.88">1.88</td>
+                  <td class="odds-line-cell">268.5</td>
+                  <td class="odds-number" data-decimal="1.82">1.82</td>
+                  <td class="odds-number" data-decimal="1.88">1.88</td>
+                  <td colspan="2" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td colspan="2" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td class="odds-line-cell">269.5</td>
+                  <td class="odds-number" data-decimal="1.90">1.90</td>
+                  <td class="odds-number" data-decimal="1.80">1.80</td>
+                  <td colspan="2" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td class="t odds-time" rowspan="3"><b>63 : 39</b>Q2 5:40</td>
+                  <td class="result-match" rowspan="3" data-match><div class="match-team"><a href="match-odds.html#s5">Hawks</a><span class="ids">C-60541</span></div><div class="match-team"><a href="match-odds.html#s5">Hyenas</a><span class="ids">C-60546</span></div><div class="l2">M-287078 · 2026-11-24 16:50</div><div class="l2">Template 30</div></td>
+                  <td colspan="2" data-odds-unused></td>
+                  <td class="odds-line-cell">−24.5</td>
+                  <td class="odds-number" data-decimal="1.87">1.87</td>
+                  <td class="odds-number" data-decimal="1.83">1.83</td>
+                  <td class="odds-line-cell">260.5</td>
+                  <td class="odds-number" data-decimal="1.85">1.85</td>
+                  <td class="odds-number" data-decimal="1.85">1.85</td>
+                  <td colspan="2" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td colspan="2" data-odds-unused></td>
+                  <td class="odds-line-cell">−23.5</td>
+                  <td class="odds-number" data-decimal="1.76">1.76</td>
+                  <td class="odds-number" data-decimal="1.94">1.94</td>
+                  <td class="odds-line-cell">261.5</td>
+                  <td class="odds-number" data-decimal="1.87">1.87</td>
+                  <td class="odds-number" data-decimal="1.83">1.83</td>
+                  <td colspan="2" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td colspan="2" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td class="odds-line-cell">259.5</td>
+                  <td class="odds-number" data-decimal="1.76">1.76</td>
+                  <td class="odds-number" data-decimal="1.94">1.94</td>
+                  <td colspan="2" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                </tr>
+                <tr data-empty-row hidden><td colspan="18"><div class="commentary-empty">No canonical odds for these filters.</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </main>
+      </div>
+      <ol class="notes">
+        <li><span class="n">1</span><span>Q1 4:13 是第 1 節及該節剩餘時間。</span></li>
+        <li><span class="n">2</span><span>籃球列出獨贏、讓分、大小，以及上半場的獨贏、讓分與大小。全場玩法含加時賽；1H 只計第 1、2 節。滾球的讓分計入下注之前的得分，與足球的進球讓分不同（R01-17、HDP-02，見<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/catalog/sports/02-basketball.md">籃球時段</a>）。</span></li>
+      </ol>
+
+      <h3 class="example" id="s1-tennis">網球</h3>
+      <div lang="en" class="frame">
+        <header class="top">
+          <nav aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../layout.html" title="Main menu">Matches</a> <span aria-hidden="true">›</span> Odds</nav>
+          <span>Language: English ▾ · ops.user ▾</span>
+        </header>
+        <main class="main odds-workspace" data-odds-board>
+          <div class="page-head">
+            <div>
+              <h3>Match Odds</h3>
+              <div class="sub">Canonical match odds</div>
+            </div>
+          </div>
+          <div class="filters odds-toolbar">
+            <div class="f">
+              <label>Sport</label>
+              <span class="box caret">Tennis</span>
+            </div>
+            <div class="f">
+              <label>Date range</label>
+              <span class="box">2026-11-24 – 2026-11-24</span>
+            </div>
+            <div class="f">
+              <label>Sort</label>
+              <span class="box caret">System sorting</span>
+            </div>
+            <div class="f">
+              <label>Search</label>
+              <input class="box wide" data-search aria-label="Search" placeholder="Names and IDs" value="" />
+            </div>
+            <button type="button" class="btn" data-clear>Clear filter</button>
+          </div>
+          <div class="bar">
+            <div class="bucket">
+              <span class="on" aria-current="page">Live <output data-phase-count>3</output></span> <span>Prematch 96</span>
+            </div>
+            <div>
+              <span class="l2" data-odds-shown role="status"></span>
+              <button class="btn" type="button" data-odds-collapse>Collapse matches</button>
+              <a class="btn" href="#s4" data-odds-tournaments>Tournaments (All)</a>
+              <div class="f">
+                <select class="box" data-board-format aria-label="Odds format">
+                  <option>Decimal</option>
+                  <option>Malay</option>
+                  <option>Hong Kong</option>
+                  <option>Indonesian</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="fixture-scroll" tabindex="0" role="region" aria-label="Match odds">
+            <table class="grid sched odds-matrix">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="c">Time <span class="n">1</span></th>
+                  <th rowspan="2">Match <span class="n">2</span></th>
+                  <th class="odds-market-heading" colspan="2">Moneyline <span class="n">3</span></th>
+                  <th class="odds-market-heading" colspan="3">Set Handicap</th>
+                  <th class="odds-market-heading" colspan="3">Set Over/Under</th>
+                  <th class="odds-market-heading" colspan="3">Game Handicap</th>
+                  <th class="odds-market-heading" colspan="3">Game Over/Under</th>
+                </tr>
+                <tr>
+                  <th>H</th>
+                  <th>A</th>
+                  <th>HDP</th>
+                  <th>H</th>
+                  <th>A</th>
+                  <th>Total</th>
+                  <th>O</th>
+                  <th>U</th>
+                  <th>HDP</th>
+                  <th>H</th>
+                  <th>A</th>
+                  <th>Total</th>
+                  <th>O</th>
+                  <th>U</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="grp">
+                  <td colspan="16">
+                    <button class="odds-band-toggle" type="button" aria-expanded="true">
+                      ▾ ATP Challenger - Ankara Challenger
+                      <small>3</small>
+                    </button>
+                  </td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td class="t odds-time" rowspan="2"><b>1 : 0</b>Set 2</td>
+                  <td class="result-match" rowspan="2" data-match><div class="match-team"><a href="match-odds.html">Vadym Ursu (UKR)</a><span class="ids">C-70112</span></div><div class="match-team"><a href="match-odds.html">Anton Chekhov</a><span class="ids">C-70187</span></div><div class="l2">M-286010 · 2026-11-24 16:00 · Best of 3</div><div class="l2">Template 1</div></td>
+                  <td class="odds-number" data-decimal="1.06">1.06</td>
+                  <td class="odds-number" data-decimal="4.23">4.23</td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td class="odds-line-cell">−3.5</td>
+                  <td class="odds-number" data-decimal="1.66">1.66</td>
+                  <td class="odds-number" data-decimal="2.11">2.11</td>
+                  <td class="odds-line-cell">22.5</td>
+                  <td class="odds-number" data-decimal="2.12">2.12</td>
+                  <td class="odds-number" data-decimal="1.64">1.64</td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td colspan="2" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td class="t odds-time" rowspan="2"><b>0 : 1</b>Set 2</td>
+                  <td class="result-match" rowspan="2" data-match><div class="match-team"><a href="match-odds.html">Yanaki Milev (BUL)</a><span class="ids">C-70205</span></div><div class="match-team"><a href="match-odds.html">Oleg Prihodko (MKD)</a><span class="ids">C-70219</span></div><div class="l2">M-286012 · 2026-11-24 16:00 · Best of 3</div><div class="l2">Template 1</div></td>
+                  <td class="odds-number" data-decimal="3.04">3.04</td>
+                  <td class="odds-number" data-decimal="1.24">1.24</td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td class="odds-line-cell">2.5</td>
+                  <td class="odds-number" data-decimal="1.88">1.88</td>
+                  <td class="odds-number" data-decimal="1.88">1.88</td>
+                  <td class="odds-line-cell">22</td>
+                  <td class="odds-number" data-decimal="1.79">1.79</td>
+                  <td class="odds-number" data-decimal="1.96">1.96</td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td colspan="2" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td class="t odds-time" rowspan="2"><b>1 : 0</b>Set 2</td>
+                  <td class="result-match" rowspan="2" data-match><div class="match-team"><a href="match-odds.html">Tuncay Duran (TUR)</a><span class="ids">C-70233</span></div><div class="match-team"><a href="match-odds.html">Yanki Erel (TUR)</a><span class="ids">C-70240</span></div><div class="l2">M-286011 · 2026-11-24 16:10 · Best of 3</div><div class="l2">Template 3</div></td>
+                  <td class="odds-number" data-decimal="1.43">1.43</td>
+                  <td class="odds-number" data-decimal="2.47">2.47</td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td class="odds-line-cell">3</td>
+                  <td class="odds-number" data-decimal="1.91">1.91</td>
+                  <td class="odds-number" data-decimal="1.85">1.85</td>
+                  <td class="odds-line-cell">29.5</td>
+                  <td class="odds-number" data-decimal="1.87">1.87</td>
+                  <td class="odds-number" data-decimal="1.88">1.88</td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td colspan="2" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td class="odds-line-cell">−3.5</td>
+                  <td class="odds-number" data-decimal="1.63">1.63</td>
+                  <td class="odds-number" data-decimal="2.15">2.15</td>
+                  <td class="odds-line-cell">22</td>
+                  <td class="odds-number" data-decimal="1.85">1.85</td>
+                  <td class="odds-number" data-decimal="1.90">1.90</td>
+                </tr>
+                <tr data-empty-row hidden><td colspan="16"><div class="commentary-empty">No canonical odds for these filters.</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </main>
+      </div>
+      <ol class="notes">
+        <li><span class="n">1</span><span>上行是盤數比分，下行是正在進行的盤；網球沒有比賽時鐘。</span></li>
+        <li><span class="n">2</span><span>參賽方是球員，賽制（三盤兩勝或五盤三勝）顯示在開賽時間旁。</span></li>
+        <li><span class="n">3</span><span>網球列出全場的獨贏、盤數讓分、盤數大小、局數讓分與局數大小（R01-17，見<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/catalog/sports/03-tennis.md">網球</a>）。</span></li>
+      </ol>
+
+      <h2 id="s2">畫面 2：賽前賠率</h2>
+      <div lang="en" class="frame">
+        <header class="top">
+          <nav aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../layout.html" title="Main menu">Matches</a> <span aria-hidden="true">›</span> Odds</nav>
+          <span>Language: English ▾ · ops.user ▾</span>
+        </header>
+        <main class="main odds-workspace" data-odds-board>
+          <div class="page-head">
+            <div>
+              <h3>Match Odds</h3>
+              <div class="sub">Canonical match odds</div>
+            </div>
+          </div>
+          <div class="filters odds-toolbar">
+            <div class="f">
+              <label>Sport</label>
+              <span class="box caret">Soccer</span>
+            </div>
+            <div class="f">
+              <label>Date range</label>
+              <span class="box">2026-11-30 – 2026-11-30</span>
+            </div>
+            <div class="f">
+              <label>Sort</label>
+              <span class="box caret">System sorting</span>
+            </div>
+            <div class="f">
+              <label>Search</label>
+              <input class="box wide" data-search aria-label="Search" placeholder="Names and IDs" value="" />
+            </div>
+            <button type="button" class="btn" data-clear>Clear filter</button>
+          </div>
+          <div class="bar">
+            <div class="bucket">
+              <span class="zero">Live 0</span> <span class="on" aria-current="page">Prematch <output data-phase-count>3</output></span> <span class="n">1</span>
+            </div>
+            <div>
+              <span class="l2" data-odds-shown role="status"></span>
+              <button class="btn" type="button" data-odds-collapse>Collapse matches</button>
+              <a class="btn" href="#s4" data-odds-tournaments>Tournaments (All)</a>
+              <div class="f">
+                <select class="box" data-board-format aria-label="Odds format">
+                  <option>Decimal</option>
+                  <option>Malay</option>
+                  <option>Hong Kong</option>
+                  <option>Indonesian</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="fixture-scroll" tabindex="0" role="region" aria-label="Match odds">
+            <table class="grid sched odds-matrix">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="c">Time <span class="n">2</span></th>
+                  <th rowspan="2">Match</th>
+                  <th class="odds-market-heading" colspan="3">Handicap</th>
+                  <th class="odds-market-heading" colspan="3">Over/Under</th>
+                  <th class="odds-market-heading" colspan="3">1H Handicap</th>
+                  <th class="odds-market-heading" colspan="3">1H Over/Under</th>
+                </tr>
+                <tr>
+                  <th>HDP</th>
+                  <th>H</th>
+                  <th>A</th>
+                  <th>Goal</th>
+                  <th>O</th>
+                  <th>U</th>
+                  <th>HDP</th>
+                  <th>H</th>
+                  <th>A</th>
+                  <th>Goal</th>
+                  <th>O</th>
+                  <th>U</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="grp">
+                  <td colspan="14">
+                    <button class="odds-band-toggle" type="button" aria-expanded="true">
+                      ▾ AFC Champions League Elite
+                      <small>2</small>
+                    </button>
+                  </td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td class="t odds-time" rowspan="5"><b>18:00</b>Not started</td>
+                  <td class="result-match" rowspan="5" data-match><div class="match-team"><a href="match-odds.html#s1">Pohang Steelers</a><span class="ids">C-10644</span></div><div class="match-team"><a href="match-odds.html#s1">Gamba Osaka</a><span class="ids">C-7338</span></div><div class="l2">M-270101 · 2026-11-30 18:00</div><div class="l2">Template 16</div></td>
+                  <td class="odds-line-cell">−0.75</td>
+                  <td class="odds-number" data-decimal="2.72">2.72</td>
+                  <td class="odds-number" data-decimal="1.51">1.51</td>
+                  <td class="odds-line-cell">1.75</td>
+                  <td class="odds-number" data-decimal="1.51">1.51</td>
+                  <td class="odds-number" data-decimal="2.72">2.72</td>
+                  <td class="odds-line-cell">0.00</td>
+                  <td class="odds-number" data-decimal="1.68">1.68</td>
+                  <td class="odds-number" data-decimal="2.32">2.32</td>
+                  <td class="odds-line-cell">1.00</td>
+                  <td class="odds-number" data-decimal="1.83">1.83</td>
+                  <td class="odds-number" data-decimal="2.08">2.08</td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td class="odds-line-cell">−0.50</td>
+                  <td class="odds-number" data-decimal="2.27">2.27</td>
+                  <td class="odds-number" data-decimal="1.71">1.71</td>
+                  <td class="odds-line-cell">2.00</td>
+                  <td class="odds-number" data-decimal="1.65">1.65</td>
+                  <td class="odds-number" data-decimal="2.35">2.35</td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td class="odds-line-cell"><a href="match-odds-history.html#s1">−0.25</a> <span class="n">3</span></td>
+                  <td class="odds-number" data-decimal="1.95">1.95</td>
+                  <td class="odds-number" data-decimal="1.97">1.97</td>
+                  <td class="odds-line-cell">2.25</td>
+                  <td class="odds-number" data-decimal="1.92">1.92</td>
+                  <td class="odds-number" data-decimal="2.00">2.00</td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td class="odds-line-cell">0.00</td>
+                  <td class="odds-number" data-decimal="1.60">1.60</td>
+                  <td class="odds-number" data-decimal="2.47">2.47</td>
+                  <td class="odds-line-cell">2.50</td>
+                  <td class="odds-number" data-decimal="2.16">2.16</td>
+                  <td class="odds-number" data-decimal="1.76">1.76</td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td class="odds-line-cell">+0.25</td>
+                  <td class="odds-number" data-decimal="1.45">1.45</td>
+                  <td class="odds-number" data-decimal="2.93">2.93</td>
+                  <td class="odds-line-cell">2.75</td>
+                  <td class="odds-number" data-decimal="2.49">2.49</td>
+                  <td class="odds-number" data-decimal="1.60">1.60</td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td class="t odds-time" rowspan="2"><b>18:30</b>Not started</td>
+                  <td class="result-match" rowspan="2" data-match><div class="match-team"><a href="match-odds.html#s4">Buriram United</a><span class="ids">C-23211</span></div><div class="match-team"><a href="match-odds.html#s4">Kashima Antlers</a><span class="ids">C-7331</span></div><div class="l2">M-270102 · 2026-11-30 18:30</div><div class="l2">Template 16</div></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td class="odds-line-cell">0.00</td>
+                  <td class="odds-number" data-decimal="1.88">1.88</td>
+                  <td class="odds-number" data-decimal="2.04">2.04</td>
+                  <td colspan="3" data-odds-unused></td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                </tr>
+                <tr class="grp">
+                  <td colspan="14">
+                    <button class="odds-band-toggle" type="button" aria-expanded="true">
+                      ▾ AFC Champions League Two
+                      <small>1</small>
+                    </button>
+                  </td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td class="t odds-time" rowspan="2"><b>17:00</b>Not started</td>
+                  <td class="result-match" rowspan="2" data-match><div class="match-team"><a href="match-odds.html#s1">Melbourne Victory</a><span class="ids">C-11596</span></div><div class="match-team"><a href="match-odds.html#s1">Persib Bandung</a><span class="ids">C-8800</span></div><div class="l2">M-270106 · 2026-11-30 17:00</div><div class="l2">Template 12</div></td>
+                  <td class="odds-line-cell">−0.75</td>
+                  <td class="odds-number" data-decimal="2.28">2.28</td>
+                  <td class="odds-number" data-decimal="1.70">1.70</td>
+                  <td class="odds-line-cell">2.50</td>
+                  <td class="odds-number" data-decimal="1.95">1.95</td>
+                  <td class="odds-number" data-decimal="1.95">1.95</td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                </tr>
+                <tr data-odds-line-row>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                  <td colspan="3" data-odds-unused></td>
+                </tr>
+                <tr data-empty-row hidden><td colspan="14"><div class="commentary-empty">No canonical odds for these filters.</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </main>
+      </div>
+      <ol class="notes">
+        <li><span class="n">1</span><span>本例查詢 2026-11-30，有三場賽前賽事、沒有滾球，因此 Live 顯示 0 並淡化（R04-12）。</span></li>
+        <li><span class="n">2</span><span>賽前的 Time 欄顯示開賽時間與統一狀態（R04-12）。</span></li>
+        <li><span class="n">3</span><span>點盤口線可查看這條線的價格歷史，例如 Pohang Steelers 的 −0.25（R05-13、R09-04）。</span></li>
+      </ol>
+
+      <h2 id="s3">畫面 3：沒有符合條件的統一賠率</h2>
+      <div lang="en" class="frame">
+        <header class="top">
+          <nav aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../layout.html" title="Main menu">Matches</a> <span aria-hidden="true">›</span> Odds</nav>
+          <span>Language: English ▾ · ops.user ▾</span>
+        </header>
+        <main class="main odds-workspace" data-odds-board>
+          <div class="page-head">
+            <div>
+              <h3>Match Odds</h3>
+              <div class="sub">Canonical match odds</div>
+            </div>
+          </div>
+          <div class="filters odds-toolbar">
+            <div class="f">
+              <label>Sport</label>
+              <span class="box caret">Soccer</span>
+            </div>
+            <div class="f">
+              <label>Date range</label>
+              <span class="box">2026-11-30 – 2026-11-30</span>
+            </div>
+            <div class="f">
+              <label>Sort</label>
+              <span class="box caret">System sorting</span>
+            </div>
+            <div class="f">
+              <label>Search <span class="n">1</span></label>
+              <input class="box wide" data-search aria-label="Search" placeholder="Names and IDs" value="M-999999" />
+            </div>
+            <button type="button" class="btn" data-clear>Clear filter</button>
+          </div>
+          <div class="bar">
+            <div class="bucket">
+              <span class="zero">Live 0</span> <span class="on" aria-current="page">Prematch <output data-phase-count>0</output></span>
+            </div>
+            <div>
+              <span class="l2" data-odds-shown role="status"></span>
+              <button class="btn" type="button" data-odds-collapse>Collapse matches</button>
+              <a class="btn" href="#s4" data-odds-tournaments>Tournaments (All)</a>
+              <div class="f">
+                <select class="box" data-board-format aria-label="Odds format">
+                  <option>Decimal</option>
+                  <option>Malay</option>
+                  <option>Hong Kong</option>
+                  <option>Indonesian</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="fixture-scroll" tabindex="0" role="region" aria-label="Match odds">
+            <table class="grid sched odds-matrix">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="c">Time</th>
+                  <th rowspan="2">Match</th>
+                  <th class="odds-market-heading" colspan="3">Handicap</th>
+                  <th class="odds-market-heading" colspan="3">Over/Under</th>
+                  <th class="odds-market-heading" colspan="3">1H Handicap</th>
+                  <th class="odds-market-heading" colspan="3">1H Over/Under</th>
+                </tr>
+                <tr>
+                  <th>HDP</th>
+                  <th>H</th>
+                  <th>A</th>
+                  <th>Goal</th>
+                  <th>O</th>
+                  <th>U</th>
+                  <th>HDP</th>
+                  <th>H</th>
+                  <th>A</th>
+                  <th>Goal</th>
+                  <th>O</th>
+                  <th>U</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-empty-row><td colspan="14"><div class="commentary-empty">No canonical odds for these filters. <span class="n">2</span></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </main>
+      </div>
+      <ol class="notes">
+        <li><span class="n">1</span><span>查詢的統一賽事識別是 M-999999，賽前與滾球各有零場符合。Clear filter 可回到賽前清單（R04-04、R04-12）。</span></li>
+        <li><span class="n">2</span><span>整個查詢沒有場次時，表格顯示空白提示，收合按鈕停用。若有場次、只有個別玩法缺價，該場仍留在清單，如畫面 2 的 Buriram United（R04-04、R05-06～07）。</span></li>
+      </ol>
+
+      <h2 id="s4">畫面 4：選擇競賽</h2>
+      <div lang="en" class="frame">
+        <div class="backdrop">
+          <div class="modal">
+            <div class="mh"><span>Select Tournament <span class="chip">3 / 3</span></span><a href="#s1" aria-label="Close tournament picker">×</a></div>
+            <div class="mb">
+              <div class="list">
+                <div class="cat"><label><input type="checkbox" checked> REGULAR TOURNAMENTS · 3</label> <span class="n">1</span></div>
+                <div><label><input type="checkbox" checked disabled> AFC Champions League Elite · 1</label></div>
+                <div><label><input type="checkbox" checked disabled> Ukraine 1st League · 1</label></div>
+                <div><label><input type="checkbox" checked disabled> India Karnataka Super Division · 1</label></div>
+                <div class="cat"><label><input type="checkbox"> VIRTUAL TOURNAMENTS · 0</label> <span class="n">2</span></div>
+              </div>
+            </div>
+            <div class="mf"><span class="btn">Show all</span><a class="btn" href="#s1">Cancel</a><a class="btn pri" href="#s1">Apply</a> <span class="n">3</span></div>
+          </div>
+        </div>
+      </div>
+      <ol class="notes">
+        <li><span class="n">1</span><span>列出此運動在目前日期區間有賽事的競賽，後接目前頁籤的場數（本例為畫面 1 足球範例的 Live）。勾選整個類別時，之後新增的競賽自動納入；取消類別勾選後才能逐一勾選競賽。標題旁的「3 / 3」是已選／全部競賽數。</span></li>
+        <li><span class="n">2</span><span>競賽分為真實與虛擬兩類（R01-27、R04-20），各為一個類別。</span></li>
+        <li><span class="n">3</span><span>Show all 勾選全部競賽；Apply 套用目前勾選並關閉視窗；Cancel 放棄變更並關閉。</span></li>
+      </ol>
+    </div>
+    <script>
+      for (const board of document.querySelectorAll('[data-odds-board]')) {
+        const groups = [...board.querySelectorAll('.odds-band-toggle')];
+        const search = board.querySelector('[data-search]');
+        const toggle = board.querySelector('[data-odds-collapse]');
+        function render() {
+          const query = search.value.trim().toLowerCase();
+          let total = 0;
+          let shown = 0;
+          for (const group of groups) {
+            const open = group.getAttribute('aria-expanded') === 'true';
+            const header = group.closest('tr');
+            let match = false;
+            let count = 0;
+            for (let row = header.nextElementSibling; row?.hasAttribute('data-odds-line-row'); row = row.nextElementSibling) {
+              const name = row.querySelector('[data-match]');
+              if (name) {
+                match = (group.textContent + ' ' + name.textContent).toLowerCase().includes(query);
+                if (match) count++;
+              }
+              row.hidden = !(match && open);
+            }
+            header.hidden = !count;
+            group.firstChild.textContent = group.firstChild.textContent.replace(/[▾▸]/, open ? '▾' : '▸');
+            group.querySelector('small').textContent = count;
+            total += count;
+            if (open) shown += count;
+          }
+          board.querySelector('[data-phase-count]').value = total;
+          board.querySelector('[data-empty-row]').hidden = total > 0;
+          board.querySelector('[data-odds-shown]').textContent = shown + ' / ' + total + ' shown - 0 hidden';
+          toggle.disabled = total === 0;
+          board.querySelector('[data-odds-tournaments]').textContent = total ? 'Tournaments (All)' : 'Tournaments (0)';
+          toggle.textContent = shown ? 'Collapse matches' : 'Show matches';
+        }
+        groups.forEach((group) =>
+          group.addEventListener('click', () => {
+            group.setAttribute('aria-expanded', String(group.getAttribute('aria-expanded') !== 'true'));
+            render();
+          }),
+        );
+        toggle.addEventListener('click', () => {
+          const open = toggle.textContent === 'Show matches';
+          groups.forEach((group) => group.setAttribute('aria-expanded', String(open)));
+          render();
+        });
+        const format = board.querySelector('[data-board-format]');
+        format.onchange = () => {
+          for (const cell of board.querySelectorAll('[data-decimal]')) {
+            const d = Number(cell.dataset.decimal),
+              p = d - 1;
+            const prices = { Decimal: d, Malay: p > 1 ? -1 / p : p, 'Hong Kong': p, Indonesian: p < 1 ? -1 / p : p };
+            cell.textContent = prices[format.value].toFixed(2);
+          }
+        };
+        search.addEventListener('input', render);
+        board.querySelector('[data-clear]').addEventListener('click', () => {
+          if (!groups.length) {
+            location.hash = 's2';
+            return;
+          }
+          search.value = '';
+          render();
+        });
+        render();
+      }
+    </script>
+  </body>
+</html>

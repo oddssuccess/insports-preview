@@ -25,14 +25,14 @@
 <table class="doc-t">
   <tr><th>#</th><th>功能</th><th>對應規則</th><th>畫面</th></tr>
   <tr><td>1</td><td>以一張表並列所有已連結的來源（含建立者），顯示 Outright ID 與各來源事件識別的配對</td><td>R04-04、R04-18</td><td><a href="#s1">畫面 1</a></td></tr>
-  <tr><td>2</td><td>逐一列出每個 Outcome ID 與各來源 outcome_id 的配對；來源沒有對應的項目顯示「—」</td><td>R04-18</td><td><a href="#s1">畫面 1</a></td></tr>
+  <tr><td>2</td><td>依玩法逐一列出每個 Outcome ID 與各來源 outcome_id 的配對；來源沒有對應的項目顯示「—」</td><td>R04-18</td><td><a href="#s1">畫面 1</a></td></tr>
 </table>
 
 <h2 id="s1">畫面 1：來源對應</h2>
 <div lang="en" class="frame">
   <div class="backdrop">
     <div class="modal" style="width: 900px" role="dialog" aria-labelledby="outright-mapping-title">
-      <div class="mh"><div><div class="l2">Outright Mapping · O-61001</div><div id="outright-mapping-title">English League Championship 2026/27 · Winner</div></div><a href="outright-detail.html#s1" aria-label="Close Outright Mapping">×</a></div>
+      <div class="mh"><div><div class="l2">Outright Mapping · O-61001</div><div id="outright-mapping-title">English League Championship 2026/27</div></div><a href="outright-detail.html#s1" aria-label="Close Outright Mapping">×</a></div>
       <div class="mb">
         <table class="grid">
           <thead>
@@ -40,12 +40,17 @@
             <tr><th>ID</th><th>Name</th><th class="l2">Creator</th><th class="l2">Mapped</th><th class="l2">Mapped</th></tr>
           </thead>
           <tbody>
-            <tr class="sel"><td><b>Outright</b></td><td>O-61001</td><td>English League Championship 2026/27 · Winner</td><td>OA-7001</td><td>OB-8814</td><td>OC-3302</td></tr>
-            <tr><td>Outcome <span class="n">3</span></td><td>OC-61001-01</td><td>Team A</td><td>OA-01</td><td>OB-11</td><td>OC-101</td></tr>
+            <tr class="sel"><td><b>Outright</b></td><td>O-61001</td><td>English League Championship 2026/27</td><td>OA-7001</td><td>OB-8814</td><td>OC-3302</td></tr>
+            <tr class="result-band"><td colspan="6">Winner · 24 outcomes <span class="n">3</span></td></tr>
+            <tr><td>Outcome <span class="n">4</span></td><td>OC-61001-01</td><td>Team A</td><td>OA-01</td><td>OB-11</td><td>OC-101</td></tr>
             <tr><td>Outcome</td><td>OC-61001-02</td><td>Team B</td><td>OA-02</td><td>OB-12</td><td>OC-102</td></tr>
             <tr><td>Outcome</td><td>OC-61001-03</td><td>Team C</td><td>OA-03</td><td>OB-13</td><td>—</td></tr>
             <tr><td>Outcome</td><td>OC-61001-04</td><td>Team D</td><td>OA-04</td><td>OB-14</td><td>OC-104</td></tr>
             <tr><td colspan="6" class="l2">20 more outcomes</td></tr>
+            <tr class="result-band"><td colspan="6">Top 2 · 24 outcomes</td></tr>
+            <tr><td>Outcome</td><td>OC-61001-25</td><td>Team A</td><td>OA-25</td><td>OB-35</td><td>OC-125</td></tr>
+            <tr><td>Outcome</td><td>OC-61001-26</td><td>Team B</td><td>OA-26</td><td>OB-36</td><td>OC-126</td></tr>
+            <tr><td colspan="6" class="l2">22 more outcomes</td></tr>
           </tbody>
         </table>
       </div>
@@ -53,9 +58,10 @@
   </div>
 </div>
 <ol class="notes">
-  <li><span class="n">1</span><span>第一列是冠軍盤本身，其後每個投注項一列，與<a href="outright-detail.html#s1">冠軍盤明細</a>的清單相同；每個來源一欄，格內是該來源自己的識別：事件列是來源的 outright ID，投注項列是來源的 outcome_id。來源識別不能取代 InSports 識別（R04-04、R04-18）。右上角「×」關閉視窗。</span></li>
+  <li><span class="n">1</span><span>第一列是冠軍盤本身，其後依玩法列出每個投注項，與<a href="outright-detail.html#s1">冠軍盤明細</a>各玩法的清單相同；每個來源一欄，格內是該來源自己的識別：事件列是來源的 outright ID，投注項列是來源的 outcome_id。來源識別不能取代 InSports 識別（R04-04、R04-18）。右上角「×」關閉視窗。</span></li>
   <li><span class="n">2</span><span>Saba 是建立者，名單來自它，每個投注項都有配對；其他來源標示 Mapped。來源欄的順序固定，建立者在最前。</span></li>
-  <li><span class="n">3</span><span>「—」表示該來源在這個投注項上沒有配對，例如 Pinnacle 沒有提供 Team C，或已明確排除；此時不使用該來源在這個投注項的賠率，但不擋整個冠軍盤開盤（R04-18）。</span></li>
+  <li><span class="n">3</span><span>同一冠軍盤上的多個玩法各自有參賽方名單，投注項依玩法分組列出；同一參賽方在不同玩法是不同的投注項，各有自己的 Outcome ID 與來源配對（R01-13、R04-18）。</span></li>
+  <li><span class="n">4</span><span>「—」表示該來源在這個投注項上沒有配對，例如 Pinnacle 沒有提供 Team C，或已明確排除；此時不使用該來源在這個投注項的賠率，但不擋整個冠軍盤開盤（R04-18）。</span></li>
 </ol>
 
 </div>

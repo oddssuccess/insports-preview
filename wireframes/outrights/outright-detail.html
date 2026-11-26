@@ -14,9 +14,9 @@
 <nav class="jump" aria-label="本頁段落"><a href="#features">功能清單</a><span>畫面</span><a href="#s1">1 資料與投注項</a><a href="#s2">2 變更紀錄（Outright）</a><a href="#s3">3 變更紀錄（Competitors）</a></nav>
 
 <table class="doc-t">
-  <tr><th>服務的工作</th><td>Ops 從<a href="schedule.html">冠軍盤賽程</a>點選事件進入，查看這筆冠軍盤的資料與投注項（Outcome）清單，並查閱冠軍盤本身與每個投注項的變更紀錄；可開啟冠軍盤對應視窗。</td></tr>
+  <tr><th>服務的工作</th><td>Ops 從<a href="schedule.html">冠軍盤賽程</a>點選事件進入，查看這筆冠軍盤的資料與各玩法的投注項（Outcome）清單，並查閱冠軍盤本身與每個投注項的變更紀錄；可開啟冠軍盤對應視窗。</td></tr>
   <tr><th>不在本頁</th><td><ul class="tight">
-    <li>賠率、投注項開關與操盤：後續階段（05，R05-14）。賽果輸入、確認與結算：R04-14、07。</li>
+    <li>各玩法投注項的統一報價：<a href="outright-odds.html#s1">冠軍盤賠率明細</a>；投注項開關與操盤：05 的 R05-11、R05-14。賽果輸入、確認與結算：R04-14、07。</li>
     <li>來源原始事件與名單：<a href="../provider/outrights/schedule.html">來源冠軍盤賽程</a>（R03-08）。名稱與屬性維護：<a href="../catalog/tournaments.html">競賽</a>、<a href="../catalog/competitors.html">參賽方</a>頁（R01-30～32）。</li>
   </ul></td></tr>
 </table>
@@ -26,10 +26,11 @@
 <h2 id="features">功能清單</h2>
 <table class="doc-t">
   <tr><th>#</th><th>功能</th><th>對應規則</th><th>畫面</th></tr>
-  <tr><td>1</td><td>顯示冠軍盤的資料：識別、競賽、期間、玩法、排名依據、開始日期、狀態、參賽方類型、真實或虛擬與建立者</td><td>R01-12、R01-22；R04-04、R04-12</td><td><a href="#s1">畫面 1</a></td></tr>
-  <tr><td>2</td><td>列出投注項（參賽方）、統一識別與狀態（Active、Eliminated），不含賠率</td><td>R01-13、R01-15；R04-18；R07-14</td><td><a href="#s1">畫面 1</a></td></tr>
-  <tr><td>3</td><td>查閱冠軍盤（開始日期、狀態）與每個投注項（狀態）的變更紀錄，投注項依參賽方識別分組</td><td>R04-19；非功能需求的稽核軌跡</td><td><a href="#s2">畫面 2</a>、<a href="#s3">畫面 3</a></td></tr>
+  <tr><td>1</td><td>顯示冠軍盤的資料：識別、競賽、期間、掛在此冠軍盤上的玩法、開始日期、狀態、參賽方類型、真實或虛擬與建立者</td><td>R01-12；R04-04、R04-12、R04-18</td><td><a href="#s1">畫面 1</a></td></tr>
+  <tr><td>2</td><td>依玩法列出投注項（參賽方）、排名依據、統一識別與狀態（Active、Eliminated），不含賠率</td><td>R01-13、R01-15、R01-22；R04-18；R07-14</td><td><a href="#s1">畫面 1</a></td></tr>
+  <tr><td>3</td><td>查閱冠軍盤（開始日期、狀態）與每個投注項（狀態）的變更紀錄，投注項依玩法與參賽方識別分組</td><td>R04-19；非功能需求的稽核軌跡</td><td><a href="#s2">畫面 2</a>、<a href="#s3">畫面 3</a></td></tr>
   <tr><td>4</td><td>開啟冠軍盤對應視窗</td><td>R04-18</td><td><a href="#s1">畫面 1</a>、<a href="#s2">畫面 2</a>、<a href="#s3">畫面 3</a></td></tr>
+  <tr><td>5</td><td>切換到本冠軍盤的賠率與賠率歷史</td><td>R04-18、R09-04</td><td><a href="#s1">畫面 1</a></td></tr>
 </table>
 
 <h2 id="s1">畫面 1：資料與投注項</h2>
@@ -38,7 +39,7 @@
   <main class="main">
     <div class="page-head">
       <div><a href="schedule.html#s1">‹ Back to Schedule</a><h3>Outright Detail</h3><div class="sub">O-61001</div></div>
-      <a class="btn" href="outright-mapping.html#s1">Outright Mapping <span class="n">1</span></a>
+      <div class="source-heading"><a class="btn" href="outright-mapping.html#s1">Outright Mapping <span class="n">1</span></a><span class="btn pri" aria-current="page">Detail</span><a class="btn" href="outright-odds.html#s1">Odds</a><a class="btn" href="outright-odds-history.html#s1">Odds History</a> <span class="n">6</span></div>
     </div>
     <nav class="detail-tabs" aria-label="Outright detail"><a class="on" href="#s1" aria-current="page">Overview</a><a href="#s2">History</a></nav>
     <section class="panel">
@@ -47,16 +48,16 @@
         <table class="grid"><tbody>
           <tr><th>Outright ID</th><td>O-61001</td><th>Event</th><td>English League Championship 2026/27</td></tr>
           <tr><th>Tournament</th><td>English League Championship · T-10240</td><th>Period</th><td>2026/27 · Whole season</td></tr>
-          <tr><th>Market Type</th><td>Winner</td><th>Ranking basis</th><td>Official placing</td></tr>
           <tr><th>Start Date</th><td>2026-08-08</td><th>Status</th><td><span class="pill on">Live</span></td></tr>
           <tr><th>Competitor type</th><td>Club</td><th>Real / virtual</th><td>Real</td></tr>
-          <tr><th>Created by</th><td colspan="3">Saba</td></tr>
+          <tr><th>Market Types</th><td>Winner · Top 2</td><th>Created by</th><td>Saba</td></tr>
         </tbody></table>
       </div>
     </section>
     <section class="panel">
-      <div class="ph"><span>Outcomes <span class="n">3</span></span><span>24 outcomes</span></div>
+      <div class="ph"><span>Outcomes <span class="n">3</span></span><span>Ranking basis: Official placing</span></div>
       <div class="pb">
+        <nav class="detail-tabs" aria-label="Market type"><a class="on" href="#s1" aria-current="page">Winner (24)</a><a href="#s1">Top 2 (24)</a></nav>
         <table class="grid">
           <thead><tr><th>Outcome ID</th><th>Competitor</th><th>Competitor ID <span class="n">4</span></th><th>Status <span class="n">5</span></th></tr></thead>
           <tbody>
@@ -73,10 +74,11 @@
 </div>
 <ol class="notes">
   <li><span class="n">1</span><span>開啟<a href="outright-mapping.html#s1">冠軍盤對應</a>視窗，唯讀顯示本冠軍盤連結的來源，以及事件與每個投注項的識別配對（R04-18）。</span></li>
-  <li><span class="n">2</span><span>冠軍盤以競賽加期間為對象，期間可以是賽季、屆次、階段或分組，這裡是 2026/27 的整個賽季；排名依據來自玩法定義（R01-12、R01-22）。真實／虛擬沿用競賽定義（R01-27）。</span></li>
-  <li><span class="n">3</span><span>投注項來自建立者提供的參賽方名單，數量不固定，開盤後可新增（R01-13、R04-18）。本頁不顯示賠率；Outcome ID 是統一識別。</span></li>
+  <li><span class="n">2</span><span>冠軍盤以競賽加期間為一筆，期間可以是賽季、屆次、階段或分組，這裡是 2026/27 的整個賽季。同一期間的多個玩法掛在同一筆冠軍盤上，Market Types 列出本冠軍盤的玩法（R01-12、R04-18）。真實／虛擬沿用競賽定義（R01-27）。</span></li>
+  <li><span class="n">3</span><span>每個玩法各自有參賽方名單，以玩法頁籤切換，括號內是投注項數；名單來自建立者，數量不固定，開盤後可新增。排名依據來自玩法定義，顯示目前所選玩法的依據（R01-13、R01-22、R04-18）。本頁不顯示賠率；Outcome ID 是統一識別，每個玩法的投注項各自編號。</span></li>
   <li><span class="n">4</span><span>參賽方必須能被單獨識別，名稱相同也不合併（R01-15）。名稱與屬性在 Catalog 維護。</span></li>
   <li><span class="n">5</span><span>投注項狀態：Active 為一般，Eliminated 是參賽方開始競賽後被淘汰、退賽或被取消資格，由 Ops 依官方資料人工標記，系統不自動判定；標記後其注單立即結算為輸（R07-14、OTR-03）。來源關閉投注項只影響來源賠率，不反推淘汰（R05-14）。標記在<a href="results.html#s4">冠軍盤賽果</a>。</span></li>
+  <li><span class="n">6</span><span>Odds、Odds History 分別開啟本冠軍盤的<a href="outright-odds.html#s1">冠軍盤賠率明細</a>與<a href="outright-odds-history.html#s1">賠率歷史</a>（R04-18、R09-04）。</span></li>
 </ol>
 
 <h2 id="s2">畫面 2：變更紀錄（Outright）</h2>
@@ -85,7 +87,7 @@
   <main class="main">
     <div class="page-head">
       <div><a href="schedule.html#s1">‹ Back to Schedule</a><h3>Outright Detail</h3><div class="sub">O-61001</div></div>
-      <a class="btn" href="outright-mapping.html#s1">Outright Mapping</a>
+      <div class="source-heading"><a class="btn" href="outright-mapping.html#s1">Outright Mapping</a><span class="btn pri" aria-current="page">Detail</span><a class="btn" href="outright-odds.html#s1">Odds</a><a class="btn" href="outright-odds-history.html#s1">Odds History</a></div>
     </div>
     <nav class="detail-tabs" aria-label="Outright detail"><a href="#s1">Overview</a><a class="on" href="#s2">History</a></nav>
     <nav class="detail-tabs" aria-label="History"><a class="on" aria-current="page" href="#s2">Outright</a><a href="#s3">Competitors</a></nav>
@@ -117,7 +119,7 @@
   <main class="main">
     <div class="page-head">
       <div><a href="schedule.html#s1">‹ Back to Schedule</a><h3>Outright Detail</h3><div class="sub">O-61001</div></div>
-      <a class="btn" href="outright-mapping.html#s1">Outright Mapping</a>
+      <div class="source-heading"><a class="btn" href="outright-mapping.html#s1">Outright Mapping</a><span class="btn pri" aria-current="page">Detail</span><a class="btn" href="outright-odds.html#s1">Odds</a><a class="btn" href="outright-odds-history.html#s1">Odds History</a></div>
     </div>
     <nav class="detail-tabs" aria-label="Outright detail"><a href="#s1">Overview</a><a class="on" href="#s2">History</a></nav>
     <nav class="detail-tabs" aria-label="History"><a href="#s2">Outright</a><a class="on" aria-current="page" href="#s3">Competitors</a></nav>
@@ -127,14 +129,14 @@
         <table class="grid sched">
           <thead><tr><th>Time</th><th>Status <span class="n">2</span></th></tr></thead>
           <tbody>
-            <tr class="grp"><td colspan="2">▾ Team D · C-50031</td></tr>
+            <tr class="grp"><td colspan="2">▾ Winner · Team D · C-50031</td></tr>
             <tr><td>2026-11-07 16:02:11</td><td>Eliminated<div class="l2">Manual · ops.user</div></td></tr>
             <tr><td>2026-07-20 09:20:10</td><td>Active</td></tr>
-            <tr class="grp"><td colspan="2">▾ Team C · C-50027</td></tr>
+            <tr class="grp"><td colspan="2">▾ Winner · Team C · C-50027</td></tr>
             <tr><td>2026-07-01 09:20:10</td><td>Active</td></tr>
-            <tr class="grp"><td colspan="2">▾ Team B · C-50013</td></tr>
+            <tr class="grp"><td colspan="2">▾ Winner · Team B · C-50013</td></tr>
             <tr><td>2026-07-01 09:20:10</td><td>Active</td></tr>
-            <tr><td colspan="2" class="l2">21 more competitors</td></tr>
+            <tr><td colspan="2" class="l2">45 more outcomes</td></tr>
           </tbody>
         </table>
       </div>
@@ -142,7 +144,7 @@
   </main>
 </div>
 <ol class="notes">
-  <li><span class="n">1</span><span>各投注項（參賽方）的變更紀錄，依參賽方識別分組，組內由新到舊。識別為 Catalog 的參賽方識別，名稱相同也不合併（R01-15）。</span></li>
+  <li><span class="n">1</span><span>各投注項的變更紀錄，依玩法與參賽方識別分組，組內由新到舊；同一參賽方在不同玩法的投注項分別記錄。識別為 Catalog 的參賽方識別，名稱相同也不合併（R01-15、R04-18）。</span></li>
   <li><span class="n">2</span><span>投注項狀態的變更：Active 與 Eliminated。Eliminated 由 Ops 依官方資料人工標記，下方顯示標記的人員（R07-14、OTR-03）；新增的投注項以 Active 開始（R01-13、OTR-08）。</span></li>
 </ol>
 
