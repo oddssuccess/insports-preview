@@ -35,6 +35,13 @@
   <div class="page-head">
     <div><h3>Provider — Match Odds History</h3><div class="sub">Per-change source odds timeline</div></div>
   </div>
+  <div class="filters odds-toolbar">
+    <div class="f"><label for="history-provider">Provider <span class="n">1</span></label><select class="box" id="history-provider" data-history-provider><option value="saba" selected>Saba</option><option value="sbobet">Sbobet</option><option value="pinnacle">Pinnacle</option></select></div>
+    <div class="f"><label for="history-match">Match <span class="n">2</span></label><input class="box" id="history-match" type="search" list="history-match-options" placeholder="Team / provider match ID…" /></div>
+    <div class="f"><label>Market Type <span class="n">3</span></label><span class="box caret">Handicap</span></div>
+    <div class="f"><label>Odds format</label><span class="box caret">Malay</span></div>
+    <span class="btn">Refresh</span>
+  </div>
   <div class="match-context match-summary">
     <div>
       <div class="l2" data-history-tournament>AFC CHAMPIONS LEAGUE ELITE · 50213</div>
@@ -43,13 +50,6 @@
       <div class="l2"><span data-history-fixture>SB-270101</span> · <time datetime="2026-11-30T18:00Z">2026-11-30 18:00</time></div>
     </div>
     <div>Not started</div>
-  </div>
-  <div class="filters odds-toolbar">
-    <div class="f"><label for="history-provider">Provider <span class="n">1</span></label><select class="box" id="history-provider" data-history-provider><option value="saba" selected>Saba</option><option value="sbobet">Sbobet</option><option value="pinnacle">Pinnacle</option></select></div>
-    <div class="f"><label for="history-match">Match <span class="n">2</span></label><input class="box" id="history-match" type="search" list="history-match-options" placeholder="Team / provider match ID…" /></div>
-    <div class="f"><label>Market Type <span class="n">3</span></label><span class="box caret">Handicap</span></div>
-    <div class="f"><label>Odds format</label><span class="box caret">Malay</span></div>
-    <span class="btn">Refresh</span>
   </div>
   <datalist id="history-match-options">
     <option data-history-match-option value="Pohang Steelers vs Gamba Osaka · SB-270101"></option>
