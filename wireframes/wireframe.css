@@ -637,3 +637,27 @@ table.result-single { max-width: 720px; }
 .result-snap-row a { color: var(--muted); text-decoration: none; text-align: center; }
 .result-snap-add { margin-top: 8px; }
 .result-snap-add[aria-disabled="true"] { color: var(--muted); border-color: var(--line); background: var(--fill); }
+
+/* 注單明細：欄名在上、值在下的欄位清單，四欄排列；狀態用 .pill 與 .chip，不上色 */
+dl.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 16px; margin: 0; font-size: 13px; }
+dl.facts dt { font-size: 12px; color: var(--muted); }
+dl.facts dd { margin: 0; }
+
+/* 注單清單：全格線，每張注單的多行內容以格線分隔 */
+table.bet-list th, table.bet-list td { border: 1px solid var(--line-soft); }
+table.grid th.ta-right { text-align: right; }
+table.bet-list .leg-hit { background: var(--fill-2); border-left: 3px solid var(--mark); padding: 4px 6px; }
+
+/* 注單清單的篩選面板：浮在畫面右側、與畫面同高，下方清單加半透明遮罩；面板內容超出時捲動，按鈕列固定在底部 */
+.bet-drawer-host { position: relative; min-height: 1080px; }
+.bet-drawer-scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, .18); }
+.panel.bet-drawer { position: absolute; top: 0; right: 0; bottom: 0; width: 420px; margin: 0; display: flex; flex-direction: column;
+                    box-shadow: -4px 0 12px rgba(0, 0, 0, .15); }
+.panel.bet-drawer > .pb { flex: 1; overflow-y: auto; }
+
+/* 注單確認：賽事 › 盤口線 › 注單三層，以底色與縮排區分層級；▾／▸ 表示展開與收合 */
+table.acc-tree tr.acc-event td { background: var(--fill-2); }
+table.acc-tree tr.acc-market td { background: var(--fill); }
+table.acc-tree tr.acc-market td:first-child { padding-left: 24px; }
+table.acc-tree tr.acc-bet td:first-child { padding-left: 44px; }
+table.acc-tree td:last-child { white-space: nowrap; }

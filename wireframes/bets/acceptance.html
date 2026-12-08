@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>注單確認 wireframe</title>
+<link rel="stylesheet" href="../wireframe.css">
+</head>
+<body>
+<div class="doc">
+
+<h1>注單確認（Bets › Acceptance）</h1>
+<p class="meta"><b>日期</b>：2026-12-06 · <b>選單</b>：Bets › Acceptance · <b>對應 PRD</b>：<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/01-sports-and-markets-catalog.md">01 運動與玩法目錄</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/02-bet-types-and-combinations.md">02 注單類型與組合</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/06-bet-acceptance.md">06 投注接受</a> · <a href="../index.html#phase-5">畫面索引</a></p>
+<nav class="jump" aria-label="本頁段落"><a href="#features">功能清單</a><span>畫面</span>
+  <a href="#s1">1 等待中的滾球注單</a><a href="#s2">2 拒絕</a>
+</nav>
+
+<table class="doc-t">
+  <tr><th>服務的工作</th><td>營運團隊（Ops）在滾球等待期間，依賽事與盤口線查看等待中的注單，必要時提前接受或拒絕單張注單、整條盤口線或整場賽事的注單。人工接受與拒絕是第五階段的提案。</td></tr>
+  <tr><th>不在本頁</th><td><ul class="tight">
+    <li>查詢注單、已確認與已拒絕的結果與歷程：<a href="list.html#s1">Bets › List</a></li>
+    <li>賽前與冠軍盤的投注項：通過檢查即確認，不進入等待（06 的 R06-16）</li>
+    <li>玩家標記與投注延遲：Risk Management（06 的 R06-17、09 的 R09-17）</li>
+    <li>滾球等待秒數與逾時秒數的設定：玩法設定模板（12 的 R12-01）</li>
+  </ul></td></tr>
+</table>
+
+<p class="disclaimer">本頁是需求示意，用來說明畫面要提供哪些資訊與操作，不約束版面、元件或資料模型（見 <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/README.md#prd-與-spec-的分工">PRD 與 SPEC 的分工</a>）。畫面中的名稱與數字都是範例，時間皆為 UTC，畫面為 2026-11-30 21:05:10 的狀態。範例匯率：SGD 0.7700、THB 0.0290、IDR 0.0000625、MYR 0.2250 美元。注單與賽事沿用<a href="list.html">注單清單</a>。畫面只畫主內容區，側邊主選單見<a href="../layout.html">共用版面</a>。</p>
+
+<!-- ============================================================ -->
+<h2 id="features">功能清單</h2>
+<table class="doc-t">
+  <tr><th>#</th><th>功能</th><th>對應規則</th><th>畫面</th></tr>
+  <tr><td>1</td><td>依賽事 › 盤口線 › 注單三層列出滾球等待中的注單；賽事與盤口線列出注單張數與最長等待時間，可展開或收合；有覆蓋的賽事顯示最新一則文字轉播；以賽事或注單編號查找，依運動篩選</td><td>R01-04、R04-21、R04-22、R06-12、R06-13、R06-14</td><td><a href="#s1">畫面 1</a></td></tr>
+  <tr><td>2</td><td>每張注單的投注內容、下注時的比分、已等待與剩餘秒數；倒數結束時由系統依接受規則決定</td><td>R06-01、R06-03、R06-12 至 R06-15</td><td><a href="#s1">畫面 1</a></td></tr>
+  <tr><td>3</td><td>過關列在每一個等待中的關之下；接受只確認該關，所有關確認後整張注單才確認；拒絕任一關即拒絕整張注單</td><td>R02-04、R06-16</td><td><a href="#s1">畫面 1</a></td></tr>
+  <tr><td>4</td><td>在注單、盤口線或賽事層提前接受</td><td>—</td><td><a href="#s1">畫面 1</a></td></tr>
+  <tr><td>5</td><td>在注單、盤口線或賽事層拒絕並選擇原因；拒絕後通知錢包退款</td><td>R06-18、R06-19</td><td><a href="#s2">畫面 2</a></td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="s1">畫面 1：等待中的滾球注單</h2>
+<div lang="en" class="frame">
+  <header class="top"><span>Home › Bets › Acceptance</span><span>Language: English ▾ &nbsp; · &nbsp; ops.user ▾</span></header>
+  <main class="main">
+    <div class="page-head">
+      <div><h3>Bet Acceptance</h3><div class="sub">Live bets in the acceptance wait</div></div>
+      <div class="l2">8 waiting bets · longest wait 6 s <span class="n">1</span></div>
+    </div>
+    <div class="filters">
+      <div class="f"><label>Search <span class="n">2</span></label><span class="box wide">Event or bet ID</span></div>
+      <div class="f"><label>Sport</label><span class="box caret">All sports</span></div>
+      <span class="btn">Expand all</span> <span class="btn">Collapse all</span>
+    </div>
+    <div class="fixture-scroll">
+    <table class="grid bet-list acc-tree">
+      <tr><th>Event › market › bet</th><th>Player</th><th class="ta-right">Odds</th><th class="ta-right">Net stake</th><th class="ta-right">Bets</th><th class="ta-right">Wait <span class="n">3</span></th><th>Action</th></tr>
+
+      <tr class="acc-event"><td colspan="4">▾ <b>Johor Darul Ta'zim vs Selangor</b> <span class="n">4</span><div class="l2">M-270205 · Soccer · Malaysia Cup · 1H 35′ · 2–0 · Covered · wait 8 s</div><div class="l2">Latest commentary: 21:05:08 · RunningBall · 1H 34:55 · Throw-in — Selangor</div></td>
+        <td class="ta-right">4</td><td class="ta-right">6 s</td><td><span class="btn">Accept all</span> <span class="btn">Reject all…</span></td></tr>
+      <tr class="acc-market"><td colspan="4">▾ <b>Over/Under · 3.25</b> <span class="n">5</span></td>
+        <td class="ta-right">2</td><td class="ta-right">6 s</td><td><span class="btn">Accept all</span> <a class="btn" href="#s2">Reject all…</a></td></tr>
+      <tr class="acc-bet"><td>BT-10495<div class="l2">21:05:04</div><b>Over 3.25</b> · Single<div class="l2">Score at request 2–0</div></td><td>PL-8810<div class="l2">Peninsula Play · MK</div></td>
+        <td class="ta-right">(HK) 0.92</td><td class="ta-right">MYR 500.00<div class="l2">USD 112.50</div></td><td></td><td class="ta-right">6 s<div class="l2">2 s left</div></td><td><span class="btn">Accept</span> <span class="btn">Reject…</span> <span class="n">6</span></td></tr>
+      <tr class="acc-bet"><td>BT-10498<div class="l2">21:05:07</div><b>Under 3.25</b> · Single<div class="l2">Score at request 2–0</div></td><td>PL-7091<div class="l2">Meridian · MK</div></td>
+        <td class="ta-right">(MY) 0.90</td><td class="ta-right">THB 2,000.00<div class="l2">USD 58.00</div></td><td></td><td class="ta-right">3 s<div class="l2">5 s left</div></td><td><span class="btn">Accept</span> <span class="btn">Reject…</span></td></tr>
+      <tr class="acc-market"><td colspan="4">▾ <b>Handicap · −1.75</b></td>
+        <td class="ta-right">2</td><td class="ta-right">4 s</td><td><span class="btn">Accept all</span> <span class="btn">Reject all…</span></td></tr>
+      <tr class="acc-bet"><td>BT-10497<div class="l2">21:05:06</div><b>Selangor +1.75</b> · Parlay · 2 legs <span class="n">7</span><div class="l2">Score at request 2–0 · Also waiting in Kedah Darul Aman vs Terengganu</div></td><td>PL-4336<div class="l2">Straits Sports · AS</div></td>
+        <td class="ta-right">(DEC) 1.85<div class="l2">Bet 3.0525</div></td><td class="ta-right">SGD 50.00<div class="l2">USD 38.50</div></td><td></td><td class="ta-right">4 s<div class="l2">4 s left</div></td><td><span class="btn">Accept</span> <span class="btn">Reject…</span></td></tr>
+      <tr class="acc-bet"><td>BT-10499<div class="l2">21:05:08</div><b>Johor DT −1.75</b> · Single<div class="l2">Score at request 2–0</div></td><td>PL-6112<div class="l2">Archipelago · AS</div></td>
+        <td class="ta-right">(ID) −1.10</td><td class="ta-right">IDR 440,000<div class="l2">USD 27.50</div></td><td></td><td class="ta-right">2 s<div class="l2">6 s left</div></td><td><span class="btn">Accept</span> <span class="btn">Reject…</span></td></tr>
+
+      <tr class="acc-event"><td colspan="4">▾ <b>Kedah Darul Aman vs Terengganu</b><div class="l2">M-270206 · Soccer · Malaysia Cup · 1H 20′ · 0–1 · No coverage · wait 15 s</div></td>
+        <td class="ta-right">2</td><td class="ta-right">5 s</td><td><span class="btn">Accept all</span> <span class="btn">Reject all…</span></td></tr>
+      <tr class="acc-market"><td colspan="4">▾ <b>1X2</b></td>
+        <td class="ta-right">2</td><td class="ta-right">5 s</td><td><span class="btn">Accept all</span> <span class="btn">Reject all…</span></td></tr>
+      <tr class="acc-bet"><td>BT-10496<div class="l2">21:05:05</div><b>Draw</b> · Single<div class="l2">Score at request 0–1</div></td><td>PL-9072<div class="l2">Meridian · MK</div></td>
+        <td class="ta-right">(DEC) 3.60</td><td class="ta-right">THB 1,000.00<div class="l2">USD 29.00</div></td><td></td><td class="ta-right">5 s<div class="l2">10 s left</div></td><td><span class="btn">Accept</span> <span class="btn">Reject…</span></td></tr>
+      <tr class="acc-bet"><td>BT-10497<div class="l2">21:05:06</div><b>Terengganu</b> · Parlay · 2 legs<div class="l2">Score at request 0–1 · Also waiting in Johor Darul Ta'zim vs Selangor</div></td><td>PL-4336<div class="l2">Straits Sports · AS</div></td>
+        <td class="ta-right">(DEC) 1.65<div class="l2">Bet 3.0525</div></td><td class="ta-right">SGD 50.00<div class="l2">USD 38.50</div></td><td></td><td class="ta-right">4 s<div class="l2">11 s left</div></td><td><span class="btn">Accept</span> <span class="btn">Reject…</span></td></tr>
+
+      <tr class="acc-event"><td colspan="4">▸ <b>Port FC vs BG Pathum United</b> <span class="n">8</span><div class="l2">M-270207 · Soccer · Thai League 1 · 2H 50′ · 1–1 · Covered · wait 8 s</div><div class="l2">Latest commentary: 21:05:06 · BetGenius · 2H 49:40 · Goal kick — BG Pathum United</div></td>
+        <td class="ta-right">3</td><td class="ta-right">4 s</td><td><span class="btn">Accept all</span> <span class="btn">Reject all…</span></td></tr>
+    </table>
+    </div>
+  </main>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>目前等待中的注單張數與最長的已等待時間；過關在多場賽事等待時只算一張。畫面隨等待與決定即時更新。</span></li>
+  <li><span class="n">2</span><span>以賽事編號、賽事名稱或注單編號查找，或只看某個運動；找到的賽事保留其下所有等待中的盤口線與注單。</span></li>
+  <li><span class="n">3</span><span>賽事與盤口線列出其下最長的已等待時間，並依它由長到短排列。注單列出已等待與剩餘秒數；剩餘秒數歸零時由系統依接受規則確認或拒絕，注單即從畫面移除（R06-12 至 R06-15）。</span></li>
+  <li><span class="n">4</span><span>賽事列出目前的時段、時鐘與統一滾球比分，以及訊號覆蓋狀態與等待秒數：有覆蓋時依滾球訊號，無覆蓋時改用固定的等待秒數（R06-12 至 R06-14）。有覆蓋的賽事另列使用中賽況來源的最新一則文字轉播：接收時間、來源、比賽時間與事件，供 Ops 判斷場上情況（R04-21、R04-22）。</span></li>
+  <li><span class="n">5</span><span>盤口線是玩法加上盤口線的數值（R01-04）；同一個玩法的多條盤口線各自成列。</span></li>
+  <li><span class="n">6</span><span>接受：立即確認，不等剩餘秒數；拒絕開啟畫面 2。盤口線與賽事的「Accept all」「Reject all…」套用到按下當時列在其下的所有注單，過關只套用到列在其下的那一關（見標註 7）；按下前已由系統決定的注單不受影響。下注時的比分供 Ops 與目前比分比對（R06-03）。</span></li>
+  <li><span class="n">7</span><span>過關在每一個等待中的關之下各列一次，賠率欄的下方是整張注單的賠率。每一關依自己賽事的覆蓋狀態與秒數等待，各自確認：接受只確認這一關，該列移除，其他關照常等待；所有關都確認，整張注單才確認。拒絕任一關，整張注單拒絕並退款，同時從各處移除（R02-04、R06-16）。</span></li>
+  <li><span class="n">8</span><span>收合的賽事只顯示張數與最長等待，仍可整場接受或拒絕。</span></li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="s2">畫面 2：拒絕</h2>
+<div lang="en" class="frame"><div class="backdrop"><div class="modal">
+  <div class="mh"><span>Reject 2 bets</span><span>×</span></div>
+  <div class="mb">
+    <p class="l2 mb-6">Johor Darul Ta'zim vs Selangor › Over/Under · 3.25 <span class="n">1</span></p>
+    <table class="grid">
+      <tr><th>Bet</th><th>Selection</th><th class="ta-right">Net stake</th><th class="ta-right">Left</th></tr>
+      <tr><td>BT-10495</td><td>Over 3.25</td><td class="ta-right">MYR 500.00</td><td class="ta-right">2 s</td></tr>
+      <tr><td>BT-10498</td><td>Under 3.25</td><td class="ta-right">THB 2,000.00</td><td class="ta-right">5 s</td></tr>
+    </table>
+    <div class="form mt-12">
+      <div class="f full"><label>Reason (required) <span class="n">2</span></label><span class="box full caret">Danger signal</span></div>
+    </div>
+  </div>
+  <div class="mf"><span class="btn">Cancel</span><span class="btn pri">Reject 2 bets</span></div>
+</div></div></div>
+<ol class="notes">
+  <li><span class="n">1</span><span>拒絕的範圍：單張注單、一條盤口線或一場賽事，列出開啟視窗當時其下的注單；範圍內有過關的一關時，整張過關注單一併拒絕。送出前已由系統決定的注單不受影響，送出後列出實際拒絕的張數。</span></li>
+  <li><span class="n">2</span><span>原因從拒絕原因清單選擇，例如危險訊號、比分改變、訊號中斷、盤口暫停或關閉，一次套用到所有注單；玩家、營運商與經銷商都看得到（R06-19）。拒絕後通知錢包退還風險金額（R06-18）。</span></li>
+</ol>
+
+</div>
+</body>
+</html>
