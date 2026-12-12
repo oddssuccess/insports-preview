@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>後台畫面示意｜逐頁變更紀錄</title>
+<link rel="stylesheet" href="wireframe.css">
+<script src="page-history.js" defer></script>
+</head>
+<body>
+<main class="doc">
+
+<h1>逐頁變更紀錄</h1>
+<p class="meta"><a href="index.html">返回畫面索引</a> · <a href="changelog.html">整套畫面的版本變更紀錄</a></p>
+<p>展開任一畫面即可查看異動。標題旁顯示該頁目前的版本及最後更新日期。</p>
+<p class="meta">建立 v1.0.0 前的紀錄取自 截至第五階段的 Git 歷史，依作者日期由新到舊排列，包含該頁檔案及其專用互動程式的異動，不含共用樣式或共用程式單獨更新。提交摘要可能同時涵蓋多個頁面，早期提交沒有各自的版本號。</p>
+
+<div id="history-filter" class="history-filter" role="search" hidden>
+  <label for="history-query">依頁面名稱搜尋</label>
+  <input type="search" id="history-query" placeholder="例如：賽程或 Odds">
+  <p class="meta" id="history-count" role="status"></p>
+</div>
+
+<section class="history-group">
+  <h2>Catalog</h2>
+  <details class="history-item">
+    <summary><span class="history-name">Catalog › Sports · 運動</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-10">2026-11-10</time></span></summary>
+    <div class="history-body" id="page-catalog-sports">
+      <p class="meta"><a href="catalog/sports.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-10">2026-11-10</time> · 整理第一階段賽程畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 缺少翻譯時改以英文顯示</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 玩法英文對照改為 Market Type</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 修正第一階段畫面內容並統一樣式</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視來源設定畫面</li>
+        <li><time datetime="2026-11-07">2026-11-07</time> · 檢視賽事問題畫面</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 簡化共用版面、整理運動畫面並移除獨立對應畫面</li>
+        <li><time datetime="2026-11-03">2026-11-03</time> · 檢視運動畫面</li>
+        <li><time datetime="2026-11-03">2026-11-03</time> · 新增選單草稿與目錄玩法畫面</li>
+        <li><time datetime="2026-11-03">2026-11-03</time> · 將線框稿移至現行目錄</li>
+        <li><time datetime="2026-11-02">2026-11-02</time> · 新增第一批後台線框稿</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Catalog › Tournaments · 競賽</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-19">2026-11-19</time></span></summary>
+    <div class="history-body" id="page-catalog-tournaments">
+      <p class="meta"><a href="catalog/tournaments.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-19">2026-11-19</time> · 恢復競賽與參賽方的組別與類型屬性</li>
+        <li><time datetime="2026-11-18">2026-11-18</time> · 改寫 05A／05B 計算方法並同步相關文件</li>
+        <li><time datetime="2026-11-18">2026-11-18</time> · 修正競賽及參賽方的屬性說明</li>
+        <li><time datetime="2026-11-11">2026-11-11</time> · 說明啟用競賽的影響</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 整理第一階段賽程畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 缺少翻譯時改以英文顯示</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 修正第一階段畫面內容並統一樣式</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視來源設定畫面</li>
+        <li><time datetime="2026-11-07">2026-11-07</time> · 檢視賽事問題畫面</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 調整競賽與參賽方的版面</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 簡化共用版面、整理運動畫面並移除獨立對應畫面</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 檢視競賽畫面</li>
+        <li><time datetime="2026-11-03">2026-11-03</time> · 將線框稿移至現行目錄</li>
+        <li><time datetime="2026-11-02">2026-11-02</time> · 試作目錄畫面</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Catalog › Competitors · 參賽方</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-19">2026-11-19</time></span></summary>
+    <div class="history-body" id="page-catalog-competitors">
+      <p class="meta"><a href="catalog/competitors.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-19">2026-11-19</time> · 恢復競賽與參賽方的組別與類型屬性</li>
+        <li><time datetime="2026-11-18">2026-11-18</time> · 改寫 05A／05B 計算方法並同步相關文件</li>
+        <li><time datetime="2026-11-18">2026-11-18</time> · 修正競賽及參賽方的屬性說明</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 整理第一階段賽程畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 缺少翻譯時改以英文顯示</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 修正第一階段畫面內容並統一樣式</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視來源設定畫面</li>
+        <li><time datetime="2026-11-07">2026-11-07</time> · 檢視賽事問題畫面</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 調整競賽與參賽方的版面</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 簡化共用版面、整理運動畫面並移除獨立對應畫面</li>
+        <li><time datetime="2026-11-03">2026-11-03</time> · 將線框稿移至現行目錄</li>
+        <li><time datetime="2026-11-02">2026-11-02</time> · 試作目錄畫面</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Catalog › Market Types · 玩法</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-17">2026-11-17</time></span></summary>
+    <div class="history-body" id="page-catalog-market-types">
+      <p class="meta"><a href="catalog/market-types.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-17">2026-11-17</time> · 調整玩法狀態開關及規則引用</li>
+        <li><time datetime="2026-11-11">2026-11-11</time> · 移除玩法清單畫面的第六項標註</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 整理第一階段賽程畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 缺少翻譯時改以英文顯示</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 統一玩法與玩法類別的英文名稱</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 玩法英文對照改為 Market Type</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 修正第一階段畫面內容並統一樣式</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視來源設定畫面</li>
+        <li><time datetime="2026-11-07">2026-11-07</time> · 檢視賽事問題畫面</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 檢視玩法目錄畫面</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 簡化共用版面、整理運動畫面並移除獨立對應畫面</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 補齊冠軍盤名單與更正流程，清理畫面說明</li>
+        <li><time datetime="2026-11-03">2026-11-03</time> · 補齊第一階段單場與冠軍盤草稿</li>
+        <li><time datetime="2026-11-03">2026-11-03</time> · 新增選單草稿與目錄玩法畫面</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<section class="history-group">
+  <h2>Bets</h2>
+  <details class="history-item">
+    <summary><span class="history-name">Bets › List · 注單清單</span><span class="history-meta">v1.0.0 · <time datetime="2026-12-08">2026-12-08</time></span></summary>
+    <div class="history-body" id="page-bets-list">
+      <p class="meta"><a href="bets/list.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-12-08">2026-12-08</time> · 移除過關注單中的冠軍盤範例</li>
+        <li><time datetime="2026-12-06">2026-12-06</time> · 檢視並整理第五階段注單畫面</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Bets › Acceptance · 注單確認</span><span class="history-meta">v1.0.0 · <time datetime="2026-12-06">2026-12-06</time></span></summary>
+    <div class="history-body" id="page-bets-acceptance">
+      <p class="meta"><a href="bets/acceptance.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-12-06">2026-12-06</time> · 檢視並整理第五階段注單畫面</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<section class="history-group">
+  <h2>Matches</h2>
+  <details class="history-item">
+    <summary><span class="history-name">Matches › Schedule · 單場賽程</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-26">2026-11-26</time></span></summary>
+    <div class="history-body" id="page-matches-schedule">
+      <p class="meta"><a href="matches/schedule.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-26">2026-11-26</time> · 修正畫面示意</li>
+        <li><time datetime="2026-11-23">2026-11-23</time> · 補回賠率說明、移除操盤與監控畫面並更新第四階段索引</li>
+        <li><time datetime="2026-11-18">2026-11-18</time> · 改寫 05A／05B 計算方法並同步相關文件</li>
+        <li><time datetime="2026-11-17">2026-11-17</time> · 精簡畫面標註說明</li>
+        <li><time datetime="2026-11-17">2026-11-17</time> · 補齊發布狀態與足球賽況範圍</li>
+        <li><time datetime="2026-11-16">2026-11-16</time> · 檢視並整理第三階段賽果畫面</li>
+        <li><time datetime="2026-11-15">2026-11-15</time> · 檢視單場賽程畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 整理第一階段賽程畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 整理畫面示意</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 加回第二階段即時賽況畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 移出第二階段內容</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 玩法英文對照改為 Market Type</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 修正第一階段畫面內容並統一樣式</li>
+        <li><time datetime="2026-11-09">2026-11-09</time> · 修正其他運動的計分單位</li>
+        <li><time datetime="2026-11-09">2026-11-09</time> · 補齊第二階段即時賽況畫面</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視來源設定畫面</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視來源單場賽程畫面</li>
+        <li><time datetime="2026-11-07">2026-11-07</time> · 檢視賽事問題畫面</li>
+        <li><time datetime="2026-11-06">2026-11-06</time> · 補齊第一階段來源頁與冠軍盤明細</li>
+        <li><time datetime="2026-11-05">2026-11-05</time> · 檢視單場賽程畫面</li>
+        <li><time datetime="2026-11-05">2026-11-05</time> · 將賽事對應簡化為唯讀視窗</li>
+        <li><time datetime="2026-11-05">2026-11-05</time> · 新增賽事明細與對應元件</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 檢視單場賽程畫面</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 移除獨立對應畫面與外部產品參照</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 簡化共用版面、整理運動畫面並移除獨立對應畫面</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 補齊冠軍盤名單與更正流程，清理畫面說明</li>
+        <li><time datetime="2026-11-03">2026-11-03</time> · 補齊第一階段單場與冠軍盤草稿</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Matches › Match Detail · 賽事明細</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-24">2026-11-24</time></span></summary>
+    <div class="history-body" id="page-matches-match-detail">
+      <p class="meta"><a href="matches/match-detail.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-24">2026-11-24</time> · 檢視並整理第四階段賠率畫面</li>
+        <li><time datetime="2026-11-24">2026-11-24</time> · 修正第二階段即時賽況畫面</li>
+        <li><time datetime="2026-11-17">2026-11-17</time> · 精簡畫面標註說明</li>
+        <li><time datetime="2026-11-17">2026-11-17</time> · 補齊發布狀態與足球賽況範圍</li>
+        <li><time datetime="2026-11-16">2026-11-16</time> · 檢視並整理第三階段賽果畫面</li>
+        <li><time datetime="2026-11-15">2026-11-15</time> · 檢視並整理第二階段即時賽況畫面</li>
+        <li><time datetime="2026-11-15">2026-11-15</time> · 檢視賽事明細畫面</li>
+        <li><time datetime="2026-11-15">2026-11-15</time> · 檢視單場賽程畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 整理第一階段賽程畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 加回第二階段即時賽況畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 移出第二階段內容</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 玩法英文對照改為 Market Type</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 修正第一階段畫面內容並統一樣式</li>
+        <li><time datetime="2026-11-09">2026-11-09</time> · 補齊第二階段即時賽況畫面</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視來源設定畫面</li>
+        <li><time datetime="2026-11-07">2026-11-07</time> · 檢視賽事問題畫面</li>
+        <li><time datetime="2026-11-06">2026-11-06</time> · 補齊第一階段來源頁與冠軍盤明細</li>
+        <li><time datetime="2026-11-05">2026-11-05</time> · 檢視賽事明細及對應視窗</li>
+        <li><time datetime="2026-11-05">2026-11-05</time> · 檢視單場賽程畫面</li>
+        <li><time datetime="2026-11-05">2026-11-05</time> · 將賽事對應簡化為唯讀視窗</li>
+        <li><time datetime="2026-11-05">2026-11-05</time> · 新增賽事明細與對應元件</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Matches › Match Mapping · 賽事對應元件</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-10">2026-11-10</time></span></summary>
+    <div class="history-body" id="page-matches-match-mapping">
+      <p class="meta"><a href="matches/match-mapping.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-10">2026-11-10</time> · 整理第一階段賽程畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 修正第一階段畫面內容並統一樣式</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視來源設定畫面</li>
+        <li><time datetime="2026-11-05">2026-11-05</time> · 在來源識別下方標示主客反向</li>
+        <li><time datetime="2026-11-05">2026-11-05</time> · 將賽事對應簡化為唯讀視窗</li>
+        <li><time datetime="2026-11-05">2026-11-05</time> · 新增賽事明細與對應元件</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Matches › Match Issues · 賽事問題</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-26">2026-11-26</time></span></summary>
+    <div class="history-body" id="page-matches-issues">
+      <p class="meta"><a href="matches/issues.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-26">2026-11-26</time> · 修正畫面示意</li>
+        <li><time datetime="2026-11-16">2026-11-16</time> · 檢視並整理第三階段賽果畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 整理第一階段賽程畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 修正第一階段畫面內容並統一樣式</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視來源設定畫面</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視並整理第一階段畫面</li>
+        <li><time datetime="2026-11-07">2026-11-07</time> · 檢視賽事問題畫面</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Matches › Match Commentary History · 賽事文字轉播歷史</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-25">2026-11-25</time></span></summary>
+    <div class="history-body" id="page-matches-match-commentary-history">
+      <p class="meta"><a href="matches/match-commentary-history.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-25">2026-11-25</time> · 移除文字轉播視窗的賽事對應按鈕</li>
+        <li><time datetime="2026-11-24">2026-11-24</time> · 檢視並整理第四階段賠率畫面</li>
+        <li><time datetime="2026-11-24">2026-11-24</time> · 修正第二階段即時賽況畫面</li>
+        <li><time datetime="2026-11-16">2026-11-16</time> · 檢視並整理第三階段賽果畫面</li>
+        <li><time datetime="2026-11-15">2026-11-15</time> · 檢視並整理第二階段即時賽況畫面</li>
+        <li><time datetime="2026-11-15">2026-11-15</time> · 檢視單場賽程畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 加回第二階段即時賽況畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 移出第二階段內容</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 修正第一階段畫面內容並統一樣式</li>
+        <li><time datetime="2026-11-09">2026-11-09</time> · 補齊第二階段即時賽況畫面</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Matches › Results · 單場賽果</span><span class="history-meta">v1.0.0 · <time datetime="2026-12-06">2026-12-06</time></span></summary>
+    <div class="history-body" id="page-matches-results">
+      <p class="meta"><a href="matches/results.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-12-06">2026-12-06</time> · 檢視並整理第五階段注單畫面</li>
+        <li><time datetime="2026-11-26">2026-11-26</time> · 修正畫面示意</li>
+        <li><time datetime="2026-11-16">2026-11-16</time> · 檢視並整理第三階段賽果畫面</li>
+        <li><time datetime="2026-11-13">2026-11-13</time> · 完成第三階段賽果畫面與審核流程</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Matches › Match Result · 單場賽果明細</span><span class="history-meta">v1.0.0 · <time datetime="2026-12-06">2026-12-06</time></span></summary>
+    <div class="history-body" id="page-matches-match-result">
+      <p class="meta"><a href="matches/match-result.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-12-06">2026-12-06</time> · 檢視並整理第五階段注單畫面</li>
+        <li><time datetime="2026-11-24">2026-11-24</time> · 檢視並整理第四階段賠率畫面</li>
+        <li><time datetime="2026-11-23">2026-11-23</time> · 新增中間比分</li>
+        <li><time datetime="2026-11-16">2026-11-16</time> · 檢視並整理第三階段賽果畫面</li>
+        <li><time datetime="2026-11-13">2026-11-13</time> · 完成第三階段賽果畫面與審核流程</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Matches › Result Issues · 單場賽果問題</span><span class="history-meta">v1.0.0 · <time datetime="2026-12-06">2026-12-06</time></span></summary>
+    <div class="history-body" id="page-matches-results-issues">
+      <p class="meta"><a href="matches/results-issues.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-12-06">2026-12-06</time> · 檢視並整理第五階段注單畫面</li>
+        <li><time datetime="2026-11-16">2026-11-16</time> · 檢視並整理第三階段賽果畫面</li>
+        <li><time datetime="2026-11-13">2026-11-13</time> · 完成第三階段賽果畫面與審核流程</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Matches › Odds · 單場賠率清單</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-30">2026-11-30</time></span></summary>
+    <div class="history-body" id="page-matches-odds">
+      <p class="meta"><a href="matches/odds.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-30">2026-11-30</time> · 釐清賠率畫面及各來源的資料狀態</li>
+        <li><time datetime="2026-11-26">2026-11-26</time> · 修正畫面示意</li>
+        <li><time datetime="2026-11-24">2026-11-24</time> · 檢視並整理第四階段賠率畫面</li>
+        <li><time datetime="2026-11-23">2026-11-23</time> · 調整單場賠率的資料列</li>
+        <li><time datetime="2026-11-23">2026-11-23</time> · 更新第四階段的樣式與導覽</li>
+        <li><time datetime="2026-11-23">2026-11-23</time> · 補回賠率說明、移除操盤與監控畫面並更新第四階段索引</li>
+        <li><time datetime="2026-11-20">2026-11-20</time> · 更新賠率畫面（第三次修訂）</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 更新賠率畫面（第二次修訂）</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 新增第四階段賠率畫面</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Matches › Odds › Odds Detail · 單場賠率明細</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-30">2026-11-30</time></span></summary>
+    <div class="history-body" id="page-matches-match-odds">
+      <p class="meta"><a href="matches/match-odds.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-30">2026-11-30</time> · 釐清賠率畫面及各來源的資料狀態</li>
+        <li><time datetime="2026-11-24">2026-11-24</time> · 檢視並整理第四階段賠率畫面</li>
+        <li><time datetime="2026-11-23">2026-11-23</time> · 更新第四階段的樣式與導覽</li>
+        <li><time datetime="2026-11-23">2026-11-23</time> · 補回賠率說明、移除操盤與監控畫面並更新第四階段索引</li>
+        <li><time datetime="2026-11-20">2026-11-20</time> · 更新賠率畫面（第三次修訂）</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 更新賠率畫面（第二次修訂）</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 新增第四階段賠率畫面</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Matches › Odds History · 單場賠率歷史</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-24">2026-11-24</time></span></summary>
+    <div class="history-body" id="page-matches-match-odds-history">
+      <p class="meta"><a href="matches/match-odds-history.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-24">2026-11-24</time> · 檢視並整理第四階段賠率畫面</li>
+        <li><time datetime="2026-11-23">2026-11-23</time> · 更新第四階段的樣式與導覽</li>
+        <li><time datetime="2026-11-23">2026-11-23</time> · 補回賠率說明、移除操盤與監控畫面並更新第四階段索引</li>
+        <li><time datetime="2026-11-20">2026-11-20</time> · 更新賠率畫面（第三次修訂）</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 更新賠率畫面（第二次修訂）</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 新增第四階段賠率畫面</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<section class="history-group">
+  <h2>Outrights</h2>
+  <details class="history-item">
+    <summary><span class="history-name">Outrights › Schedule · 冠軍盤賽程</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-24">2026-11-24</time></span></summary>
+    <div class="history-body" id="page-outrights-schedule">
+      <p class="meta"><a href="outrights/schedule.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-24">2026-11-24</time> · 檢視並整理第四階段賠率畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 整理第一階段賽程畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 統一玩法與玩法類別的英文名稱</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 玩法英文對照改為 Market Type</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 修正第一階段畫面內容並統一樣式</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視來源設定畫面</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視冠軍盤畫面</li>
+        <li><time datetime="2026-11-07">2026-11-07</time> · 檢視賽事問題畫面</li>
+        <li><time datetime="2026-11-06">2026-11-06</time> · 補齊第一階段來源頁與冠軍盤明細</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 移除獨立對應畫面與外部產品參照</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 簡化共用版面、整理運動畫面並移除獨立對應畫面</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 補齊冠軍盤名單與更正流程，清理畫面說明</li>
+        <li><time datetime="2026-11-03">2026-11-03</time> · 補齊第一階段單場與冠軍盤草稿</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Outrights › Outright Detail · 冠軍盤明細</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-24">2026-11-24</time></span></summary>
+    <div class="history-body" id="page-outrights-outright-detail">
+      <p class="meta"><a href="outrights/outright-detail.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-24">2026-11-24</time> · 檢視並整理第四階段賠率畫面</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 恢復競賽與參賽方的組別與類型屬性</li>
+        <li><time datetime="2026-11-18">2026-11-18</time> · 改寫 05A／05B 計算方法並同步相關文件</li>
+        <li><time datetime="2026-11-16">2026-11-16</time> · 檢視並整理第三階段賽果畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 整理第一階段賽程畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 玩法英文對照改為 Market Type</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 修正第一階段畫面內容並統一樣式</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視來源設定畫面</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視冠軍盤畫面</li>
+        <li><time datetime="2026-11-06">2026-11-06</time> · 補齊第一階段來源頁與冠軍盤明細</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Outrights › Outright Mapping · 冠軍盤對應元件</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-24">2026-11-24</time></span></summary>
+    <div class="history-body" id="page-outrights-outright-mapping">
+      <p class="meta"><a href="outrights/outright-mapping.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-24">2026-11-24</time> · 檢視並整理第四階段賠率畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 整理第一階段賽程畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 修正第一階段畫面內容並統一樣式</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視來源設定畫面</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視冠軍盤畫面</li>
+        <li><time datetime="2026-11-06">2026-11-06</time> · 補齊第一階段來源頁與冠軍盤明細</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Outrights › Results · 冠軍盤賽果</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-16">2026-11-16</time></span></summary>
+    <div class="history-body" id="page-outrights-results">
+      <p class="meta"><a href="outrights/results.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-16">2026-11-16</time> · 檢視並整理第三階段賽果畫面</li>
+        <li><time datetime="2026-11-13">2026-11-13</time> · 完成第三階段賽果畫面與審核流程</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Outrights › Odds · 冠軍盤賠率</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-24">2026-11-24</time></span></summary>
+    <div class="history-body" id="page-outrights-odds">
+      <p class="meta"><a href="outrights/odds.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-24">2026-11-24</time> · 檢視並整理第四階段賠率畫面</li>
+        <li><time datetime="2026-11-23">2026-11-23</time> · 更新第四階段的樣式與導覽</li>
+        <li><time datetime="2026-11-23">2026-11-23</time> · 補回賠率說明、移除操盤與監控畫面並更新第四階段索引</li>
+        <li><time datetime="2026-11-20">2026-11-20</time> · 更新賠率畫面（第三次修訂）</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 更新賠率畫面（第二次修訂）</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 新增第四階段賠率畫面</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Outrights › Odds › Outright Odds · 冠軍盤賠率明細</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-24">2026-11-24</time></span></summary>
+    <div class="history-body" id="page-outrights-outright-odds">
+      <p class="meta"><a href="outrights/outright-odds.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-24">2026-11-24</time> · 檢視並整理第四階段賠率畫面</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Outrights › Odds History · 冠軍盤賠率歷史</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-24">2026-11-24</time></span></summary>
+    <div class="history-body" id="page-outrights-outright-odds-history">
+      <p class="meta"><a href="outrights/outright-odds-history.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-24">2026-11-24</time> · 檢視並整理第四階段賠率畫面</li>
+        <li><time datetime="2026-11-23">2026-11-23</time> · 更新第四階段的樣式與導覽</li>
+        <li><time datetime="2026-11-23">2026-11-23</time> · 補回賠率說明、移除操盤與監控畫面並更新第四階段索引</li>
+        <li><time datetime="2026-11-20">2026-11-20</time> · 更新賠率畫面（第三次修訂）</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 更新賠率畫面（第二次修訂）</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 新增第四階段賠率畫面</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<section class="history-group">
+  <h2>Provider</h2>
+  <details class="history-item">
+    <summary><span class="history-name">Provider › Tournaments · 來源競賽</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-19">2026-11-19</time></span></summary>
+    <div class="history-body" id="page-provider-tournaments">
+      <p class="meta"><a href="provider/tournaments.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-19">2026-11-19</time> · 修正來源競賽及參賽方的畫面說明</li>
+        <li><time datetime="2026-11-18">2026-11-18</time> · 在搜尋說明補齊可查詢的條件</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 整理第一階段賽程畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 修正第一階段畫面內容並統一樣式</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視來源設定畫面</li>
+        <li><time datetime="2026-11-07">2026-11-07</time> · 檢視來源競賽及參賽方畫面，並更新第一階段畫面說明</li>
+        <li><time datetime="2026-11-06">2026-11-06</time> · 補齊第一階段來源頁與冠軍盤明細</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Provider › Competitors · 來源參賽方</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-19">2026-11-19</time></span></summary>
+    <div class="history-body" id="page-provider-competitors">
+      <p class="meta"><a href="provider/competitors.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-19">2026-11-19</time> · 修正來源競賽及參賽方的畫面說明</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 恢復競賽與參賽方的組別與類型屬性</li>
+        <li><time datetime="2026-11-18">2026-11-18</time> · 在搜尋說明補齊可查詢的條件</li>
+        <li><time datetime="2026-11-18">2026-11-18</time> · 改寫 05A／05B 計算方法並同步相關文件</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 整理第一階段賽程畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 修正第一階段畫面內容並統一樣式</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視來源設定畫面</li>
+        <li><time datetime="2026-11-07">2026-11-07</time> · 檢視來源競賽及參賽方畫面，並更新第一階段畫面說明</li>
+        <li><time datetime="2026-11-06">2026-11-06</time> · 補齊第一階段來源頁與冠軍盤明細</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Provider › Matches › Schedules · 來源單場賽程</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-26">2026-11-26</time></span></summary>
+    <div class="history-body" id="page-provider-matches-schedule">
+      <p class="meta"><a href="provider/matches/schedule.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-26">2026-11-26</time> · 修正畫面示意</li>
+        <li><time datetime="2026-11-18">2026-11-18</time> · 在搜尋說明補齊可查詢的條件</li>
+        <li><time datetime="2026-11-17">2026-11-17</time> · 補齊發布狀態與足球賽況範圍</li>
+        <li><time datetime="2026-11-16">2026-11-16</time> · 檢視並整理第三階段賽果畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 整理第一階段賽程畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 整理畫面示意</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 修正第一階段畫面內容並統一樣式</li>
+        <li><time datetime="2026-11-09">2026-11-09</time> · 修正其他運動的計分單位</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視來源設定畫面</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視來源單場賽程畫面</li>
+        <li><time datetime="2026-11-07">2026-11-07</time> · 檢視賽事問題畫面</li>
+        <li><time datetime="2026-11-06">2026-11-06</time> · 補齊第一階段來源頁與冠軍盤明細</li>
+        <li><time datetime="2026-11-05">2026-11-05</time> · 將賽事對應簡化為唯讀視窗</li>
+        <li><time datetime="2026-11-05">2026-11-05</time> · 新增賽事明細與對應元件</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 移除獨立對應畫面與外部產品參照</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 簡化共用版面、整理運動畫面並移除獨立對應畫面</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 補齊冠軍盤名單與更正流程，清理畫面說明</li>
+        <li><time datetime="2026-11-03">2026-11-03</time> · 補齊第一階段單場與冠軍盤草稿</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Provider › Outrights › Schedule · 來源冠軍盤賽程</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-24">2026-11-24</time></span></summary>
+    <div class="history-body" id="page-provider-outrights-schedule">
+      <p class="meta"><a href="provider/outrights/schedule.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-24">2026-11-24</time> · 檢視並整理第四階段賠率畫面</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 恢復競賽與參賽方的組別與類型屬性</li>
+        <li><time datetime="2026-11-18">2026-11-18</time> · 在搜尋說明補齊可查詢的條件</li>
+        <li><time datetime="2026-11-18">2026-11-18</time> · 改寫 05A／05B 計算方法並同步相關文件</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 整理第一階段賽程畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 玩法英文對照改為 Market Type</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 修正第一階段畫面內容並統一樣式</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視來源設定畫面</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 更新畫面使用說明及導覽</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視冠軍盤畫面</li>
+        <li><time datetime="2026-11-06">2026-11-06</time> · 補齊第一階段來源頁與冠軍盤明細</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 移除獨立對應畫面與外部產品參照</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 簡化共用版面、整理運動畫面並移除獨立對應畫面</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 補齊冠軍盤名單與更正流程，清理畫面說明</li>
+        <li><time datetime="2026-11-03">2026-11-03</time> · 補齊第一階段單場與冠軍盤草稿</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Provider › Matches › Results · 來源單場賽果</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-26">2026-11-26</time></span></summary>
+    <div class="history-body" id="page-provider-matches-results">
+      <p class="meta"><a href="provider/matches/results.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-26">2026-11-26</time> · 修正畫面示意</li>
+        <li><time datetime="2026-11-16">2026-11-16</time> · 檢視並整理第三階段賽果畫面</li>
+        <li><time datetime="2026-11-13">2026-11-13</time> · 完成第三階段賽果畫面與審核流程</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Provider › Outrights › Results · 來源冠軍盤賽果</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-16">2026-11-16</time></span></summary>
+    <div class="history-body" id="page-provider-outrights-results">
+      <p class="meta"><a href="provider/outrights/results.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-16">2026-11-16</time> · 檢視並整理第三階段賽果畫面</li>
+        <li><time datetime="2026-11-13">2026-11-13</time> · 完成第三階段賽果畫面與審核流程</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Provider › Matches › Odds · 來源單場賠率清單</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-30">2026-11-30</time></span></summary>
+    <div class="history-body" id="page-provider-matches-odds">
+      <p class="meta"><a href="provider/matches/odds.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-30">2026-11-30</time> · 釐清賠率畫面及各來源的資料狀態</li>
+        <li><time datetime="2026-11-26">2026-11-26</time> · 修正畫面示意</li>
+        <li><time datetime="2026-11-24">2026-11-24</time> · 檢視並整理第四階段賠率畫面</li>
+        <li><time datetime="2026-11-23">2026-11-23</time> · 更新第四階段的樣式與導覽</li>
+        <li><time datetime="2026-11-23">2026-11-23</time> · 補回賠率說明、移除操盤與監控畫面並更新第四階段索引</li>
+        <li><time datetime="2026-11-20">2026-11-20</time> · 更新賠率畫面（第三次修訂）</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 更新賠率畫面（第二次修訂）</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 新增第四階段賠率畫面</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Provider › Matches › Odds › Odds Detail · 來源單場賠率明細</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-30">2026-11-30</time></span></summary>
+    <div class="history-body" id="page-provider-matches-match-odds">
+      <p class="meta"><a href="provider/matches/match-odds.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-30">2026-11-30</time> · 釐清賠率畫面及各來源的資料狀態</li>
+        <li><time datetime="2026-11-24">2026-11-24</time> · 檢視並整理第四階段賠率畫面</li>
+        <li><time datetime="2026-11-23">2026-11-23</time> · 更新第四階段的樣式與導覽</li>
+        <li><time datetime="2026-11-23">2026-11-23</time> · 補回賠率說明、移除操盤與監控畫面並更新第四階段索引</li>
+        <li><time datetime="2026-11-20">2026-11-20</time> · 更新賠率畫面（第三次修訂）</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 更新賠率畫面（第二次修訂）</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 新增第四階段賠率畫面</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Provider › Matches › Odds History · 來源單場賠率歷史</span><span class="history-meta">v1.0.0 · <time datetime="2026-12-04">2026-12-04</time></span></summary>
+    <div class="history-body" id="page-provider-matches-match-odds-history">
+      <p class="meta"><a href="provider/matches/match-odds-history.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-12-04">2026-12-04</time> · 將來源單場賠率歷史的搜尋區移至頁面上方</li>
+        <li><time datetime="2026-11-24">2026-11-24</time> · 檢視並整理第四階段賠率畫面</li>
+        <li><time datetime="2026-11-23">2026-11-23</time> · 更新第四階段的樣式與導覽</li>
+        <li><time datetime="2026-11-23">2026-11-23</time> · 補回賠率說明、移除操盤與監控畫面並更新第四階段索引</li>
+        <li><time datetime="2026-11-20">2026-11-20</time> · 更新賠率畫面（第三次修訂）</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 更新賠率畫面（第二次修訂）</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 新增第四階段賠率畫面</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Provider › Outrights › Odds · 來源冠軍盤賠率</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-24">2026-11-24</time></span></summary>
+    <div class="history-body" id="page-provider-outrights-odds">
+      <p class="meta"><a href="provider/outrights/odds.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-24">2026-11-24</time> · 檢視並整理第四階段賠率畫面</li>
+        <li><time datetime="2026-11-23">2026-11-23</time> · 更新第四階段的樣式與導覽</li>
+        <li><time datetime="2026-11-23">2026-11-23</time> · 補回賠率說明、移除操盤與監控畫面並更新第四階段索引</li>
+        <li><time datetime="2026-11-20">2026-11-20</time> · 更新賠率畫面（第三次修訂）</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 更新賠率畫面（第二次修訂）</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 新增第四階段賠率畫面</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Provider › Outrights › Odds History · 來源冠軍盤賠率歷史</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-24">2026-11-24</time></span></summary>
+    <div class="history-body" id="page-provider-outrights-outright-odds-history">
+      <p class="meta"><a href="provider/outrights/outright-odds-history.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-24">2026-11-24</time> · 檢視並整理第四階段賠率畫面</li>
+        <li><time datetime="2026-11-23">2026-11-23</time> · 更新第四階段的樣式與導覽</li>
+        <li><time datetime="2026-11-23">2026-11-23</time> · 補回賠率說明、移除操盤與監控畫面並更新第四階段索引</li>
+        <li><time datetime="2026-11-20">2026-11-20</time> · 更新賠率畫面（第三次修訂）</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 更新賠率畫面（第二次修訂）</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 新增第四階段賠率畫面</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<section class="history-group">
+  <h2>Settings</h2>
+  <details class="history-item">
+    <summary><span class="history-name">Settings › Provider Settings › Data Usage · 來源設定・資料使用</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-30">2026-11-30</time></span></summary>
+    <div class="history-body" id="page-settings-provider-settings-data-usage">
+      <p class="meta"><a href="settings/provider-settings/data-usage.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-30">2026-11-30</time> · 釐清賠率畫面及各來源的資料狀態</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 統一連接器設定與運行狀態</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 整理第一階段賽程畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 統一玩法與玩法類別的英文名稱</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 玩法英文對照改為 Market Type</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 修正第一階段畫面內容並統一樣式</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視來源設定畫面</li>
+        <li><time datetime="2026-11-06">2026-11-06</time> · 新增七個來源的五頁設定與賽程來源矩陣</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Settings › Provider Settings › Connectors · 來源設定・連接器</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-19">2026-11-19</time></span></summary>
+    <div class="history-body" id="page-settings-provider-settings-connectors">
+      <p class="meta"><a href="settings/provider-settings/connectors.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-19">2026-11-19</time> · 統一連接器設定與運行狀態</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 整理第一階段賽程畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 統一玩法與玩法類別的英文名稱</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 玩法英文對照改為 Market Type</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 修正第一階段畫面內容並統一樣式</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視來源設定畫面</li>
+        <li><time datetime="2026-11-06">2026-11-06</time> · 新增七個來源的五頁設定與賽程來源矩陣</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Settings › Provider Settings › Sports &amp; Market Types · 來源設定・運動與玩法</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-25">2026-11-25</time></span></summary>
+    <div class="history-body" id="page-settings-provider-settings-sports-and-market-types">
+      <p class="meta"><a href="settings/provider-settings/sports-and-market-types.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-25">2026-11-25</time> · 移除來源設定中的不適用標示</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 調整來源的玩法開關畫面</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 統一連接器設定與運行狀態</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 整理第一階段賽程畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 統一玩法與玩法類別的英文名稱</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 玩法英文對照改為 Market Type</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 修正第一階段畫面內容並統一樣式</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視來源設定畫面</li>
+        <li><time datetime="2026-11-06">2026-11-06</time> · 新增七個來源的五頁設定與賽程來源矩陣</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Settings › Provider Settings › Fixture Sources · 來源設定・賽程來源</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-19">2026-11-19</time></span></summary>
+    <div class="history-body" id="page-settings-provider-settings-fixture-sources">
+      <p class="meta"><a href="settings/provider-settings/fixture-sources.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-19">2026-11-19</time> · 統一連接器設定與運行狀態</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 整理第一階段賽程畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 統一玩法與玩法類別的英文名稱</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 玩法英文對照改為 Market Type</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 修正第一階段畫面內容並統一樣式</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視來源設定畫面</li>
+        <li><time datetime="2026-11-06">2026-11-06</time> · 新增七個來源的五頁設定與賽程來源矩陣</li>
+      </ul>
+    </div>
+  </details>
+  <details class="history-item">
+    <summary><span class="history-name">Settings › Provider Settings › Classification · 來源設定・分類</span><span class="history-meta">v1.0.0 · <time datetime="2026-11-19">2026-11-19</time></span></summary>
+    <div class="history-body" id="page-settings-provider-settings-classification">
+      <p class="meta"><a href="settings/provider-settings/classification.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-11-19">2026-11-19</time> · 恢復競賽與參賽方的組別與類型屬性</li>
+        <li><time datetime="2026-11-18">2026-11-18</time> · 改寫 05A／05B 計算方法並同步相關文件</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 整理第一階段賽程畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 統一玩法與玩法類別的英文名稱</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 玩法英文對照改為 Market Type</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 修正第一階段畫面內容並統一樣式</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視來源設定畫面</li>
+        <li><time datetime="2026-11-06">2026-11-06</time> · 新增七個來源的五頁設定與賽程來源矩陣</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<section class="history-group">
+  <h2>共用版面</h2>
+  <details class="history-item">
+    <summary><span class="history-name">後台共用版面</span><span class="history-meta">v1.0.0 · <time datetime="2026-12-06">2026-12-06</time></span></summary>
+    <div class="history-body" id="page-layout">
+      <p class="meta"><a href="layout.html">開啟畫面</a></p>
+      <ul class="tight">
+        <li><time datetime="2026-12-06">2026-12-06</time> · 檢視並整理第五階段注單畫面</li>
+        <li><time datetime="2026-11-30">2026-11-30</time> · 釐清賠率畫面及各來源的資料狀態</li>
+        <li><time datetime="2026-11-24">2026-11-24</time> · 新增第五階段注單清單與人工確認提案</li>
+        <li><time datetime="2026-11-24">2026-11-24</time> · 檢視並整理第四階段賠率畫面</li>
+        <li><time datetime="2026-11-23">2026-11-23</time> · 補回賠率說明、移除操盤與監控畫面並更新第四階段索引</li>
+        <li><time datetime="2026-11-20">2026-11-20</time> · 更新賠率畫面（第三次修訂）</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 更新賠率畫面（第二次修訂）</li>
+        <li><time datetime="2026-11-19">2026-11-19</time> · 新增第四階段賠率畫面</li>
+        <li><time datetime="2026-11-16">2026-11-16</time> · 檢視並整理第三階段賽果畫面</li>
+        <li><time datetime="2026-11-15">2026-11-15</time> · 檢視單場賽程畫面</li>
+        <li><time datetime="2026-11-13">2026-11-13</time> · 完成第三階段賽果畫面與審核流程</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 加回第二階段即時賽況畫面</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 移出第二階段內容</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 統一玩法與玩法類別的英文名稱</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 玩法英文對照改為 Market Type</li>
+        <li><time datetime="2026-11-10">2026-11-10</time> · 修正第一階段畫面內容並統一樣式</li>
+        <li><time datetime="2026-11-09">2026-11-09</time> · 補齊第二階段即時賽況畫面</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視來源設定畫面</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視並整理第一階段畫面</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 更新畫面使用說明及導覽</li>
+        <li><time datetime="2026-11-08">2026-11-08</time> · 檢視冠軍盤畫面</li>
+        <li><time datetime="2026-11-07">2026-11-07</time> · 檢視賽事問題畫面</li>
+        <li><time datetime="2026-11-06">2026-11-06</time> · 新增七個來源的五頁設定與賽程來源矩陣</li>
+        <li><time datetime="2026-11-06">2026-11-06</time> · 補齊第一階段來源頁與冠軍盤明細</li>
+        <li><time datetime="2026-11-05">2026-11-05</time> · 將賽事對應簡化為唯讀視窗</li>
+        <li><time datetime="2026-11-05">2026-11-05</time> · 新增賽事明細與對應元件</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 移除獨立對應畫面與外部產品參照</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 簡化共用版面、整理運動畫面並移除獨立對應畫面</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 檢視競賽畫面</li>
+        <li><time datetime="2026-11-04">2026-11-04</time> · 補齊冠軍盤名單與更正流程，清理畫面說明</li>
+        <li><time datetime="2026-11-03">2026-11-03</time> · 補齊第一階段單場與冠軍盤草稿</li>
+        <li><time datetime="2026-11-03">2026-11-03</time> · 新增選單草稿與目錄玩法畫面</li>
+        <li><time datetime="2026-11-03">2026-11-03</time> · 補齊賽事側邊選單與完整流程規劃</li>
+        <li><time datetime="2026-11-03">2026-11-03</time> · 將線框稿移至現行目錄</li>
+        <li><time datetime="2026-11-02">2026-11-02</time> · 新增第一批後台線框稿</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+</main>
+</body>
+</html>

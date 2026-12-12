@@ -508,11 +508,39 @@ table.sched td.signal-cell .signal-age { color: var(--muted); font-size: 12px; f
 .doc > table.doc-t { width: 100%; }
 table.doc-t a[href^="#"] { white-space: nowrap; }
 
-/* index.html：階段表。各階段的表同寬，欄寬固定 */
-table.idx-phase { width: 100%; table-layout: fixed; }
-table.idx-phase th:first-child { width: 290px; }
+/* index.html：版本資訊與階段表。窄螢幕只捲動表格區域。 */
+.idx-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; }
+.idx-version { text-align: right; }
+.idx-phase-scroll { max-width: var(--table); overflow-x: auto; margin: 8px 0; }
+.idx-phase-scroll:focus-visible { outline: 2px solid var(--note); outline-offset: 2px; }
+table.idx-phase { width: 100%; min-width: 680px; table-layout: fixed; margin: 0; }
+table.idx-phase th:first-child { width: 27%; }
 table.idx-phase th:nth-child(2) { width: 64px; }
-table.idx-phase td:nth-child(2) { white-space: nowrap; }
+table.idx-phase th:nth-child(4) { width: 80px; }
+table.idx-phase th:nth-child(5) { width: 112px; }
+table.idx-phase td:nth-child(2),
+table.idx-phase td:nth-child(4),
+table.idx-phase td:nth-child(5) { white-space: nowrap; }
+.idx-version time, table.idx-phase time { font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .idx-head { grid-template-columns: 1fr; }
+  .idx-version { text-align: left; }
+}
+
+/* page-history.html：以後台主選單分組的逐頁紀錄 */
+.history-filter, .history-group { max-width: var(--prose); }
+.history-filter input { display: block; width: min(100%, 380px); margin: 4px 0 8px; padding: 6px 10px; font: inherit; }
+.history-item { margin: 6px 0; border: 1px solid var(--line-soft); background: var(--paper); }
+.history-item summary { padding: 8px 10px; cursor: pointer; overflow-wrap: anywhere; }
+.history-item summary:focus-visible { outline: 2px solid var(--note); outline-offset: 2px; }
+.history-item[open] > summary { border-bottom: 1px solid var(--line-soft); background: var(--fill); }
+.history-meta { float: right; margin-left: 12px; color: var(--mark); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.history-body { padding: 8px 12px 12px; overflow-wrap: anywhere; }
+.history-body .meta { margin-bottom: 4px; }
+@media (max-width: 640px) {
+  .history-meta { display: block; float: none; margin: 2px 0 0 18px; }
+  .history-item .history-body[id] { scroll-margin-top: 96px; }
+}
 
 /* 段落跳轉列：頁首下方列出本頁各段，捲動時固定在頂端；錨點目標留出它的高度 */
 .jump { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px;
