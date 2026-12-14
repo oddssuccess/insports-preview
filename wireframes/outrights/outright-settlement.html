@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>冠軍盤結算明細（Outright Settlement） wireframe</title>
+<link rel="stylesheet" href="../wireframe.css">
+</head>
+<body>
+<div class="doc">
+<h1>冠軍盤結算明細（Outright Settlement）</h1>
+<p class="meta"><b>選單</b>：Outrights › Settlement › Outright Settlement · <b>對應 PRD</b>：<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/01-sports-and-markets-catalog.md">01 運動與玩法目錄</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/04-event-data-and-mapping.md">04 賽事資料與對應</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/07-settlement-and-payout.md">07 結算與派彩</a> · <a href="../index.html#phase-6">畫面索引</a></p>
+<nav class="jump" aria-label="本頁段落"><a href="#features">功能清單</a><span>畫面</span><a href="#s1">1 評定</a><a href="#s2">2 人工評定</a><a href="#s3">3 作廢</a><a href="#s4">4 評定歷程</a><a href="#s5">5 評定衝突</a><a href="#s6">6 覆核</a><a href="#s7">7 回滾</a></nav>
+
+<table class="doc-t">
+  <tr><th>服務的工作</th><td>營運人員核對冠軍盤賽事中一個玩法的評定，處理卡住的評定，並執行作廢與回滾。</td></tr>
+  <tr><th>不在本頁</th><td><ul class="tight"><li><a href="results.html#s1">冠軍盤賽果</a>輸入官方名次或數量、由另一人覆核，以及標記被淘汰的參賽方；本頁不改官方結果（R04-14、R04-19、R07-14）。</li><li><a href="../bets/list.html#s1">注單清單</a>處理單張注單，以及待入帳與待扣回的注單（R07-17、R07-21）。</li><li>單場比賽的結算在<a href="../matches/match-settlement.html#s1">單場結算明細</a>。</li></ul></td></tr>
+</table>
+<p class="disclaimer">本頁是需求示意，用來說明畫面要提供哪些資訊與操作，不約束版面、元件或資料模型（見 <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/README.md#prd-與-spec-的分工">PRD 與 SPEC 的分工</a>）。畫面中的名稱與數字都是範例，時間皆為 UTC。側邊主選單見<a href="../layout.html">共用版面</a>。</p>
+
+<h2 id="features">功能清單</h2>
+<table class="doc-t">
+  <thead><tr><th>#</th><th>功能</th><th>對應規則</th><th>畫面</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>查看所選玩法的摘要：所屬冠軍盤賽事與識別、開始日期、賽事狀態、官方結果的覆核進度與更正期限。</td><td>R01-12、R04-12、R04-14、R04-19、R07-20</td><td><a href="#s1">畫面 1</a></td></tr>
+    <tr><td>2</td><td>查看評定、依據、狀態與待處理事項、已決定／下注的關數與最近評定時間；投注項多時只列出贏、並列與退款，其餘收合為一項。呈現並列與淘汰提前結算。</td><td>R01-22、R07-01、R07-09～15、R07-23、OTR-03</td><td><a href="#s1">畫面 1</a></td></tr>
+    <tr><td>3</td><td>官方結果已覆核、Awaiting 且沒有待處理事項時，在下方展開人工評定，直接套用。</td><td>R04-14、R04-19、R07-01～02</td><td><a href="#s2">畫面 2</a></td></tr>
+    <tr><td>4</td><td>依固定原因作廢。</td><td>R07-15、R07-17、R07-24</td><td><a href="#s3">畫面 3</a></td></tr>
+    <tr><td>5</td><td>查看歷程：淘汰、官方結果、評定、評定衝突、裁定、覆核、回滾與作廢。</td><td>R04-19、R07-01、R07-14、R07-17、R07-19</td><td><a href="#s4">畫面 4</a></td></tr>
+    <tr><td>6</td><td>處理評定衝突：並列收到的評定，套用其一或逐項輸入並附依據後送出覆核，或改為作廢；已結算後送出不同評定時即回滾。</td><td>R04-19、R07-01、R07-17、R07-19～20</td><td><a href="#s5">畫面 5</a></td></tr>
+    <tr><td>7</td><td>由提出人以外的人覆核裁定與回滾。</td><td>R04-19、R07-01、R07-19</td><td><a href="#s6">畫面 6</a></td></tr>
+    <tr><td>8</td><td>對已評定或已作廢的玩法提出回滾，附上逐項的新評定與依據。</td><td>R04-19、R07-12、R07-19～20</td><td><a href="#s7">畫面 7</a></td></tr>
+  </tbody>
+</table>
+
+<h2 id="s1">畫面 1：評定</h2>
+<h3 class="example">範例 1：官方結果已覆核</h3>
+<div lang="en" class="frame">
+  <header class="top"><nav aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../layout.html">Outrights</a> › <a href="settlement.html#s1">Settlement</a> › Outright Settlement</nav><span>Language: English ▾ · ops.user ▾</span></header>
+  <main class="main settlement-workspace">
+<div class="page-head"><div><a href="settlement.html#s1">‹ Back to Settlement</a><h3>Outright Settlement</h3><div class="sub">Grading and settlement of one outright market.</div></div><div class="source-heading"><a class="btn" href="outright-detail.html#s1">Detail</a><a class="btn" href="outright-odds.html#s1">Odds</a><a class="btn" href="outright-odds-history.html#s1">Odds History</a><span class="btn pri" aria-current="page">Settlement</span></div></div>
+<div class="match-context settlement-context"><div><b>Winner</b><div class="l2">England Premier League 2025/26 · O-60301 · Soccer · Start date 2025-08-15 · Ended</div></div></div>
+<dl class="settlement-metrics"><div><dt>Official result <span class="n">1</span></dt><dd>Confirmed</dd></div><div><dt>Corrections until <span class="n">2</span></dt><dd><time datetime="2026-05-27T18:04Z" title="2026-05-27 18:04">2026-05-27 18:04</time></dd></div></dl>
+<div class="fixture-scroll" tabindex="0" role="region" aria-label="Grading">
+<table class="grid result-bordered settlement-grid settlement-market-lines">
+<thead><tr><th scope="col">Outcomes <span class="n">3</span></th><th scope="col">Grading <span class="n">4</span></th><th scope="col">Status <span class="n">5</span></th><th scope="col" class="ta-right">Bets <span class="n">6</span></th><th scope="col">Last graded <span class="n">7</span></th><th scope="col">Actions <span class="n">8</span></th></tr></thead>
+<tbody><tr><td><div class="grade-pane"><span class="grade-token">Manchester City <b>Win</b></span><span class="grade-token">+19 <b>Lose</b></span></div></td><td>{Provider}</td><td>Graded · Grade conflict <span class="n">9</span></td><td class="ta-right">86 / 86</td><td><a href="#s4" title="Open history"><time datetime="2026-05-24T18:04Z" title="2026-05-24 18:04">05-24 18:04</time></a></td><td><div class="settlement-line-actions"><a class="btn pri" href="#s5">Review</a></div></td></tr>
+</tbody>
+</table>
+</div>
+  </main>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>官方結果的覆核進度：Awaiting result（尚未輸入）、Awaiting approval（已輸入，等待另一人覆核）、Confirmed（已覆核）。冠軍盤沒有自動穩定，依名次或數量的評定在 Confirmed 後才產生；輸入與覆核在<a href="results.html#s1">冠軍盤賽果</a>（R04-14、R04-19）。</span></li>
+  <li><span class="n">2</span><span>冠軍盤以該賽事的結算時點起算 72 小時。此後官方或來源的更動不再回滾重算，InSports 自身的錯誤不受此限（R07-20）。</span></li>
+  <li><span class="n">3</span><span>每個投注項及其評定：Win、Lose、Refund；並列時 Win 後註明並列人數。投注項多時只列出 Win、並列與 Refund，其餘收合為「+N Lose」，點選展開；尚未評定時以虛線框表示（R07-01、R07-12、R07-15）。</span></li>
+  <li><span class="n">4</span><span>評定的依據：Official result（已覆核的官方結果）、Eliminated（Ops 標記淘汰而提前結算）、外部評定來源名稱、Manual，或人工作廢的原因與說明（R07-01、R07-13～14、R07-17）。</span></li>
+  <li><span class="n">5</span><span>Awaiting、Graded、Void，作廢算已評定；有待處理事項時以「·」接在後：Grade conflict（外部與內部評定不一致）、Ruling in review（裁定等待覆核）、Rollback in review（回滾等待覆核），與單場結算明細相同（R04-19、R07-01、R07-15、R07-19）。</span></li>
+  <li><span class="n">6</span><span>已決定的關數／下注的關數；回滾的關回到未決（R07-09～11、R07-19、R07-23）。</span></li>
+  <li><span class="n">7</span><span>最近一次評定的時間，點選開啟歷程（畫面 4）；尚未評定但已有紀錄時顯示 History 連結，沒有紀錄時為「—」（R04-19、R07-01）。</span></li>
+  <li><span class="n">8</span><span>Awaiting 且沒有待處理事項時提供 Grade 與 Void，有待處理事項時只提供 Review；Graded 與 Void 只提供 Rollback。官方結果尚未覆核時不提供 Grade（範例 2，R04-14、R04-19、R07-01、R07-17、R07-19）。</span></li>
+  <li><span class="n">9</span><span>已依外部評定結算為 Manchester City，之後覆核的官方結果為 Arsenal，內部評定不同，維持 Graded 並標示衝突；按 Review 處理（畫面 5 範例 2，R07-01）。</span></li>
+</ol>
+<h3 class="example">範例 2：官方結果尚未輸入</h3>
+<div lang="en" class="frame">
+  <header class="top"><nav aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../layout.html">Outrights</a> › <a href="settlement.html#s1">Settlement</a> › Outright Settlement</nav><span>Language: English ▾ · ops.user ▾</span></header>
+  <main class="main settlement-workspace">
+<div class="page-head"><div><a href="settlement.html#s1">‹ Back to Settlement</a><h3>Outright Settlement</h3><div class="sub">Grading and settlement of one outright market.</div></div><div class="source-heading"><a class="btn" href="outright-detail.html#s1">Detail</a><a class="btn" href="outright-odds.html#s1">Odds</a><a class="btn" href="outright-odds-history.html#s1">Odds History</a><span class="btn pri" aria-current="page">Settlement</span></div></div>
+<div class="match-context settlement-context"><div><b>Group Winner</b><div class="l2">ASEAN Championship 2026 · Group A · O-61010 · Soccer · Start date 2026-11-12 · Live</div></div></div>
+<dl class="settlement-metrics"><div><dt>Official result <span class="n">1</span></dt><dd>Awaiting result · <a href="results.html?outright_id=O-61010#s1">Outright Results</a></dd></div><div><dt>Corrections until</dt><dd>—</dd></div></dl>
+<div class="fixture-scroll" tabindex="0" role="region" aria-label="Grading">
+<table class="grid result-bordered settlement-grid settlement-market-lines">
+<thead><tr><th scope="col">Outcomes</th><th scope="col">Grading</th><th scope="col">Status</th><th scope="col" class="ta-right">Bets</th><th scope="col">Last graded</th><th scope="col">Actions <span class="n">3</span></th></tr></thead>
+<tbody><tr><td><div class="grade-pane"><span class="grade-token waiting">Vietnam <b>—</b></span><span class="grade-token waiting">Thailand <b>—</b></span><span class="grade-token waiting">Cambodia <b>—</b></span><span class="grade-token">Malaysia <b>Lose</b></span></div> <span class="n">2</span></td><td>Eliminated</td><td>Awaiting</td><td class="ta-right">6 / 30</td><td><a href="#s4" title="Open history"><time datetime="2026-11-18T09:20Z" title="2026-11-18 09:20">11-18 09:20</time></a></td><td><div class="settlement-line-actions"><a class="btn" href="#s3">Void</a></div></td></tr>
+</tbody>
+</table>
+</div>
+  </main>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>小組賽仍在進行，官方結果尚未輸入；連結開啟冠軍盤賽果。更正期限在結算後才起算（R04-14、R07-20）。</span></li>
+  <li><span class="n">2</span><span>Malaysia 已由 Ops 標記淘汰，其投注項提前結算為 Lose，依據列 Eliminated；其餘仍待評定，所以維持 Awaiting（R07-13～14）。</span></li>
+  <li><span class="n">3</span><span>官方結果尚未覆核時不提供 Grade，只能作廢；評定在覆核後依官方結果自動產生（R04-14、R04-19、R07-17）。</span></li>
+</ol>
+<h2 id="s2">畫面 2：人工評定</h2>
+<div lang="en" class="frame">
+  <header class="top"><nav aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../layout.html">Outrights</a> › <a href="settlement.html#s1">Settlement</a> › Outright Settlement</nav><span>Language: English ▾ · ops.user ▾</span></header>
+  <main class="main settlement-workspace">
+<div class="page-head"><div><a href="settlement.html#s1">‹ Back to Settlement</a><h3>Outright Settlement</h3><div class="sub">Grading and settlement of one outright market.</div></div><div class="source-heading"><a class="btn" href="outright-detail.html#s1">Detail</a><a class="btn" href="outright-odds.html#s1">Odds</a><a class="btn" href="outright-odds-history.html#s1">Odds History</a><span class="btn pri" aria-current="page">Settlement</span></div></div>
+<div class="match-context settlement-context"><div><b>Relegation</b><div class="l2">England Premier League 2025/26 · O-60301 · Soccer · Start date 2025-08-15 · Ended</div></div></div>
+<div class="fixture-scroll" tabindex="0" role="region" aria-label="Grading">
+<table class="grid result-bordered settlement-grid settlement-market-lines">
+<thead><tr><th scope="col">Outcomes</th><th scope="col">Grading</th><th scope="col">Status</th><th scope="col" class="ta-right">Bets</th><th scope="col">Last graded</th><th scope="col">Actions</th></tr></thead>
+<tbody><tr><td><div class="grade-pane"><span class="grade-token waiting">Burnley <b>—</b></span><span class="grade-token waiting">Wolverhampton Wanderers <b>—</b></span><span class="grade-token waiting">Leeds United <b>—</b></span><span class="grade-token waiting">+17 <b>—</b></span></div></td><td>—</td><td>Awaiting</td><td class="ta-right">0 / 37</td><td>—</td><td><div class="settlement-line-actions"><button type="button" class="btn pri" aria-expanded="true">Grade</button><a class="btn" href="#s3">Void</a></div></td></tr>
+<tr class="editor-row"><td colspan="6"><div class="grade-editor"><div><b>Manual grade — Relegation</b> <span class="n">1</span></div><p class="l2">Choose a grade for each selection.</p><div class="filters settlement-filters"><div class="f"><label>Burnley</label><select class="box"><option>Win</option><option>Lose</option><option>Refund</option></select></div><div class="f"><label>Wolverhampton Wanderers</label><select class="box"><option>Win</option><option>Lose</option><option>Refund</option></select></div><div class="f"><label>Leeds United</label><select class="box"><option>Win</option><option>Lose</option><option>Refund</option></select></div><div class="f"><label>Other 17 selections</label><select class="box"><option>Lose</option><option>Win</option><option>Refund</option></select></div> <span class="n">2</span></div><div class="form"><label class="f full"><span>Basis</span><input class="box full" type="text" value="Official final table: Burnley, Wolverhampton Wanderers and Leeds United relegated."></label></div><div class="settlement-line-actions"><button class="btn pri" type="button">Save grade</button><a class="btn" href="#s1">Cancel</a> <span class="n">3</span></div></div></td></tr>
+</tbody>
+</table>
+</div>
+  </main>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>官方結果已覆核、Awaiting 且沒有待處理事項時按 Grade，在下方展開人工評定，同時只開一個編輯區（R04-14、R07-01～02）。</span></li>
+  <li><span class="n">2</span><span>逐項選擇評定：Win、Lose、Refund。投注項多時列出幾項，其餘以一個選單一起設定；選多個 Win 即為並列，依 Win 的人數計算派彩（R07-01、R07-12、R07-15）。</span></li>
+  <li><span class="n">3</span><span>每個投注項都有評定且填寫依據後才能儲存；儲存後直接套用並結算，不需另一人覆核，依據列為 Manual 並記入歷程（R04-19、R07-01）。</span></li>
+</ol>
+<h2 id="s3">畫面 3：作廢</h2>
+<div lang="en" class="frame">
+  <header class="top"><nav aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../layout.html">Outrights</a> › <a href="settlement.html#s1">Settlement</a> › Outright Settlement</nav><span>Language: English ▾ · ops.user ▾</span></header>
+  <main class="main settlement-workspace">
+<div class="page-head"><div><a href="settlement.html#s1">‹ Back to Settlement</a><h3>Outright Settlement</h3><div class="sub">Grading and settlement of one outright market.</div></div><div class="source-heading"><a class="btn" href="outright-detail.html#s1">Detail</a><a class="btn" href="outright-odds.html#s1">Odds</a><a class="btn" href="outright-odds-history.html#s1">Odds History</a><span class="btn pri" aria-current="page">Settlement</span></div></div>
+<div class="match-context settlement-context"><div><b>Relegation</b><div class="l2">England Premier League 2025/26 · O-60301 · Soccer · Start date 2025-08-15 · Ended</div></div></div>
+<div class="fixture-scroll" tabindex="0" role="region" aria-label="Grading">
+<table class="grid result-bordered settlement-grid settlement-market-lines">
+<thead><tr><th scope="col">Outcomes</th><th scope="col">Grading</th><th scope="col">Status</th><th scope="col" class="ta-right">Bets</th><th scope="col">Last graded</th><th scope="col">Actions</th></tr></thead>
+<tbody><tr><td><div class="grade-pane"><span class="grade-token waiting">Burnley <b>—</b></span><span class="grade-token waiting">Wolverhampton Wanderers <b>—</b></span><span class="grade-token waiting">Leeds United <b>—</b></span><span class="grade-token waiting">+17 <b>—</b></span></div></td><td>—</td><td>Awaiting</td><td class="ta-right">0 / 37</td><td>—</td><td><div class="settlement-line-actions"><a class="btn pri" href="#s2">Grade</a><button type="button" class="btn" aria-expanded="true">Void</button></div></td></tr>
+<tr class="editor-row"><td colspan="6"><div class="grade-editor"><div><b>Void — Relegation</b> <span class="n">1</span></div><dl class="settlement-metrics"><div><dt>Bets</dt><dd>37</dd></div></dl><div class="form"><label class="f"><span>Reason <span class="n">2</span></span><select class="box"><option>Choose a reason</option><option>Wrong odds</option><option>Wrong line</option><option>Wrong event mapping</option><option>Abnormal betting</option><option>Other</option></select></label><label class="f full"><span>Description</span><input class="box full" type="text" placeholder="Required when the reason is Other"></label></div><div class="settlement-line-actions"><button class="btn pri" type="button" disabled>Confirm void</button><a class="btn" href="#s1">Cancel</a> <span class="n">3</span></div></div></td></tr>
+</tbody>
+</table>
+</div>
+  </main>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>Void 只在 Awaiting 且沒有待處理事項時提供；官方結果尚未覆核時也提供（畫面 1 範例 2，R07-17）。</span></li>
+  <li><span class="n">2</span><span>原因限錯誤賠率、錯誤盤口線、錯誤賽事對應、異常投注與其他；選其他必填說明，原因對經銷商可見（R07-17）。</span></li>
+  <li><span class="n">3</span><span>確認後直接生效，不需另一人覆核：改為 Void，所有投注項為 Refund，依據列為「Manual - 原因」（R07-15、R07-17、R07-24）。</span></li>
+</ol>
+<h2 id="s4">畫面 4：評定歷程</h2>
+<h3 class="example">範例 1：淘汰提前結算後提出回滾</h3>
+<div lang="en" class="frame">
+  <div class="backdrop"><div class="modal">
+    <div class="mh"><span>History</span><a href="#s1" aria-label="Close">×</a></div>
+    <div class="mb">
+<div class="bar"><b>Top 4</b><span>Awaiting · Rollback in review <span class="n">1</span></span></div><p class="l2">England Premier League 2025/26 · O-60301</p><table class="grid result-bordered settlement-grid"><thead><tr><th scope="col">Time</th><th scope="col">Event <span class="n">2</span></th><th scope="col">Outcomes</th><th scope="col">Basis</th><th scope="col">By</th></tr></thead><tbody><tr><td><time datetime="2026-04-20T18:10Z" title="2026-04-20 18:10">2026-04-20 18:10</time></td><td>Eliminated · 12 selections settled</td><td><div class="grade-pane"><span class="grade-token">Everton <b>Lose</b></span><span class="grade-token">+11 <b>Lose</b></span></div></td><td>Cannot finish in the top 4</td><td>ops.lin</td></tr><tr><td><time datetime="2026-05-24T18:30Z" title="2026-05-24 18:30">2026-05-24 18:30</time></td><td>Graded · 41 bets settled</td><td><div class="grade-pane"><span class="grade-token">Arsenal <b>Win</b></span><span class="grade-token">Manchester City <b>Win</b></span><span class="grade-token">Liverpool <b>Win</b></span><span class="grade-token">Newcastle United <b>Win</b></span><span class="grade-token">+16 <b>Lose</b></span></div></td><td>Official result</td><td>System</td></tr><tr><td><time datetime="2026-05-25T10:40Z" title="2026-05-25 10:40">2026-05-25 10:40</time></td><td>Rollback submitted · 41 bets rolled back</td><td><div class="grade-pane"><span class="grade-token">Newcastle United <b>Lose</b></span><span class="grade-token">Chelsea <b>Win</b></span></div></td><td>Official table corrected: Newcastle United deducted points and finished 5th; Chelsea finished 4th.</td><td>ops.amy</td></tr></tbody></table>
+    </div>
+    <div class="mf"><a class="btn" href="#s1">Close</a></div>
+  </div></div>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>從 Last graded 的時間或 History 連結開啟，標題列出玩法與目前狀態（R07-01、R07-19）。</span></li>
+  <li><span class="n">2</span><span>依時間列出每一次紀錄：淘汰標記、評定與結算、收到的評定、評定衝突、裁定、覆核、回滾與作廢；每筆記錄時間、投注項評定、依據與執行者。新的紀錄不覆蓋舊的（R04-19、R07-01、R07-14、R07-17、R07-19）。</span></li>
+</ol>
+<h3 class="example">範例 2：評定衝突與裁定</h3>
+<div lang="en" class="frame">
+  <div class="backdrop"><div class="modal">
+    <div class="mh"><span>History</span><a href="#s1" aria-label="Close">×</a></div>
+    <div class="mb">
+<div class="bar"><b>Top Goalscorer</b><span>Awaiting · Ruling in review <span class="n">1</span></span></div><p class="l2">England Premier League 2025/26 · O-60301</p><table class="grid result-bordered settlement-grid"><thead><tr><th scope="col">Time</th><th scope="col">Event <span class="n">2</span></th><th scope="col">Outcomes</th><th scope="col">Basis</th><th scope="col">By</th></tr></thead><tbody><tr><td><time datetime="2026-05-24T18:00Z" title="2026-05-24 18:00">2026-05-24 18:00</time></td><td>Grade received</td><td><div class="grade-pane"><span class="grade-token">Alex Tan <b>Win · Dead heat 1/2</b></span><span class="grade-token">Ben Lim <b>Win · Dead heat 1/2</b></span><span class="grade-token">+44 <b>Lose</b></span></div></td><td>Official result</td><td>Internal</td></tr><tr><td><time datetime="2026-05-24T18:04Z" title="2026-05-24 18:04">2026-05-24 18:04</time></td><td>Grade received · Grade conflict</td><td><div class="grade-pane"><span class="grade-token">Alex Tan <b>Win</b></span><span class="grade-token">+45 <b>Lose</b></span></div></td><td>{Provider} grade</td><td>{Provider}</td></tr><tr><td><time datetime="2026-05-24T18:15Z" title="2026-05-24 18:15">2026-05-24 18:15</time></td><td>Ruling submitted</td><td><div class="grade-pane"><span class="grade-token">Alex Tan <b>Win · Dead heat 1/2</b></span><span class="grade-token">Ben Lim <b>Win · Dead heat 1/2</b></span><span class="grade-token">+44 <b>Lose</b></span></div></td><td>Official statistics: Alex Tan and Ben Lim 24 goals each.</td><td>ops.amy</td></tr></tbody></table>
+    </div>
+    <div class="mf"><a class="btn" href="#s1">Close</a></div>
+  </div></div>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>評定衝突時從 History 連結開啟（R07-01）。</span></li>
+  <li><span class="n">2</span><span>內部評定與外部評定各記一筆；不同時記為評定衝突。提出的裁定記錄提出人與依據，覆核後再記一筆核准或駁回（R04-19、R07-01）。</span></li>
+</ol>
+<h2 id="s5">畫面 5：評定衝突</h2>
+<h3 class="example">範例 1：尚未結算</h3>
+<div lang="en" class="frame">
+  <header class="top"><nav aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../layout.html">Outrights</a> › <a href="settlement.html#s1">Settlement</a> › Outright Settlement</nav><span>Language: English ▾ · ops.user ▾</span></header>
+  <main class="main settlement-workspace">
+<div class="page-head"><div><a href="settlement.html#s1">‹ Back to Settlement</a><h3>Outright Settlement</h3><div class="sub">Grading and settlement of one outright market.</div></div><div class="source-heading"><a class="btn" href="outright-detail.html#s1">Detail</a><a class="btn" href="outright-odds.html#s1">Odds</a><a class="btn" href="outright-odds-history.html#s1">Odds History</a><span class="btn pri" aria-current="page">Settlement</span></div></div>
+<div class="match-context settlement-context"><div><b>Top Goalscorer</b><div class="l2">England Premier League 2025/26 · O-60301 · Soccer · Start date 2025-08-15 · Ended</div></div></div>
+<div class="fixture-scroll" tabindex="0" role="region" aria-label="Grading">
+<table class="grid result-bordered settlement-grid settlement-market-lines">
+<thead><tr><th scope="col">Outcomes</th><th scope="col">Grading</th><th scope="col">Status</th><th scope="col" class="ta-right">Bets</th><th scope="col">Last graded</th><th scope="col">Actions</th></tr></thead>
+<tbody><tr><td><div class="grade-pane"><span class="grade-token waiting">Alex Tan <b>—</b></span><span class="grade-token waiting">Ben Lim <b>—</b></span><span class="grade-token waiting">Chris Ong <b>—</b></span><span class="grade-token waiting">+43 <b>—</b></span></div></td><td>—</td><td>Awaiting · Grade conflict</td><td class="ta-right">0 / 52</td><td><a href="#s4">History</a></td><td><div class="settlement-line-actions"><button type="button" class="btn pri" aria-expanded="true">Review</button></div></td></tr>
+<tr class="editor-row"><td colspan="6"><div class="grade-editor"><div><b>Grade conflict — Top Goalscorer</b> <span class="n">1</span></div><table class="grid result-bordered settlement-grid"><thead><tr><th scope="col">Grading <span class="n">2</span></th><th scope="col">Outcomes</th><th scope="col">Basis</th><th scope="col">Received</th></tr></thead><tbody><tr><td>Internal</td><td><div class="grade-pane"><span class="grade-token">Alex Tan <b>Win · Dead heat 1/2</b></span><span class="grade-token">Ben Lim <b>Win · Dead heat 1/2</b></span><span class="grade-token">+44 <b>Lose</b></span></div></td><td>Official result</td><td><time datetime="2026-05-24T18:00Z" title="2026-05-24 18:00">18:00</time></td></tr><tr><td>{Provider}</td><td><div class="grade-pane"><span class="grade-token">Alex Tan <b>Win</b></span><span class="grade-token">+45 <b>Lose</b></span></div></td><td>{Provider} grade</td><td><time datetime="2026-05-24T18:04Z" title="2026-05-24 18:04">18:04</time></td></tr></tbody></table><div class="settlement-line-actions"><button type="button" class="btn">Apply Internal</button><button type="button" class="btn">Apply {Provider}</button> <span class="n">3</span></div><div class="filters settlement-filters"><div class="f"><label>Alex Tan</label><select class="box"><option>Win</option><option>Lose</option><option>Refund</option></select></div><div class="f"><label>Ben Lim</label><select class="box"><option>Win</option><option>Lose</option><option>Refund</option></select></div><div class="f"><label>Chris Ong</label><select class="box"><option>Lose</option><option>Win</option><option>Refund</option></select></div><div class="f"><label>Other 43 selections</label><select class="box"><option>Lose</option><option>Win</option><option>Refund</option></select></div></div><div class="form"><label class="f full"><span>Basis</span><input class="box full" type="text" value="Official statistics: Alex Tan and Ben Lim 24 goals each."></label></div><div class="settlement-line-actions"><button class="btn pri" type="button">Submit for review</button><a class="btn" href="#s3">Void</a><a class="btn" href="#s1">Cancel</a> <span class="n">4</span></div></div></td></tr>
+</tbody>
+</table>
+</div>
+  </main>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>外部評定與內部評定不一致，不結算；按 Review 在下方展開（R07-01）。</span></li>
+  <li><span class="n">2</span><span>並列收到的評定作為參考：內部評定依已覆核的官方結果，外部評定附送達時間。本例官方結果為 Alex Tan 與 Ben Lim 並列，外部評定只有 Alex Tan（R04-14、R07-01、R07-12）。</span></li>
+  <li><span class="n">3</span><span>按 Apply 把該評定填入下方表單，之後仍可逐項修改；本例已套用內部評定，選兩個 Win 即為並列，派彩依並列人數計算（R07-01、R07-12）。</span></li>
+  <li><span class="n">4</span><span>每個投注項都有評定且填寫依據後才能送出。Submit for review 後改為 Awaiting · Ruling in review，由另一人覆核（畫面 6），通過後依裁定結算、依據列為 Manual。Void 改為作廢，展開同畫面 3，不需覆核（R04-19、R07-01、R07-17）。</span></li>
+</ol>
+<h3 class="example">範例 2：已結算</h3>
+<div lang="en" class="frame">
+  <header class="top"><nav aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../layout.html">Outrights</a> › <a href="settlement.html#s1">Settlement</a> › Outright Settlement</nav><span>Language: English ▾ · ops.user ▾</span></header>
+  <main class="main settlement-workspace">
+<div class="page-head"><div><a href="settlement.html#s1">‹ Back to Settlement</a><h3>Outright Settlement</h3><div class="sub">Grading and settlement of one outright market.</div></div><div class="source-heading"><a class="btn" href="outright-detail.html#s1">Detail</a><a class="btn" href="outright-odds.html#s1">Odds</a><a class="btn" href="outright-odds-history.html#s1">Odds History</a><span class="btn pri" aria-current="page">Settlement</span></div></div>
+<div class="match-context settlement-context"><div><b>Winner</b><div class="l2">England Premier League 2025/26 · O-60301 · Soccer · Start date 2025-08-15 · Ended</div></div></div>
+<div class="fixture-scroll" tabindex="0" role="region" aria-label="Grading">
+<table class="grid result-bordered settlement-grid settlement-market-lines">
+<thead><tr><th scope="col">Outcomes</th><th scope="col">Grading</th><th scope="col">Status</th><th scope="col" class="ta-right">Bets</th><th scope="col">Last graded</th><th scope="col">Actions</th></tr></thead>
+<tbody><tr><td><div class="grade-pane"><span class="grade-token">Manchester City <b>Win</b></span><span class="grade-token">+19 <b>Lose</b></span></div></td><td>{Provider}</td><td>Graded · Grade conflict</td><td class="ta-right">86 / 86</td><td><a href="#s4" title="Open history"><time datetime="2026-05-24T18:04Z" title="2026-05-24 18:04">05-24 18:04</time></a></td><td><div class="settlement-line-actions"><button type="button" class="btn pri" aria-expanded="true">Review</button></div></td></tr>
+<tr class="editor-row"><td colspan="6"><div class="grade-editor"><div><b>Grade conflict — Winner</b> <span class="n">1</span></div><dl class="settlement-metrics"><div><dt>Bets settled</dt><dd>86</dd></div><div><dt>Corrections until</dt><dd><time datetime="2026-05-27T18:04Z" title="2026-05-27 18:04">2026-05-27 18:04</time></dd></div></dl><table class="grid result-bordered settlement-grid"><thead><tr><th scope="col">Grading <span class="n">2</span></th><th scope="col">Outcomes</th><th scope="col">Basis</th><th scope="col">Received</th></tr></thead><tbody><tr><td><b>Current</b></td><td><div class="grade-pane"><span class="grade-token">Manchester City <b>Win</b></span><span class="grade-token">+19 <b>Lose</b></span></div></td><td>{Provider}</td><td><time datetime="2026-05-24T18:04Z" title="2026-05-24 18:04">18:04</time></td></tr><tr><td>Internal</td><td><div class="grade-pane"><span class="grade-token">Arsenal <b>Win</b></span><span class="grade-token">+19 <b>Lose</b></span></div></td><td>Official result</td><td><time datetime="2026-05-24T18:20Z" title="2026-05-24 18:20">18:20</time></td></tr></tbody></table><div class="settlement-line-actions"><button type="button" class="btn">Apply Internal</button><button type="button" class="btn">Apply {Provider}</button></div><div class="filters settlement-filters"><div class="f"><label>Arsenal</label><select class="box"><option>Win</option><option>Lose</option><option>Refund</option></select></div><div class="f"><label>Manchester City</label><select class="box"><option>Lose</option><option>Win</option><option>Refund</option></select></div><div class="f"><label>Other 19 selections</label><select class="box"><option>Lose</option><option>Win</option><option>Refund</option></select></div> <span class="n">3</span></div><div class="form"><label class="f full"><span>Basis</span><input class="box full" type="text" value="Official final table: Arsenal champions."></label></div><div class="settlement-line-actions"><button class="btn pri" type="button">Submit for review</button><a class="btn" href="#s1">Cancel</a> <span class="n">4</span></div></div></td></tr>
+</tbody>
+</table>
+</div>
+  </main>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>已依外部評定結算後內部評定才送達且不同，維持 Graded 並標示衝突；上方列出已結算的注單數與更正期限（R07-01、R07-20）。</span></li>
+  <li><span class="n">2</span><span>第一列是目前用來結算的評定，下方是之後收到的評定（R07-01）。</span></li>
+  <li><span class="n">3</span><span>本例已套用內部評定，Arsenal 為 Win（R07-01）。</span></li>
+  <li><span class="n">4</span><span>裁定與目前評定不同時送出即回滾，注單回到未結算並標記已回滾，改為 Awaiting · Ruling in review；相同時不回滾。已結算後不提供 Void，須先回滾（R04-19、R07-01、R07-19）。</span></li>
+</ol>
+<h2 id="s6">畫面 6：覆核</h2>
+<h3 class="example">範例 1：覆核評定衝突的裁定</h3>
+<div lang="en" class="frame">
+  <header class="top"><nav aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../layout.html">Outrights</a> › <a href="settlement.html#s1">Settlement</a> › Outright Settlement</nav><span>Language: English ▾ · ops.user ▾</span></header>
+  <main class="main settlement-workspace">
+<div class="page-head"><div><a href="settlement.html#s1">‹ Back to Settlement</a><h3>Outright Settlement</h3><div class="sub">Grading and settlement of one outright market.</div></div><div class="source-heading"><a class="btn" href="outright-detail.html#s1">Detail</a><a class="btn" href="outright-odds.html#s1">Odds</a><a class="btn" href="outright-odds-history.html#s1">Odds History</a><span class="btn pri" aria-current="page">Settlement</span></div></div>
+<div class="match-context settlement-context"><div><b>Top Goalscorer</b><div class="l2">England Premier League 2025/26 · O-60301 · Soccer · Start date 2025-08-15 · Ended</div></div></div>
+<div class="fixture-scroll" tabindex="0" role="region" aria-label="Grading">
+<table class="grid result-bordered settlement-grid settlement-market-lines">
+<thead><tr><th scope="col">Outcomes</th><th scope="col">Grading</th><th scope="col">Status</th><th scope="col" class="ta-right">Bets</th><th scope="col">Last graded</th><th scope="col">Actions</th></tr></thead>
+<tbody><tr><td><div class="grade-pane"><span class="grade-token waiting">Alex Tan <b>—</b></span><span class="grade-token waiting">Ben Lim <b>—</b></span><span class="grade-token waiting">Chris Ong <b>—</b></span><span class="grade-token waiting">+43 <b>—</b></span></div></td><td>—</td><td>Awaiting · Ruling in review</td><td class="ta-right">0 / 52</td><td><a href="#s4">History</a></td><td><div class="settlement-line-actions"><button type="button" class="btn pri" aria-expanded="true">Review</button></div></td></tr>
+<tr class="editor-row"><td colspan="6"><div class="grade-editor"><div><b>Ruling in review — Top Goalscorer</b> <span class="n">1</span></div><dl class="settlement-metrics"><div><dt>Submitted by</dt><dd>ops.amy</dd></div><div><dt>Submitted</dt><dd><time datetime="2026-05-24T18:15Z" title="2026-05-24 18:15">18:15</time></dd></div><div><dt>Bets</dt><dd>52</dd></div></dl><table class="grid result-bordered settlement-grid"><thead><tr><th scope="col">Grading <span class="n">2</span></th><th scope="col">Outcomes</th><th scope="col">Basis</th><th scope="col">Received</th></tr></thead><tbody><tr><td><b>Ruling</b></td><td><div class="grade-pane"><span class="grade-token">Alex Tan <b>Win · Dead heat 1/2</b></span><span class="grade-token">Ben Lim <b>Win · Dead heat 1/2</b></span><span class="grade-token">+44 <b>Lose</b></span></div></td><td>Official statistics: Alex Tan and Ben Lim 24 goals each.</td><td><time datetime="2026-05-24T18:15Z" title="2026-05-24 18:15">18:15</time></td></tr><tr><td>Internal</td><td><div class="grade-pane"><span class="grade-token">Alex Tan <b>Win · Dead heat 1/2</b></span><span class="grade-token">Ben Lim <b>Win · Dead heat 1/2</b></span><span class="grade-token">+44 <b>Lose</b></span></div></td><td>Official result</td><td><time datetime="2026-05-24T18:00Z" title="2026-05-24 18:00">18:00</time></td></tr><tr><td>{Provider}</td><td><div class="grade-pane"><span class="grade-token">Alex Tan <b>Win</b></span><span class="grade-token">+45 <b>Lose</b></span></div></td><td>{Provider} grade</td><td><time datetime="2026-05-24T18:04Z" title="2026-05-24 18:04">18:04</time></td></tr></tbody></table><div class="settlement-line-actions"><button class="btn pri" type="button">Approve</button><button class="btn" type="button">Reject</button><a class="btn" href="#s1">Cancel</a> <span class="n">3</span></div></div></td></tr>
+</tbody>
+</table>
+</div>
+  </main>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>裁定等待覆核時按 Review 展開；上方列出提出人、時間與注單數（R04-19、R07-01）。</span></li>
+  <li><span class="n">2</span><span>第一列是送出的裁定，下方並列收到的評定作為參考（R07-01）。</span></li>
+  <li><span class="n">3</span><span>由提出人以外的人核准或駁回，提出人只能查看。Approve 後依裁定結算，改為 Graded、依據列為 Manual；Reject 後回到 Awaiting · Grade conflict。兩者都記入歷程（R04-19、R07-01）。</span></li>
+</ol>
+<h3 class="example">範例 2：覆核回滾</h3>
+<div lang="en" class="frame">
+  <header class="top"><nav aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../layout.html">Outrights</a> › <a href="settlement.html#s1">Settlement</a> › Outright Settlement</nav><span>Language: English ▾ · ops.user ▾</span></header>
+  <main class="main settlement-workspace">
+<div class="page-head"><div><a href="settlement.html#s1">‹ Back to Settlement</a><h3>Outright Settlement</h3><div class="sub">Grading and settlement of one outright market.</div></div><div class="source-heading"><a class="btn" href="outright-detail.html#s1">Detail</a><a class="btn" href="outright-odds.html#s1">Odds</a><a class="btn" href="outright-odds-history.html#s1">Odds History</a><span class="btn pri" aria-current="page">Settlement</span></div></div>
+<div class="match-context settlement-context"><div><b>Top 4</b><div class="l2">England Premier League 2025/26 · O-60301 · Soccer · Start date 2025-08-15 · Ended</div></div></div>
+<div class="fixture-scroll" tabindex="0" role="region" aria-label="Grading">
+<table class="grid result-bordered settlement-grid settlement-market-lines">
+<thead><tr><th scope="col">Outcomes</th><th scope="col">Grading</th><th scope="col">Status</th><th scope="col" class="ta-right">Bets</th><th scope="col">Last graded</th><th scope="col">Actions</th></tr></thead>
+<tbody><tr><td><div class="grade-pane"><span class="grade-token waiting">Arsenal <b>—</b></span><span class="grade-token waiting">Manchester City <b>—</b></span><span class="grade-token waiting">Liverpool <b>—</b></span><span class="grade-token waiting">Chelsea <b>—</b></span><span class="grade-token waiting">+16 <b>—</b></span></div></td><td>—</td><td>Awaiting · Rollback in review</td><td class="ta-right">0 / 41</td><td><a href="#s4">History</a></td><td><div class="settlement-line-actions"><button type="button" class="btn pri" aria-expanded="true">Review</button></div></td></tr>
+<tr class="editor-row"><td colspan="6"><div class="grade-editor"><div><b>Rollback in review — Top 4</b> <span class="n">1</span></div><dl class="settlement-metrics"><div><dt>Submitted by</dt><dd>ops.amy</dd></div><div><dt>Submitted</dt><dd><time datetime="2026-05-25T10:40Z" title="2026-05-25 10:40">05-25 10:40</time></dd></div><div><dt>Bets rolled back</dt><dd>41</dd></div></dl><table class="grid result-bordered settlement-grid"><thead><tr><th scope="col">Grading <span class="n">2</span></th><th scope="col">Outcomes</th><th scope="col">Basis</th><th scope="col">Time</th></tr></thead><tbody><tr><td><b>New</b></td><td><div class="grade-pane"><span class="grade-token">Arsenal <b>Win</b></span><span class="grade-token">Manchester City <b>Win</b></span><span class="grade-token">Liverpool <b>Win</b></span><span class="grade-token">Chelsea <b>Win</b></span><span class="grade-token">+16 <b>Lose</b></span></div></td><td>Official table corrected: Newcastle United deducted points and finished 5th; Chelsea finished 4th.</td><td><time datetime="2026-05-25T10:40Z" title="2026-05-25 10:40">05-25 10:40</time></td></tr><tr><td>Original</td><td><div class="grade-pane"><span class="grade-token">Arsenal <b>Win</b></span><span class="grade-token">Manchester City <b>Win</b></span><span class="grade-token">Liverpool <b>Win</b></span><span class="grade-token">Newcastle United <b>Win</b></span><span class="grade-token">+16 <b>Lose</b></span></div></td><td>Official result</td><td><time datetime="2026-05-24T18:30Z" title="2026-05-24 18:30">05-24 18:30</time></td></tr></tbody></table><div class="settlement-line-actions"><button class="btn pri" type="button">Approve</button><button class="btn" type="button">Reject</button><a class="btn" href="#s1">Cancel</a> <span class="n">3</span></div></div></td></tr>
+</tbody>
+</table>
+</div>
+  </main>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>回滾待覆核時按 Review 展開；等待期間注單停留在已回滾，不可提前兌現（R07-19、R08-01）。</span></li>
+  <li><span class="n">2</span><span>第一列是回滾時提出的新評定與依據，第二列是原本的評定（R07-19）。</span></li>
+  <li><span class="n">3</span><span>Approve 後以新評定重新結算，只入帳或扣回差額；Reject 後以原評定重新結算，差額 0（R04-19、R07-19、R07-24）。</span></li>
+</ol>
+<h2 id="s7">畫面 7：回滾</h2>
+<div lang="en" class="frame">
+  <header class="top"><nav aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../layout.html">Outrights</a> › <a href="settlement.html#s1">Settlement</a> › Outright Settlement</nav><span>Language: English ▾ · ops.user ▾</span></header>
+  <main class="main settlement-workspace">
+<div class="page-head"><div><a href="settlement.html#s1">‹ Back to Settlement</a><h3>Outright Settlement</h3><div class="sub">Grading and settlement of one outright market.</div></div><div class="source-heading"><a class="btn" href="outright-detail.html#s1">Detail</a><a class="btn" href="outright-odds.html#s1">Odds</a><a class="btn" href="outright-odds-history.html#s1">Odds History</a><span class="btn pri" aria-current="page">Settlement</span></div></div>
+<div class="match-context settlement-context"><div><b>Top 4</b><div class="l2">England Premier League 2025/26 · O-60301 · Soccer · Start date 2025-08-15 · Ended</div></div></div>
+<div class="fixture-scroll" tabindex="0" role="region" aria-label="Grading">
+<table class="grid result-bordered settlement-grid settlement-market-lines">
+<thead><tr><th scope="col">Outcomes</th><th scope="col">Grading</th><th scope="col">Status</th><th scope="col" class="ta-right">Bets</th><th scope="col">Last graded</th><th scope="col">Actions</th></tr></thead>
+<tbody><tr><td><div class="grade-pane"><span class="grade-token">Arsenal <b>Win</b></span><span class="grade-token">Manchester City <b>Win</b></span><span class="grade-token">Liverpool <b>Win</b></span><span class="grade-token">Newcastle United <b>Win</b></span><span class="grade-token">+16 <b>Lose</b></span></div></td><td>Official result</td><td>Graded</td><td class="ta-right">41 / 41</td><td><a href="#s4" title="Open history"><time datetime="2026-05-24T18:30Z" title="2026-05-24 18:30">05-24 18:30</time></a></td><td><div class="settlement-line-actions"><button type="button" class="btn" aria-expanded="true">Rollback</button></div></td></tr>
+<tr class="editor-row"><td colspan="6"><div class="grade-editor"><div><b>Rollback — Top 4</b> <span class="n">1</span></div><dl class="settlement-metrics"><div><dt>Bets to roll back</dt><dd>41</dd></div><div><dt>Corrections until <span class="n">2</span></dt><dd><time datetime="2026-05-27T18:30Z" title="2026-05-27 18:30">2026-05-27 18:30</time></dd></div></dl><table class="grid result-bordered settlement-grid"><thead><tr><th scope="col">Grading</th><th scope="col">Outcomes</th><th scope="col">Basis</th><th scope="col">Graded</th></tr></thead><tbody><tr><td>Current</td><td><div class="grade-pane"><span class="grade-token">Arsenal <b>Win</b></span><span class="grade-token">Manchester City <b>Win</b></span><span class="grade-token">Liverpool <b>Win</b></span><span class="grade-token">Newcastle United <b>Win</b></span><span class="grade-token">+16 <b>Lose</b></span></div></td><td>Official result</td><td><time datetime="2026-05-24T18:30Z" title="2026-05-24 18:30">05-24 18:30</time></td></tr></tbody></table><div><b>New grade</b> <span class="n">3</span></div><div class="filters settlement-filters"><div class="f"><label>Arsenal</label><select class="box"><option>Win</option><option>Lose</option><option>Refund</option></select></div><div class="f"><label>Manchester City</label><select class="box"><option>Win</option><option>Lose</option><option>Refund</option></select></div><div class="f"><label>Liverpool</label><select class="box"><option>Win</option><option>Lose</option><option>Refund</option></select></div><div class="f"><label>Newcastle United</label><select class="box"><option>Lose</option><option>Win</option><option>Refund</option></select></div><div class="f"><label>Chelsea</label><select class="box"><option>Win</option><option>Lose</option><option>Refund</option></select></div><div class="f"><label>Other 15 selections</label><select class="box"><option>Lose</option><option>Win</option><option>Refund</option></select></div></div><div class="form"><label class="f full"><span>Basis</span><input class="box full" type="text" value="Official table corrected: Newcastle United deducted points and finished 5th; Chelsea finished 4th."></label></div><div class="settlement-line-actions"><button class="btn pri" type="button">Submit rollback</button><a class="btn" href="#s1">Cancel</a> <span class="n">4</span></div></div></td></tr>
+</tbody>
+</table>
+</div>
+  </main>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>Graded 或 Void 時按 Rollback 在下方展開；回滾必須附上更正後的評定。Void 目前評定為 Refund，同樣逐項輸入（R07-19）。</span></li>
+  <li><span class="n">2</span><span>冠軍盤以該賽事的結算時點起算 72 小時；之後只能更正 InSports 自身的錯誤（R07-20）。</span></li>
+  <li><span class="n">3</span><span>逐項選擇新評定，預設帶入目前的評定；本例 Newcastle United 被扣分後名次下降，改為 Lose，Chelsea 改為 Win（R07-19）。</span></li>
+  <li><span class="n">4</span><span>新評定須與目前不同且填寫依據後才能送出。送出即回滾，改為 Awaiting · Rollback in review，由另一人覆核：核准後以新評定重新結算、只動差額，依據列為 Manual；駁回後以原評定重新結算、差額 0（R04-19、R07-19）。</span></li>
+</ol>
+
+</div>
+</body>
+</html>

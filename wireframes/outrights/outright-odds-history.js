@@ -1,4 +1,5 @@
 // Retained provider reports and trader actions for O-81001 Group Winner, oldest first.
+// Prices with margin are distributor AS's; Base is shared by all distributors.
 const outcomes = ['Denmark', 'Greece', 'Poland', 'Scotland'];
 const selectedOutcome = 0;
 const margin = 0.05;
@@ -100,17 +101,17 @@ function renderGeneration(panel, index) {
   ]);
   const overround = ['Book overround', ...reporting.map(book => percent(state.fair[book].sum - 1)), '', '', '', '', ''];
   panel.replaceChildren(
-    note('Proportional de-vig per source, equal-weight average of sources offering each outcome, normalised to 100%. Margin 5% applied multiplicatively, then stepped down to the decimal price ladder.', 'change-detail-notice'),
-    table('Base consensus', ['Outcome', ...reporting.map(book => book + ' fair'), 'Average', 'Normalised', 'Base', 'With margin', 'Canonical'], [...rows, overround]),
+    note('Proportional de-vig per source, equal-weight average of sources offering each outcome, normalised to 100%. AS template margin 5% applied multiplicatively, then stepped down to the decimal price ladder.', 'change-detail-notice'),
+    table('Base consensus', ['Outcome', ...reporting.map(book => book + ' fair'), 'Average', 'Normalised', 'Base', 'With margin', 'AS price'], [...rows, overround]),
   );
-  if (suspended) panel.append(note('Outright suspended: Base keeps updating, no Canonical is published.'));
+  if (suspended) panel.append(note('Outright suspended: Base keeps updating, no AS price is published.'));
 }
 
 function renderTrigger(panel, index) {
   const change = changes[index];
   const state = stateAt(index);
   const previous = index > 0 ? stateAt(index - 1) : null;
-  const canonical = (s) => s.status === 'Open' ? fixed(ladder(s.withMargin[selectedOutcome])) : '—';
+  const distributorPrice = (s) => s.status === 'Open' ? fixed(ladder(s.withMargin[selectedOutcome])) : '—';
   const card = document.createElement('section');
   card.className = 'change-detail-cause';
   const heading = document.createElement('h4');
@@ -124,8 +125,8 @@ function renderTrigger(panel, index) {
     ['Outright status', state.status],
     ...(change.provider ? [['Source time', '2026-11-30 ' + change.source], ['Received', '2026-11-30 ' + change.at]] : [['Trader', change.trader], ['Scope', 'Group Winner · O-81001']]),
     ['Previous change', index > 0 ? '2026-11-30 ' + changes[index - 1].at : '—'],
-    ['Previous Canonical · Denmark', previous ? canonical(previous) : '—'],
-    ['Canonical · Denmark', canonical(state)],
+    ['Previous AS price · Denmark', previous ? distributorPrice(previous) : '—'],
+    ['AS price · Denmark', distributorPrice(state)],
   ];
   const columns = document.createElement('div');
   columns.className = 'change-detail-columns';

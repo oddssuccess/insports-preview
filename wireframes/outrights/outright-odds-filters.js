@@ -1,4 +1,4 @@
-// Sample canonical offers shared by the outright odds views.
+// Sample outright offers shared by the outright odds views.
 const outrightOffers = [
   { id: 'O-81001', name: 'International Cup 2026 · Group A', providerIds: ['SA-O81001', 'SBO-O81001', 'PI-O81001'] },
   { id: 'O-81002', name: 'International Cup 2026 · Group B', providerIds: ['SA-O81002'], status: 'pending' },
@@ -13,7 +13,7 @@ document.querySelectorAll('[data-outright-view]').forEach(board => {
   const picker = board.querySelector('[data-offer-select]');
   const empty = board.querySelector('[data-outright-empty]');
   const pageLinks = board.querySelectorAll('.page-head a');
-  // The canonical odds list searches canonical names and IDs only; other views also match provider IDs.
+  // The odds list searches InSports names and IDs only; other views also match provider IDs.
   const searchProviderIds = board.dataset.outrightView !== 'odds';
   // Boards that list one row per market filter status on each row, not on the whole offer.
   const marketRows = [...board.querySelectorAll('[data-market-status]')];

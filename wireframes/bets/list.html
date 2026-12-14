@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>注單清單 wireframe</title>
 <link rel="stylesheet" href="../wireframe.css">
+<script src="../phase-6.js" defer></script>
 </head>
 <body>
 <div class="doc">
 
 <h1>注單清單（Bets › List）</h1>
-<p class="meta"><b>日期</b>：2026-12-06 · <b>選單</b>：Bets › List · <b>對應 PRD</b>：<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/01-sports-and-markets-catalog.md">01 運動與玩法目錄</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/02-bet-types-and-combinations.md">02 注單類型與組合</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/06-bet-acceptance.md">06 投注接受</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/07-settlement-and-payout.md">07 結算與派彩</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/08-cash-out.md">08 提前兌現</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/09-risk-control.md">09 風險控管</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/11-back-office-and-reports.md">11 後台與報表</a> · <a href="../index.html#phase-5">畫面索引</a></p>
+<p class="meta"><b>日期</b>：2026-12-06 · <b>選單</b>：Bets › List · <b>對應 PRD</b>：<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/01-sports-and-markets-catalog.md">01 運動與玩法目錄</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/02-bet-types-and-combinations.md">02 注單類型與組合</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/06-bet-acceptance.md">06 投注接受</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/07-settlement-and-payout.md">07 結算與派彩</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/08-cash-out.md">08 提前兌現</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/09-risk-control.md">09 風險控管</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/11-back-office-and-reports.md">11 後台與報表</a> · <a href="../index.html#phase-5">畫面索引</a> · <a href="../index.html#phase-6">第六階段</a></p>
 <nav class="jump" aria-label="本頁段落"><a href="#features">功能清單</a><span>畫面</span>
-  <a href="#s1">1 注單清單</a><a href="#s2">2 篩選面板</a><a href="#s3">3 單注已結算</a><a href="#s4">4 過關暫緩與部分兌現</a><a href="#s5">5 系統過關含同場過關</a><a href="#s6">6 人工作廢與重新結算</a><a href="#s7">7 滾球拒絕</a>
+  <a href="#s1">1 注單清單</a><a href="#s2">2 篩選面板</a><a href="#s3">3 單注已結算</a><a href="#s4">4 過關暫緩與部分兌現</a><a href="#s5">5 系統過關含同場過關</a><a href="#s6">6 回滾後作廢</a><a href="#s7">7 滾球拒絕</a><a href="#s8">8 人工結算</a><a href="#s9">9 人工作廢</a><a href="#s10">10 回滾</a><a href="#s11">11 覆核回滾</a>
 </nav>
 
 <table class="doc-t">
@@ -21,7 +22,7 @@
     <li>滾球等待中的注單與人工接受：<a href="acceptance.html">Bets › Acceptance</a></li>
     <li>經銷商後台查詢自己的注單（07 第 6 節、10 的 R10-05）</li>
     <li>解除暫緩結算、加上或解除玩家標記、處理佇列的處置：Risk Management（09 的 R09-15 至 R09-18）</li>
-    <li>人工作廢單張或整條盤口線的注單（07 的 R07-17）、人工回轉兌現（08 的 R08-18）：下一階段</li>
+    <li>盤口線的評定、作廢與回滾：<a href="../matches/match-settlement.html#s1">單場結算明細</a>與<a href="../outrights/outright-settlement.html#s1">冠軍盤結算明細</a>（R07-01、R07-17、R07-19）；已兌現注單的人工回轉屬獨立作業（R08-18）。</li>
     <li>依運動、競賽、賽事整體暫停兌現（08 的 R08-05）</li>
     <li>未結算投注報表與輸贏報表：Reports（11 的 R11-09 至 R11-14）</li>
     <li>賽事取消、腰斬與賽果裁定：<a href="../matches/results-issues.html">Matches › Results Issues</a>（04、07 的 R07-16）</li>
@@ -35,7 +36,7 @@
 <h2 id="features">功能清單</h2>
 <table class="doc-t">
   <tr><th>#</th><th>功能</th><th>對應規則</th><th>畫面</th></tr>
-  <tr><td>1</td><td>以注單、玩家或賽事編號快查；逐張列出注單、玩家、各關內容、價格、投注金額與淨投注額（風險金額）、輸贏與結果、狀態與報表日</td><td>R02-04、R06-01、R06-06、R06-19、R07-04、R07-09、R07-23、R11-04</td><td><a href="#s1">畫面 1</a></td></tr>
+  <tr><td>1</td><td>以注單、玩家或賽事編號快查，可篩選待入帳或待扣回；逐張列出注單、玩家、各關內容、價格、投注金額與淨投注額（風險金額）、輸贏與結果、狀態與報表日</td><td>R02-04、R06-01、R06-06、R06-19、R07-04、R07-09、R07-23、R11-04</td><td><a href="#s1">畫面 1</a></td></tr>
   <tr><td>2</td><td>篩選面板：投注內容在同一關比對（運動、競賽、賽事、玩法、盤口線、投注項、賽前／滾球／冠軍盤）；注單類型、經銷商與營運商、狀態、下注時間與結算營業日、風險金額</td><td>R01-01、R01-09、R01-12、R02-04、R06-19、R07-23、R11-04、R11-06</td><td><a href="#s2">畫面 2</a></td></tr>
   <tr><td>3</td><td>注單明細：下注請求的內容、投注金額與風險金額、本幣與美元、派彩、結算依據與入帳狀態</td><td>R06-01、R06-06、R07-01、R07-05、R07-06、R07-23、R11-01</td><td><a href="#s3">畫面 3</a></td></tr>
   <tr><td>4</td><td>過關與系統過關的各關狀態與結果；同場過關的投注項；系統過關的各組合金額與派彩</td><td>R02-02、R02-05、R02-07、R07-09、R07-10、R07-11</td><td><a href="#s4">畫面 4</a>、<a href="#s5">畫面 5</a></td></tr>
@@ -43,71 +44,95 @@
   <tr><td>6</td><td>提前兌現的紀錄：出售比例、兌現金額、當時比分與入帳；剩餘部分的金額</td><td>R08-11、R08-17、R08-19</td><td><a href="#s4">畫面 4</a></td></tr>
   <tr><td>7</td><td>結算紀錄：每一次結算、回滾與重新結算的結果、派彩與差額；待入帳與待扣回</td><td>R07-19、R07-21、R07-23</td><td><a href="#s6">畫面 6</a></td></tr>
   <tr><td>8</td><td>接受歷程：投注延遲、扣款、滾球等待與覆蓋狀態、拒絕原因與退款；玩家標記</td><td>R06-13、R06-14、R06-17、R06-18、R06-19、R09-17</td><td><a href="#s7">畫面 7</a></td></tr>
+  <tr><td>9</td><td>人工結算單張注單：已確認且尚未結算的注單，逐項選擇未決投注項的評定並附依據，套用後即結算。</td><td>R04-19、R07-01、R07-04、R07-09～10、R07-21～24</td><td><a href="#s1">畫面 1</a>、<a href="#s8">畫面 8</a></td></tr>
+  <tr><td>10</td><td>人工作廢單張注單：已確認且尚未結算的注單，選擇固定原因，退還風險金額。</td><td>R06-19、R07-15、R07-17、R07-21～24、R10-14</td><td><a href="#s1">畫面 1</a>、<a href="#s9">畫面 9</a></td></tr>
+  <tr><td>11</td><td>回滾單張注單：已結算且入帳完成的注單，選擇更正後的評定或改為作廢（固定原因）並附依據，送出即回滾，由另一人覆核後重新結算。</td><td>R04-19、R07-01、R07-04、R07-15、R07-17、R07-19～21、R08-01、R08-18</td><td><a href="#s1">畫面 1</a>、<a href="#s6">畫面 6</a>、<a href="#s10">畫面 10</a></td></tr>
+  <tr><td>12</td><td>覆核單張注單的回滾：列出提出人、目前與更正後的結果及依據，由提出人以外的人核准或駁回。</td><td>R04-19、R07-19、R07-21、R07-24</td><td><a href="#s1">畫面 1</a>、<a href="#s11">畫面 11</a></td></tr>
 </table>
 
 <!-- ============================================================ -->
 <h2 id="s1">畫面 1：注單清單</h2>
 <div lang="en" class="frame">
   <header class="top"><span>Home › Bets › List</span><span>Language: English ▾ &nbsp; · &nbsp; ops.user ▾</span></header>
-  <main class="main">
+  <main class="main settlement-workspace" data-bet-list>
     <div class="page-head">
       <div><h3>Bet List</h3><div class="sub">All bets placed by players across operators</div></div>
     </div>
     <div class="filters">
-      <div class="f"><label>Search <span class="n">1</span></label><span class="box wide">Bet, player or event ID</span></div>
+      <div class="f"><label for="bet-search">Search <span class="n">1</span></label><input class="box wide" id="bet-search" type="search" placeholder="Bet, player or event ID"></div>
+      <div class="f"><label for="bet-wallet-status">Wallet status</label><select class="box" id="bet-wallet-status"><option value="">All wallet statuses</option><option value="pending">Pending updates</option><option value="pending-credit">Pending credit</option><option value="pending-clawback">Pending clawback</option></select></div>
       <a class="btn" href="#s2">Filters</a> <span class="n">2</span>
     </div>
     <div class="fixture-scroll">
     <table class="grid bet-list">
-      <tr><th>#</th><th>Bet <span class="n">3</span></th><th>Player <span class="n">4</span></th><th>Bet description <span class="n">5</span></th><th class="ta-right">Odds <span class="n">6</span></th><th class="ta-right">Stake <span class="n">7</span></th><th class="ta-right">Net stake <span class="n">8</span></th><th class="ta-right">Result <span class="n">9</span></th><th>Status <span class="n">10</span></th></tr>
+      <tr><th>#</th><th>Bet <span class="n">3</span></th><th>Player <span class="n">4</span></th><th>Bet description <span class="n">5</span></th><th class="ta-right">Odds <span class="n">6</span></th><th class="ta-right">Stake <span class="n">7</span></th><th class="ta-right">Net stake <span class="n">8</span></th><th class="ta-right">Result <span class="n">9</span></th><th>Status <span class="n">10</span></th><th scope="col">Actions <span class="n">11</span></th></tr>
       <tr><td>1</td><td><a href="#s7">BT-10495</a><div class="l2">2026-11-30 21:05:04</div></td><td>PL-8810<div class="l2">Peninsula Play<br>MK</div></td>
         <td>Single<div class="mt-10"><b>Over 3.25</b> · Live 2–0<div>Over/Under</div><div class="l2">Malaysia Cup<br>Johor Darul Ta'zim vs Selangor<br>M-270205 / 2026-11-30 20:30</div>@ 0.92</div></td>
-        <td class="ta-right">(HK) 0.92</td><td class="ta-right">MYR 500.00<div class="l2">USD 112.50</div></td><td class="ta-right">MYR 500.00<div class="l2">USD 112.50</div></td><td class="ta-right">—</td><td><div>Waiting</div><div class="l2">6 s</div></td></tr>
+        <td class="ta-right">(HK) 0.92</td><td class="ta-right">MYR 500.00<div class="l2">USD 112.50</div></td><td class="ta-right">MYR 500.00<div class="l2">USD 112.50</div></td><td class="ta-right">—</td><td><div>Waiting</div><div class="l2">6 s</div></td><td><button type="button" class="btn settlement-menu-button" aria-label="Actions for BT-10495" aria-expanded="false" aria-controls="bet-actions-menu" data-bet-id="BT-10495" data-action-reason="Awaiting bet acceptance.">⋯</button></td></tr>
       <tr><td>2</td><td><a href="#s7">BT-10494</a><div class="l2">2026-11-30 21:03:40</div></td><td>PL-5521<div class="l2">Archipelago<br>AS</div></td>
         <td>Single<div class="mt-10"><b>Johor DT −1.25</b> · Live 1–0<div>Handicap</div><div class="l2">Malaysia Cup<br>Johor Darul Ta'zim vs Selangor<br>M-270205 / 2026-11-30 20:30</div>@ −1.25</div></td>
-        <td class="ta-right">(ID) −1.25</td><td class="ta-right">IDR 400,000<div class="l2">USD 25.00</div></td><td class="ta-right">IDR 500,000<div class="l2">USD 31.25</div></td><td class="ta-right">—</td><td><div>Rejected</div><div class="l2">Score changed</div></td></tr>
+        <td class="ta-right">(ID) −1.25</td><td class="ta-right">IDR 400,000<div class="l2">USD 25.00</div></td><td class="ta-right">IDR 500,000<div class="l2">USD 31.25</div></td><td class="ta-right">—</td><td><div>Rejected</div><div class="l2">Score changed</div></td><td><button type="button" class="btn settlement-menu-button" aria-label="Actions for BT-10494" aria-expanded="false" aria-controls="bet-actions-menu" data-bet-id="BT-10494" data-action-reason="Rejected bets have no actions.">⋯</button></td></tr>
       <tr><td>3</td><td><a href="#s3">BT-10490</a><div class="l2">2026-11-30 20:12:30</div></td><td>PL-8810<div class="l2">Peninsula Play<br>MK</div></td>
         <td>Single<div class="mt-10"><b>Johor DT</b> · Prematch<div>1X2</div><div class="l2">Malaysia Cup<br>Johor Darul Ta'zim vs Selangor<br>M-270205 / 2026-11-30 20:30</div>@ 1.72</div></td>
-        <td class="ta-right">(DEC) 1.72</td><td class="ta-right">MYR 1,000.00<div class="l2">USD 225.00</div></td><td class="ta-right">MYR 1,000.00<div class="l2">USD 225.00</div></td><td class="ta-right">—</td><td><div>Confirmed</div><div class="l2">Cash-out pending</div></td></tr>
+        <td class="ta-right">(DEC) 1.72</td><td class="ta-right">MYR 1,000.00<div class="l2">USD 225.00</div></td><td class="ta-right">MYR 1,000.00<div class="l2">USD 225.00</div></td><td class="ta-right">—</td><td><div>Confirmed</div><div class="l2">Cash-out pending</div></td><td><button type="button" class="btn settlement-menu-button" aria-label="Actions for BT-10490" aria-expanded="false" aria-controls="bet-actions-menu" data-bet-id="BT-10490" data-action-reason="Cash-out is in progress.">⋯</button></td></tr>
       <tr><td>4</td><td><a href="#s3">BT-10486</a><div class="l2">2026-11-30 18:20:05</div></td><td>PL-6112<div class="l2">Archipelago<br>AS</div></td>
         <td>Single<div class="mt-10"><b>Over 2.50</b> · Live 0–0<div>Over/Under</div><div class="l2">AFC Champions League Elite<br>Pohang Steelers vs Gamba Osaka<br>M-270101 / 2026-11-30 18:00</div>@ 1.10</div></td>
-        <td class="ta-right">(ID) 1.10</td><td class="ta-right">IDR 800,000<div class="l2">USD 50.00</div></td><td class="ta-right">IDR 800,000<div class="l2">USD 50.00</div></td><td class="ta-right">IDR +412,000<div class="l2">USD +25.75</div>Cashed out</td><td><div>Settled</div><div class="l2">2026-11-30</div></td></tr>
+        <td class="ta-right">(ID) 1.10</td><td class="ta-right">IDR 800,000<div class="l2">USD 50.00</div></td><td class="ta-right">IDR 800,000<div class="l2">USD 50.00</div></td><td class="ta-right">IDR +412,000<div class="l2">USD +25.75</div>Cashed out</td><td><div>Settled</div><div class="l2">2026-11-30</div></td><td><button type="button" class="btn settlement-menu-button" aria-label="Actions for BT-10486" aria-expanded="false" aria-controls="bet-actions-menu" data-bet-id="BT-10486" data-action-reason="Fully cashed out. Cash-out reversal is a separate operation.">⋯</button></td></tr>
       <tr><td>5</td><td><a href="#s4">BT-10483</a><div class="l2">2026-11-30 17:42:10</div></td><td>PL-4336<div class="l2">Straits Sports<br>AS</div></td>
         <td>Parlay · 2 legs
           <div class="mt-10"><b>Pohang Steelers</b> · Prematch<div>1X2</div><div class="l2">AFC Champions League Elite<br>Pohang Steelers vs Gamba Osaka<br>M-270101 / 2026-11-30 18:00</div>@ 2.05 · Win</div>
           <div class="mt-10"><b>Over 2.50</b> · Prematch<div>Over/Under</div><div class="l2">AFC Champions League Elite<br>Buriram United vs Kashima Antlers<br>M-270102 / 2026-11-30 18:30</div>@ 1.90 · Win</div></td>
-        <td class="ta-right">(DEC) 3.895</td><td class="ta-right">SGD 300.00<div class="l2">USD 231.00</div></td><td class="ta-right">SGD 300.00<div class="l2">USD 231.00</div></td><td class="ta-right">—</td><td><div>Confirmed</div><div class="l2">On hold · Event<br>Cashed out 40%</div></td></tr>
+        <td class="ta-right">(DEC) 3.895</td><td class="ta-right">SGD 300.00<div class="l2">USD 231.00</div></td><td class="ta-right">SGD 300.00<div class="l2">USD 231.00</div></td><td class="ta-right">—</td><td><div>Confirmed</div><div class="l2">On hold · Event<br>Cashed out 40%</div></td><td><button type="button" class="btn settlement-menu-button" aria-label="Actions for BT-10483" aria-expanded="false" aria-controls="bet-actions-menu" data-bet-id="BT-10483" data-action-reason="This bet is on hold.">⋯</button></td></tr>
       <tr><td>6</td><td><a href="#s3">BT-10480</a><div class="l2">2026-11-30 16:02:31</div></td><td>PL-7084<div class="l2">Straits Sports<br>AS</div></td>
-        <td>Single<div class="mt-10"><b>Denmark</b> · Outright<div>Group Winner</div><div class="l2">International Cup 2026 · Group A<br>O-81001 / ends 2026-12-05</div>@ 3.81</div></td>
-        <td class="ta-right">(DEC) 3.81</td><td class="ta-right">SGD 200.00<div class="l2">USD 154.00</div></td><td class="ta-right">SGD 200.00<div class="l2">USD 154.00</div></td><td class="ta-right">—</td><td><div>Confirmed</div></td></tr>
-      <tr><td>7</td><td><a href="#s6">BT-10476</a><div class="l2">2026-11-30 13:25:30</div></td><td>PL-9072<div class="l2">Meridian<br>MK</div></td>
+        <td>Single<div class="mt-10" data-grades="Win|Lose|Refund" data-dead-heat><b>Denmark</b> · Outright<div>Group Winner</div><div class="l2">International Cup 2026 · Group A<br>O-81001 / ends 2026-12-05</div>@ 3.81</div></td>
+        <td class="ta-right">(DEC) 3.81</td><td class="ta-right">SGD 200.00<div class="l2">USD 154.00</div></td><td class="ta-right">SGD 200.00<div class="l2">USD 154.00</div></td><td class="ta-right">—</td><td><div>Confirmed</div></td><td><button type="button" class="btn settlement-menu-button" aria-label="Actions for BT-10480" aria-expanded="false" aria-controls="bet-actions-menu" data-bet-id="BT-10480" data-bet-actions="settle void" data-action-reason="Grade or void the whole bet." data-refund="SGD 200.00" data-wallet="Pending credit">⋯</button></td></tr>
+      <tr data-wallet-status="pending-clawback"><td>7</td><td><a href="#s6">BT-10476</a><div class="l2">2026-11-30 13:25:30</div></td><td>PL-9072<div class="l2">Meridian<br>MK</div></td>
         <td>Single<div class="mt-10"><b>Perth Wildcats +6.5</b> · Live 92–86<div>Handicap</div><div class="l2">Australia NBL<br>Brisbane Bullets vs Perth Wildcats<br>M-270301 / 2026-11-30 11:30</div>@ 2.45</div></td>
-        <td class="ta-right">(DEC) 2.45</td><td class="ta-right">THB 5,000.00<div class="l2">USD 145.00</div></td><td class="ta-right">THB 5,000.00<div class="l2">USD 145.00</div></td><td class="ta-right">THB 0.00<div class="l2">USD 0.00</div>Void</td><td><div>Settled</div><div class="l2">2026-11-30 · resettled</div><div class="l2">Pending clawback</div></td></tr>
+        <td class="ta-right">(DEC) 2.45</td><td class="ta-right">THB 5,000.00<div class="l2">USD 145.00</div></td><td class="ta-right">THB 5,000.00<div class="l2">USD 145.00</div></td><td class="ta-right">THB 0.00<div class="l2">USD 0.00</div>Void</td><td><div>Settled</div><div class="l2">2026-11-30 · resettled</div><div class="l2">Pending clawback</div></td><td><button type="button" class="btn settlement-menu-button" aria-label="Actions for BT-10476" aria-expanded="false" aria-controls="bet-actions-menu" data-bet-id="BT-10476" data-action-reason="The wallet clawback is still pending.">⋯</button></td></tr>
       <tr><td>8</td><td><a href="#s5">BT-10475</a><div class="l2">2026-11-30 13:21:03</div></td><td>PL-9072<div class="l2">Meridian<br>MK</div></td>
         <td>System 2/3 · 3 combinations · Total stake
-          <div class="mt-10"><b>Pohang Steelers + Over 2.50</b> · Prematch<div>Same-game parlay: 1X2 · Over/Under</div><div class="l2">AFC Champions League Elite<br>Pohang Steelers vs Gamba Osaka<br>M-270101 / 2026-11-30 18:00</div>@ 3.40 · Win</div>
-          <div class="mt-10"><b>Perth Wildcats +6.5</b> · Live 88–84<div>Handicap</div><div class="l2">Australia NBL<br>Brisbane Bullets vs Perth Wildcats<br>M-270301 / 2026-11-30 11:30</div>@ 1.88 · Win</div>
-          <div class="mt-10"><b>Over 3.25</b> · Prematch<div>Over/Under</div><div class="l2">Malaysia Cup<br>Johor Darul Ta'zim vs Selangor<br>M-270205 / 2026-11-30 20:30</div>@ 1.90</div></td>
-        <td class="ta-right">(DEC) 16.424<div class="l2">Sum of 3 combinations</div></td><td class="ta-right">THB 3,000.00<div class="l2">USD 87.00</div></td><td class="ta-right">THB 3,000.00<div class="l2">USD 87.00</div></td><td class="ta-right">—</td><td><div>Confirmed</div></td></tr>
-      <tr><td>9</td><td><a href="#s3">BT-10474</a><div class="l2">2026-11-30 13:20:44</div></td><td>PL-4336<div class="l2">Straits Sports<br>AS</div></td>
+          <div class="mt-10" data-grade="Win"><b>Pohang Steelers + Over 2.50</b> · Prematch<div>Same-game parlay: 1X2 · Over/Under</div><div class="l2">AFC Champions League Elite<br>Pohang Steelers vs Gamba Osaka<br>M-270101 / 2026-11-30 18:00</div>@ 3.40 · Win</div>
+          <div class="mt-10" data-grade="Win"><b>Perth Wildcats +6.5</b> · Live 88–84<div>Handicap</div><div class="l2">Australia NBL<br>Brisbane Bullets vs Perth Wildcats<br>M-270301 / 2026-11-30 11:30</div>@ 1.88 · Win</div>
+          <div class="mt-10" data-grades="Win|Lose half|Lose"><b>Over 3.25</b> · Prematch<div>Over/Under</div><div class="l2">Malaysia Cup<br>Johor Darul Ta'zim vs Selangor<br>M-270205 / 2026-11-30 20:30</div>@ 1.90</div></td>
+        <td class="ta-right">(DEC) 16.424<div class="l2">Sum of 3 combinations</div></td><td class="ta-right">THB 3,000.00<div class="l2">USD 87.00</div></td><td class="ta-right">THB 3,000.00<div class="l2">USD 87.00</div></td><td class="ta-right">—</td><td><div>Confirmed</div></td><td><button type="button" class="btn settlement-menu-button" aria-label="Actions for BT-10475" aria-expanded="false" aria-controls="bet-actions-menu" data-bet-id="BT-10475" data-bet-actions="settle void" data-action-reason="Grade the pending selection or void the whole bet." data-refund="THB 3,000.00" data-wallet="Pending credit">⋯</button></td></tr>
+      <tr data-wallet-status="pending-credit"><td>9</td><td><a href="#s3">BT-10474</a><div class="l2">2026-11-30 13:20:44</div></td><td>PL-4336<div class="l2">Straits Sports<br>AS</div></td>
         <td>Single<div class="mt-10"><b>Over 194.5</b> · Live 88–84<div>Over/Under</div><div class="l2">Australia NBL<br>Brisbane Bullets vs Perth Wildcats<br>M-270301 / 2026-11-30 11:30</div>@ 1.98</div></td>
-        <td class="ta-right">(DEC) 1.98</td><td class="ta-right">SGD 150.00<div class="l2">USD 115.50</div></td><td class="ta-right">SGD 150.00<div class="l2">USD 115.50</div></td><td class="ta-right">SGD +147.00<div class="l2">USD +113.19</div>Win</td><td><div>Settled</div><div class="l2">Report date pending</div><div class="l2">Pending credit</div></td></tr>
+        <td class="ta-right">(DEC) 1.98</td><td class="ta-right">SGD 150.00<div class="l2">USD 115.50</div></td><td class="ta-right">SGD 150.00<div class="l2">USD 115.50</div></td><td class="ta-right">SGD +147.00<div class="l2">USD +113.19</div>Win</td><td><div>Settled</div><div class="l2">Report date pending</div><div class="l2">Pending credit</div></td><td><button type="button" class="btn settlement-menu-button" aria-label="Actions for BT-10474" aria-expanded="false" aria-controls="bet-actions-menu" data-bet-id="BT-10474" data-action-reason="The wallet credit is still pending.">⋯</button></td></tr>
       <tr><td>10</td><td><a href="#s3">BT-10473</a><div class="l2">2026-11-30 13:18:20</div></td><td>PL-5521<div class="l2">Archipelago<br>AS</div></td>
         <td>Single<div class="mt-10"><b>Over 0.5</b> · Live 0–0<div>1H Over/Under</div><div class="l2">Vietnam National Cup<br>Hanoi FC vs Cong An Ha Noi<br>M-270203 / 2026-11-30 13:14</div>@ −1.18</div></td>
-        <td class="ta-right">(ID) −1.18</td><td class="ta-right">IDR 200,000<div class="l2">USD 12.50</div></td><td class="ta-right">IDR 236,000<div class="l2">USD 14.75</div></td><td class="ta-right">—</td><td><div>Confirmed</div><div class="l2">Rolled back</div></td></tr>
+        <td class="ta-right">(ID) −1.18</td><td class="ta-right">IDR 200,000<div class="l2">USD 12.50</div></td><td class="ta-right">IDR 236,000<div class="l2">USD 14.75</div></td><td class="ta-right">—</td><td><div>Confirmed</div><div class="l2">Rolled back · In review</div></td><td><button type="button" class="btn settlement-menu-button" aria-label="Actions for BT-10473" aria-expanded="false" aria-controls="bet-actions-menu" data-bet-id="BT-10473" data-bet-actions="review" data-action-reason="Rollback by ops.lee awaits review by another Ops user.">⋯</button></td></tr>
       <tr><td>11</td><td><a href="#s3">BT-10472</a><div class="l2">2026-11-30 13:14:01</div></td><td>PL-7091<div class="l2">Meridian<br>MK</div></td>
-        <td>Single<div class="mt-10"><b>Pohang Steelers −0.75</b> · Prematch<div>Handicap</div><div class="l2">AFC Champions League Elite<br>Pohang Steelers vs Gamba Osaka<br>M-270101 / 2026-11-30 18:00</div>@ −0.85</div></td>
-        <td class="ta-right">(MY) −0.85</td><td class="ta-right">THB 1,000.00<div class="l2">USD 29.00</div></td><td class="ta-right">THB 850.00<div class="l2">USD 24.65</div></td><td class="ta-right">THB +500.00<div class="l2">USD +14.50</div>Win half</td><td><div>Settled</div><div class="l2">2026-11-30</div></td></tr>
+        <td>Single<div class="mt-10" data-grade="Win half" data-grades="Win|Win half|Lose"><b>Pohang Steelers −0.75</b> · Prematch<div>Handicap</div><div class="l2">AFC Champions League Elite<br>Pohang Steelers vs Gamba Osaka<br>M-270101 / 2026-11-30 18:00</div>@ −0.85</div></td>
+        <td class="ta-right">(MY) −0.85</td><td class="ta-right">THB 1,000.00<div class="l2">USD 29.00</div></td><td class="ta-right">THB 850.00<div class="l2">USD 24.65</div></td><td class="ta-right">THB +500.00<div class="l2">USD +14.50</div>Win half</td><td><div>Settled</div><div class="l2">2026-11-30</div></td><td><button type="button" class="btn settlement-menu-button" aria-label="Actions for BT-10472" aria-expanded="false" aria-controls="bet-actions-menu" data-bet-id="BT-10472" data-bet-actions="rollback" data-action-reason="Roll back with a corrected grade or a void. Another Ops user reviews it." data-paid="THB 1,350.00" data-refund="THB 850.00" data-delta="THB −500.00">⋯</button></td></tr>
       <tr><td>12</td><td><a href="#s3">BT-10471</a><div class="l2">2026-11-30 13:10:12</div></td><td>PL-7084<div class="l2">Straits Sports<br>AS</div></td>
-        <td>Single<div class="mt-10"><b>Under 2.25</b> · Prematch<div>Over/Under</div><div class="l2">Vietnam National Cup<br>Hanoi FC vs Cong An Ha Noi<br>M-270203 / 2026-11-30 13:14</div>@ 2.00</div></td>
-        <td class="ta-right">(DEC) 2.00</td><td class="ta-right">SGD 85.00<div class="l2">USD 65.45</div></td><td class="ta-right">SGD 85.00<div class="l2">USD 65.45</div></td><td class="ta-right">SGD −85.00<div class="l2">USD −65.45</div>Lose</td><td><div>Settled</div><div class="l2">2026-11-30</div></td></tr>
+        <td>Single<div class="mt-10" data-grade="Lose" data-grades="Win|Win half|Lose"><b>Under 2.25</b> · Prematch<div>Over/Under</div><div class="l2">Vietnam National Cup<br>Hanoi FC vs Cong An Ha Noi<br>M-270203 / 2026-11-30 13:14</div>@ 2.00</div></td>
+        <td class="ta-right">(DEC) 2.00</td><td class="ta-right">SGD 85.00<div class="l2">USD 65.45</div></td><td class="ta-right">SGD 85.00<div class="l2">USD 65.45</div></td><td class="ta-right">SGD −85.00<div class="l2">USD −65.45</div>Lose</td><td><div>Settled</div><div class="l2">2026-11-30</div></td><td><button type="button" class="btn settlement-menu-button" aria-label="Actions for BT-10471" aria-expanded="false" aria-controls="bet-actions-menu" data-bet-id="BT-10471" data-bet-actions="rollback" data-action-reason="Roll back with a corrected grade or a void. Another Ops user reviews it." data-paid="SGD 0.00" data-refund="SGD 85.00" data-delta="SGD +85.00">⋯</button></td></tr>
+      <tr><td>13</td><td>BT-10470<div class="l2">2026-11-30 13:05:18</div></td><td>PL-7084<div class="l2">Straits Sports<br>AS</div></td>
+        <td>Single<div class="mt-10" data-grades="Win|Lose|Refund" data-dead-heat><b>Japan</b> · Outright<div>Group Winner</div><div class="l2">International Cup 2026 · Group B<br>O-81002 / ends 2026-12-06</div>@ 2.40</div></td>
+        <td class="ta-right">(DEC) 2.40</td><td class="ta-right">SGD 100.00<div class="l2">USD 77.00</div></td><td class="ta-right">SGD 100.00<div class="l2">USD 77.00</div></td><td class="ta-right">—</td><td><div>Confirmed</div><div class="l2">Awaiting official result</div></td><td><button type="button" class="btn settlement-menu-button" aria-label="Actions for BT-10470" aria-expanded="false" aria-controls="bet-actions-menu" data-bet-id="BT-10470" data-bet-actions="settle void" data-action-reason="Grade or void the whole bet." data-refund="SGD 100.00" data-wallet="Pending credit">⋯</button></td></tr>
+      <tr data-wallet-status="pending-credit"><td>14</td><td>BT-10468<div class="l2">2026-11-30 13:01:16</div></td><td>PL-6112<div class="l2">Meridian<br>MK</div></td>
+        <td>Single<div class="mt-10"><b>Over 2.50</b> · Prematch<div>Over/Under</div><div class="l2">AFC Champions League Elite<br>Pohang Steelers vs Gamba Osaka<br>M-270101 / 2026-11-30 18:00</div>@ 2.00</div></td>
+        <td class="ta-right">(DEC) 2.00</td><td class="ta-right">THB 100.00<div class="l2">USD 2.90</div></td><td class="ta-right">THB 100.00<div class="l2">USD 2.90</div></td><td class="ta-right">THB +100.00<div class="l2">USD +2.90</div>Win</td><td><div>Settled</div><div class="l2">Report date pending</div><div class="l2">Pending credit</div></td><td><button type="button" class="btn settlement-menu-button" aria-label="Actions for BT-10468" aria-expanded="false" aria-controls="bet-actions-menu" data-bet-id="BT-10468" data-action-reason="The wallet credit is still pending.">⋯</button></td></tr>
+      <tr data-wallet-status="pending-clawback"><td>15</td><td>BT-10467<div class="l2">2026-11-30 12:58:37</div></td><td>PL-4336<div class="l2">Straits Sports<br>AS</div></td>
+        <td>Single<div class="mt-10"><b>Denmark</b> · Outright<div>Group Winner</div><div class="l2">International Cup 2026 · Group A<br>O-81001 / ends 2026-12-05</div>@ 3.00</div></td>
+        <td class="ta-right">(DEC) 3.00</td><td class="ta-right">SGD 150.00<div class="l2">USD 115.50</div></td><td class="ta-right">SGD 150.00<div class="l2">USD 115.50</div></td><td class="ta-right">SGD +150.00<div class="l2">USD +115.50</div>Win</td><td><div>Settled</div><div class="l2">Resettled · report date pending</div><div class="l2">Pending clawback</div></td><td><button type="button" class="btn settlement-menu-button" aria-label="Actions for BT-10467" aria-expanded="false" aria-controls="bet-actions-menu" data-bet-id="BT-10467" data-action-reason="The wallet clawback is still pending.">⋯</button></td></tr>
     </table>
     </div>
-    <div class="pager"><span>‹ Prev &nbsp;<b>1</b>&nbsp; 2&nbsp; 3&nbsp; …&nbsp; 26&nbsp; Next ›</span><span>Showing 1–50 of 1,284 bets · <span class="box">50 per page ▾</span> <span class="n">11</span></span></div>
+    <div class="settlement-menu" id="bet-actions-menu" role="group" aria-label="Bet actions" popover>
+      <button type="button" data-bet-action="settle">Settle</button>
+      <button type="button" data-bet-action="void">Void</button>
+      <button type="button" data-bet-action="rollback">Rollback</button>
+      <button type="button" data-bet-action="review">Review</button>
+      <p class="l2" tabindex="-1" data-bet-action-reason></p>
+    </div>
+    <dialog class="settlement-dialog" data-bet-dialog lang="en" aria-label="Bet action"></dialog>
+    <p class="settlement-empty" data-bet-empty role="status" hidden>No bets match this search.</p>
+    <div class="pager" data-bet-search-count role="status" hidden><span></span></div>
+    <div class="pager" data-bet-default-count><span>‹ Prev &nbsp;<b>1</b>&nbsp; 2&nbsp; 3&nbsp; …&nbsp; 26&nbsp; Next ›</span><span>Showing 1–50 of 1,284 bets · <span class="box">50 per page ▾</span> <span class="n">12</span></span></div>
   </main>
 </div>
 <ol class="notes">
-  <li><span class="n">1</span><span>輸入注單編號、玩家編號或賽事編號直接查找。點注單編號開啟注單明細（畫面 3 至 7）。</span></li>
+  <li><span class="n">1</span><span>輸入注單編號、玩家編號或賽事編號直接查找，並可依待入帳、待扣回篩選。點注單編號開啟注單明細（畫面 3 至 7）。</span></li>
   <li><span class="n">2</span><span>開啟右側篩選面板（畫面 2）。</span></li>
   <li><span class="n">3</span><span>注單編號由 InSports 產生並回傳（R06-01），下方為下注請求送達的時間。</span></li>
   <li><span class="n">4</span><span>營運商送來的玩家編號、營運商與所屬經銷商（範例 AS、MK）；經銷商與營運商是報表的維度（R11-06）。</span></li>
@@ -117,7 +142,8 @@
   <li><span class="n">8</span><span>淨投注額即風險金額（Stake at Risk）：玩家輸時失去、錢包實際扣款與限額比對的金額。負數的馬來盤與印尼盤為投注金額 × 價格的絕對值，例如馬來盤 −0.85 輸入 1,000 為 850；香港盤、歐洲盤與正數價格等於投注金額；過關與系統過關一律等於投注金額（R06-06）。</span></li>
   <li><span class="n">9</span><span>輸贏 = 派彩金額 − 風險金額，玩家角度，以注單幣別與美元並列（07 第 2 節的淨輸贏）；美元依結算日的匯率換算（R07-24）。下方為結算結果：贏、贏半、走盤（顯示為 Draw）、輸半、輸，緬甸盤另有部分（R07-04）；作廢退還風險金額，輸贏為 0（R07-15）；兌現為兌現金額 − 風險金額（R08-19）。未結算的注單不顯示。</span></li>
   <li><span class="n">10</span><span>注單狀態：等待中、已拒絕（附拒絕原因）、已確認（R06-19）；已確認後未結算的注單在 InSports 後台另標示暫緩結算、兌現等待中或已回滾，玩家與營運商只看到已確認（R07-22、R07-23、R08-17）；已兌現的比例另列（R08-17）。已結算的注單顯示報表日，即結算完成的營業日；入帳狀態為待入帳或待扣回時尚未結算完成，報表日待定（R07-21、R07-23、R11-04）。</span></li>
-  <li><span class="n">11</span><span>分頁：總數為符合目前搜尋與篩選條件的注單張數，依下注時間由新到舊排列；每頁筆數可選 20、50、100。</span></li>
+  <li><span class="n">11</span><span>列尾選單依狀態提供操作：已確認且尚未結算的注單可 Settle（畫面 8）或 Void（畫面 9）；已結算且入帳完成的注單可 Rollback（畫面 10）；單張回滾待覆核的注單可 Review（畫面 11）。注單有待處理事項或款項不能移動時，三者都不提供：暫緩結算、兌現等待中、回滾待覆核、待入帳或待扣回；等待中、已拒絕與已整張兌現的注單也不提供。選單顯示不能操作的原因（R06-19、R07-17、R07-19、R07-21～23、R08-17～18）。</span></li>
+  <li><span class="n">12</span><span>分頁：總數為符合目前搜尋與篩選條件的注單張數，依下注時間由新到舊排列；每頁筆數可選 20、50、100。</span></li>
 </ol>
 
 <!-- ============================================================ -->
@@ -135,18 +161,18 @@
     </div>
     <div class="fixture-scroll">
     <table class="grid bet-list">
-      <tr><th>#</th><th>Bet</th><th>Player</th><th>Bet description <span class="n">1</span></th><th class="ta-right">Odds</th><th class="ta-right">Stake</th><th class="ta-right">Net stake</th><th class="ta-right">Result</th><th>Status</th></tr>
+      <tr><th>#</th><th>Bet</th><th>Player</th><th>Bet description <span class="n">1</span></th><th class="ta-right">Odds</th><th class="ta-right">Stake</th><th class="ta-right">Net stake</th><th class="ta-right">Result</th><th>Status</th><th scope="col">Actions</th></tr>
       <tr><td>1</td><td>BT-10483<div class="l2">2026-11-30 17:42:10</div></td><td>PL-4336<div class="l2">Straits Sports<br>AS</div></td>
         <td>Parlay · 2 legs
           <div class="mt-10 leg-hit"><b>Pohang Steelers</b> · Prematch<div>1X2</div><div class="l2">AFC Champions League Elite<br>Pohang Steelers vs Gamba Osaka<br>M-270101 / 2026-11-30 18:00</div>@ 2.05 · Win</div>
           <div class="mt-10"><b>Over 2.50</b> · Prematch<div>Over/Under</div><div class="l2">AFC Champions League Elite<br>Buriram United vs Kashima Antlers<br>M-270102 / 2026-11-30 18:30</div>@ 1.90 · Win</div></td>
-        <td class="ta-right">(DEC) 3.895</td><td class="ta-right">SGD 300.00<div class="l2">USD 231.00</div></td><td class="ta-right">SGD 300.00<div class="l2">USD 231.00</div></td><td class="ta-right">—</td><td><div>Confirmed</div><div class="l2">On hold · Event<br>Cashed out 40%</div></td></tr>
+        <td class="ta-right">(DEC) 3.895</td><td class="ta-right">SGD 300.00<div class="l2">USD 231.00</div></td><td class="ta-right">SGD 300.00<div class="l2">USD 231.00</div></td><td class="ta-right">—</td><td><div>Confirmed</div><div class="l2">On hold · Event<br>Cashed out 40%</div></td><td><button type="button" class="btn" disabled aria-label="Actions for BT-10483">⋯</button></td></tr>
       <tr><td>2</td><td>BT-10475<div class="l2">2026-11-30 13:21:03</div></td><td>PL-9072<div class="l2">Meridian<br>MK</div></td>
         <td>System 2/3 · 3 combinations · Total stake
           <div class="mt-10 leg-hit"><b>Pohang Steelers + Over 2.50</b> · Prematch<div>Same-game parlay: 1X2 · Over/Under</div><div class="l2">AFC Champions League Elite<br>Pohang Steelers vs Gamba Osaka<br>M-270101 / 2026-11-30 18:00</div>@ 3.40 · Win</div>
           <div class="mt-10"><b>Perth Wildcats +6.5</b> · Live 88–84<div>Handicap</div><div class="l2">Australia NBL<br>Brisbane Bullets vs Perth Wildcats<br>M-270301 / 2026-11-30 11:30</div>@ 1.88 · Win</div>
           <div class="mt-10"><b>Over 3.25</b> · Prematch<div>Over/Under</div><div class="l2">Malaysia Cup<br>Johor Darul Ta'zim vs Selangor<br>M-270205 / 2026-11-30 20:30</div>@ 1.90</div></td>
-        <td class="ta-right">(DEC) 16.424<div class="l2">Sum of 3 combinations</div></td><td class="ta-right">THB 3,000.00<div class="l2">USD 87.00</div></td><td class="ta-right">THB 3,000.00<div class="l2">USD 87.00</div></td><td class="ta-right">—</td><td><div>Confirmed</div></td></tr>
+        <td class="ta-right">(DEC) 16.424<div class="l2">Sum of 3 combinations</div></td><td class="ta-right">THB 3,000.00<div class="l2">USD 87.00</div></td><td class="ta-right">THB 3,000.00<div class="l2">USD 87.00</div></td><td class="ta-right">—</td><td><div>Confirmed</div></td><td><button type="button" class="btn" disabled aria-label="Actions for BT-10475">⋯</button></td></tr>
     </table>
     </div>
     <div class="pager"><span>‹ Prev &nbsp;<b>1</b>&nbsp; Next ›</span><span>Showing 1–2 of 2 bets · <span class="box">50 per page ▾</span></span></div>
@@ -354,7 +380,7 @@
 </ol>
 
 <!-- ============================================================ -->
-<h2 id="s6">畫面 6：注單明細：人工作廢與重新結算</h2>
+<h2 id="s6">畫面 6：注單明細：回滾後作廢</h2>
 <div lang="en" class="frame">
   <header class="top"><span>Home › Bets › List › BT-10476</span><span>Language: English ▾ &nbsp; · &nbsp; ops.user ▾</span></header>
   <main class="main">
@@ -365,31 +391,31 @@
     <div class="panel"><div class="ph">Selection</div><div class="pb">
       <table class="grid">
         <tr><th>Event</th><th>Market type · line</th><th>Outcome</th><th class="ta-right">Odds</th><th>Context · score at request</th><th>Result</th></tr>
-        <tr><td>Brisbane Bullets vs Perth Wildcats<div class="l2">M-270301 · Basketball · Australia NBL</div></td><td>Handicap · +6.5</td><td>Perth Wildcats</td><td class="ta-right">2.45</td><td>Live · 92–86</td><td>Void<div class="l2">Manual · Wrong odds</div></td></tr>
+        <tr><td>Brisbane Bullets vs Perth Wildcats<div class="l2">M-270301 · Basketball · Australia NBL</div></td><td>Handicap · +6.5</td><td>Perth Wildcats</td><td class="ta-right">2.45</td><td>Live · 92–86</td><td>Void<div class="l2">Rollback · Wrong odds</div></td></tr>
       </table>
     </div></div>
     <div class="panel"><div class="ph">Void <span class="n">1</span></div><div class="pb">
       <dl class="facts">
         <div><dt>Reason</dt><dd>Wrong odds</dd></div>
         <div><dt>Note</dt><dd>+6.5 offered at 2.45 for 40 s; consensus 1.88</dd></div>
-        <div><dt>By</dt><dd>ops.lee</dd></div>
-        <div><dt>Time</dt><dd>2026-11-30 16:05:18</dd></div>
+        <div><dt>Requested</dt><dd>ops.lee · 2026-11-30 16:05:18</dd></div>
+        <div><dt>Approved</dt><dd>ops.amy · 2026-11-30 16:12:02</dd></div>
       </dl>
     </div></div>
     <div class="panel"><div class="ph">Settlements <span class="n">2</span></div><div class="pb">
       <table class="grid">
         <tr><th>#</th><th>Time</th><th>Trigger</th><th>Result</th><th class="ta-right">Payout</th><th class="ta-right">Difference</th><th>Wallet <span class="n">3</span></th></tr>
         <tr><td>1</td><td>15:12:40</td><td>Internal grading · 104–98</td><td>Win</td><td class="ta-right">12,250.00</td><td class="ta-right">+12,250.00</td><td>Credited 15:12:41</td></tr>
-        <tr><td>—</td><td>16:05:18</td><td>Rolled back · manual void by ops.lee</td><td>—</td><td class="ta-right">—</td><td class="ta-right">—</td><td>—</td></tr>
-        <tr><td>2</td><td>16:05:18</td><td>Manual void · Wrong odds</td><td>Void</td><td class="ta-right">5,000.00</td><td class="ta-right">−7,250.00</td><td><span class="chip">Pending clawback</span><div class="l2">Wallet timeout 16:05:48</div></td></tr>
+        <tr><td>—</td><td>16:05:18</td><td>Rolled back · void requested by ops.lee</td><td>—</td><td class="ta-right">—</td><td class="ta-right">—</td><td>—</td></tr>
+        <tr><td>2</td><td>16:12:02</td><td>Void approved by ops.amy · Wrong odds</td><td>Void</td><td class="ta-right">5,000.00</td><td class="ta-right">−7,250.00</td><td><span class="chip">Pending clawback</span><div class="l2">Wallet timeout 16:12:32</div></td></tr>
       </table>
       <div class="pager"><span>Amounts in THB · net stake 5,000.00 (USD 145.00)</span><span></span></div>
     </div></div>
   </main>
 </div>
 <ol class="notes">
-  <li><span class="n">1</span><span>人工作廢的原因、說明、執行者與時間；原因對經銷商可見（R07-17）。</span></li>
-  <li><span class="n">2</span><span>每一次結算都保留結果與金額。已結算的注單人工作廢時，立即回滾並重新結算，不需另一人覆核；其他原因的回滾在覆核通過前停在已回滾（R07-17、R07-19）。</span></li>
+  <li><span class="n">1</span><span>作廢的原因、說明、提出者與覆核者及時間；原因對經銷商可見（R07-17）。</span></li>
+  <li><span class="n">2</span><span>每一次結算都保留結果與金額。已結算的注單要作廢時，由回滾選擇作廢（畫面 10）：送出即回滾，注單停在已回滾、錢包不動；另一人覆核通過後才重新結算為作廢（R04-19、R07-17、R07-19）。</span></li>
   <li><span class="n">3</span><span>重新結算只動差額：新派彩 5,000.00 − 已派彩 12,250.00 = −7,250.00，向錢包扣回；扣回未成功時入帳狀態為待扣回，結算結果不變，InSports 不與之後的派彩抵銷（R07-19、R07-21）。</span></li>
 </ol>
 
@@ -441,6 +467,185 @@
   <li><span class="n">4</span><span>接受歷程：扣款成功才進入接受流程（R06-18）；被標記的玩家先延遲再檢查（R06-17）；等待期間比分改變即拒絕，並通知錢包退款（R06-13、R06-18、R06-19）。</span></li>
 </ol>
 
+<h2 id="s8">畫面 8：人工結算單張注單</h2>
+<h3 class="example">範例 1：系統過關的未決投注項</h3>
+<div lang="en" class="frame">
+  <div class="backdrop"><div class="modal" data-settlement-example="settle">
+    <div class="mh"><span>Settle bet</span><a href="#s1" aria-label="Close">×</a></div>
+    <form data-bet-grade-form="settle">
+      <div class="mb"><div data-preview-scope><b>BT-10475 · System 2/3 · 3 combinations · Total stake</b></div>
+        <p>Choose a grade for each pending selection. The bet settles when the grade is saved. <span class="n">1</span></p>
+        <table class="grid result-bordered settlement-grid mt-10">
+          <thead><tr><th scope="col">Selection</th><th scope="col">Current</th><th scope="col">Grade <span class="n">2</span></th></tr></thead>
+          <tbody data-bet-legs>
+            <tr><td><b>Pohang Steelers + Over 2.50</b><div class="l2">Same-game parlay: 1X2 · Over/Under · M-270101</div></td><td><span class="grade-token">Win</span></td><td>—</td></tr>
+            <tr><td><b>Perth Wildcats +6.5</b><div class="l2">Handicap · M-270301</div></td><td><span class="grade-token">Win</span></td><td>—</td></tr>
+            <tr><td><b>Over 3.25</b><div class="l2">Over/Under · M-270205</div></td><td><span class="grade-token waiting">—</span></td><td><select class="box" required aria-label="Grade for Over 3.25"><option value="">—</option><option>Win</option><option>Lose half</option><option>Lose</option></select></td></tr>
+          </tbody>
+        </table>
+        <div class="form mt-10"><label class="f full"><span>Basis</span><input class="box full" type="text" name="basis" required placeholder="Basis for the manual grade"></label></div>
+        <p class="hint" role="status" data-preview-message hidden>Preview only. No settlement or wallet changes were made.</p>
+      </div>
+      <div class="mf"><a class="btn" href="#s1">Cancel</a><button class="btn pri" type="submit">Save grade <span class="n">3</span></button></div>
+    </form>
+  </div></div>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>只處理這張注單的投注項，不改盤口線的評定，也不影響同一盤口線的其他注單。適用已確認且尚未結算的注單（R07-01、R07-23）。</span></li>
+  <li><span class="n">2</span><span>已決的關列出目前的評定，不可修改；未決的投注項逐項選擇評定，選項只限該盤口線可能的結果：大 3.25 為四分之一盤，只有 Win、Lose half、Lose（R07-04、R07-09～10）。</span></li>
+  <li><span class="n">3</span><span>每個未決的投注項都選定評定且填寫依據後才能儲存。儲存後直接套用並結算，不需另一人覆核，因為注單尚未結算；依據列為 Manual，記錄人員、時間與依據，並通知錢包入帳（R04-19、R07-21、R07-24）。</span></li>
+</ol>
+<h3 class="example">範例 2：冠軍盤並列</h3>
+<div lang="en" class="frame">
+  <div class="backdrop"><div class="modal">
+    <div class="mh"><span>Settle bet</span><a href="#s1" aria-label="Close">×</a></div>
+    <form data-bet-grade-form="settle">
+      <div class="mb"><div data-preview-scope><b>BT-10480 · Single</b></div>
+        <p>Choose a grade for each pending selection. The bet settles when the grade is saved.</p>
+        <table class="grid result-bordered settlement-grid mt-10">
+          <thead><tr><th scope="col">Selection</th><th scope="col">Current</th><th scope="col">Grade</th></tr></thead>
+          <tbody data-bet-legs>
+            <tr><td><b>Denmark</b><div class="l2">Group Winner · O-81001</div></td><td><span class="grade-token waiting">—</span></td><td><select class="box" required aria-label="Grade for Denmark"><option value="">—</option><option selected>Win</option><option>Lose</option><option>Refund</option></select> <label>Tied <span class="n">1</span> <input class="box" type="number" min="2" step="1" value="2" data-tied aria-label="Tied selections for Denmark" style="width: 5em"></label></td></tr>
+          </tbody>
+        </table>
+        <div class="form mt-10"><label class="f full"><span>Basis</span><input class="box full" type="text" name="basis" required value="Official standings: Denmark and Greece tied on all criteria for first place."></label></div>
+        <p class="hint" role="status" data-preview-message hidden>Preview only. No settlement or wallet changes were made.</p>
+      </div>
+      <div class="mf"><a class="btn" href="#s1">Cancel</a><button class="btn pri" type="submit">Save grade <span class="n">2</span></button></div>
+    </form>
+  </div></div>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>冠軍盤的投注項選 Win 時才出現 Tied，填入並列的人數，至少 2；留空表示沒有並列（R07-12）。</span></li>
+  <li><span class="n">2</span><span>派彩依並列人數分攤：凍結的歐洲盤 3.81、風險金額 200.00，兩隊並列第一，派彩 = 200 + 200 × (3.81 − 1) ÷ 2 = 481.00（R07-03、R07-05、R07-12）。</span></li>
+</ol>
+
+<h2 id="s9">畫面 9：人工作廢單張注單</h2>
+<div lang="en" class="frame">
+  <div class="backdrop"><div class="modal" data-settlement-example="void">
+    <div class="mh"><span>Void bet</span><a href="#s1" aria-label="Close">×</a></div>
+    <form data-settlement-preview="void">
+      <div class="mb"><div data-preview-scope><b>BT-10480 · Single</b></div>
+        <p>Void this bet. The full stake at risk is refunded. <span class="n">1</span></p>
+        <div class="form mt-10">
+          <label class="f"><span>Reason <span class="n">2</span></span><select class="box" name="reason" required>
+            <option value="">Choose a reason</option><option>Wrong odds</option><option>Wrong line</option><option>Wrong event mapping</option><option>Abnormal betting</option><option value="other">Other</option>
+          </select></label>
+          <label class="f full"><span>Description</span><textarea name="description" rows="2" placeholder="Required when the reason is Other"></textarea></label>
+        </div>
+        <dl class="settlement-metrics"><div><dt>Refund <span class="n">3</span></dt><dd><span data-preview-refund>SGD 200.00</span></dd></div><div><dt>Wallet after confirmation</dt><dd><span data-preview-wallet>Pending credit</span></dd></div></dl>
+        <p class="hint">The void reason is visible to distributors. No second approval is required.</p>
+        <p class="hint" role="status" data-preview-message hidden>Preview only. No settlement or wallet changes were made.</p>
+      </div>
+      <div class="mf"><a class="btn" href="#s1">Cancel</a><button class="btn pri" type="submit">Confirm void</button></div>
+    </form>
+  </div></div>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>作廢整張注單，退還風險金額，注單成為已結算（作廢）；不改投注項對其他注單的評定，不需另一人覆核。只適用已確認、尚未結算且沒有待處理事項的注單（畫面 1 標註 11，R07-15、R07-17、R07-22～23）。</span></li>
+  <li><span class="n">2</span><span>原因只可選錯誤賠率、錯誤盤口線、錯誤賽事對應、異常投注或其他，選其他必填說明。記錄操作者、時間與原因，原因對經銷商可見（R07-17）。</span></li>
+  <li><span class="n">3</span><span>退還金額即風險金額。作廢後通知錢包入帳，錢包確認前入帳狀態為待入帳（R07-15、R07-21、R07-24）。</span></li>
+</ol>
+
+<h2 id="s10">畫面 10：回滾單張注單</h2>
+<h3 class="example">範例 1：更正評定</h3>
+<div lang="en" class="frame">
+  <div class="backdrop"><div class="modal" data-settlement-example="rollback">
+    <div class="mh"><span>Rollback bet</span><a href="#s1" aria-label="Close">×</a></div>
+    <form data-bet-grade-form="rollback">
+      <div class="mb"><div data-preview-scope><b>BT-10472 · Single</b></div>
+        <p>Choose the correction. The bet returns to Unsettled until another Ops user reviews it. <span class="n">1</span></p>
+        <dl class="settlement-metrics mt-10"><div><dt>Already paid</dt><dd data-preview-paid>THB 1,350.00</dd></div><div><dt>Corrections until <span class="n">2</span></dt><dd><time datetime="2026-12-03T18:00Z">2026-12-03 18:00</time></dd></div></dl>
+        <div><label><input type="radio" name="correction" value="grade" checked> <b>Corrected grade</b></label> <label><input type="radio" name="correction" value="void"> <b>Void</b></label></div>
+        <div data-correction="grade">
+        <table class="grid result-bordered settlement-grid mt-10">
+          <thead><tr><th scope="col">Selection</th><th scope="col">Current</th><th scope="col">New grade <span class="n">3</span></th></tr></thead>
+          <tbody data-bet-legs>
+            <tr><td><b>Pohang Steelers −0.75</b><div class="l2">Handicap · M-270101</div></td><td><span class="grade-token">Win half</span></td><td><select class="box" aria-label="New grade for Pohang Steelers −0.75"><option>Win</option><option selected>Win half</option><option>Lose</option></select></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="form mt-10" data-correction="void" hidden>
+          <label class="f"><span>Reason</span><select class="box" name="reason" required>
+            <option value="">Choose a reason</option><option>Wrong odds</option><option>Wrong line</option><option>Wrong event mapping</option><option>Abnormal betting</option><option value="other">Other</option>
+          </select></label>
+          <label class="f full"><span>Description</span><textarea name="description" rows="2" placeholder="Required when the reason is Other"></textarea></label>
+          <dl class="settlement-metrics"><div><dt>Refund</dt><dd data-preview-refund>THB 850.00</dd></div><div><dt>Difference after approval</dt><dd data-preview-delta>THB −500.00</dd></div></dl>
+        </div>
+        <div class="form mt-10"><label class="f full"><span>Basis</span><input class="box full" type="text" name="basis" required placeholder="Explain why the current settlement is wrong"></label></div>
+        <p class="hint" role="status" data-preview-message hidden>Preview only. No settlement or wallet changes were made.</p>
+      </div>
+      <div class="mf"><a class="btn" href="#s1">Cancel</a><button class="btn pri" type="submit">Submit rollback <span class="n">4</span></button></div>
+    </form>
+  </div></div>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>只回滾這張注單，不改盤口線的評定，也不影響同一盤口線的其他注單。適用已結算且入帳狀態不是待入帳或待扣回的注單；已整張兌現的注單另走兌現回轉（R07-19、R07-21、R08-18）。</span></li>
+  <li><span class="n">2</span><span>原定開賽後 72 小時內可因官方或來源的更動回滾；之後只能更正 InSports 自身的錯誤，依據須說明錯誤所在（R07-20）。</span></li>
+  <li><span class="n">3</span><span>列出各投注項目前的評定，逐項選擇更正後的評定，預設帶入目前的評定，選項只限該盤口線可能的結果：讓分 −0.75 只有 Win、Win half、Lose（R07-01、R07-04）。</span></li>
+  <li><span class="n">4</span><span>至少一項的新評定與目前不同、且填寫依據後才能送出。送出即回滾：注單回到未結算並標記已回滾，錢包不動、不可提前兌現，等待另一人覆核。核准後以新評定重新結算，只入帳或扣回差額；駁回後以原評定重新結算，差額 0（R04-19、R07-19、R08-01）。</span></li>
+</ol>
+<h3 class="example">範例 2：改為作廢</h3>
+<div lang="en" class="frame">
+  <div class="backdrop"><div class="modal">
+    <div class="mh"><span>Rollback bet</span><a href="#s1" aria-label="Close">×</a></div>
+    <form data-bet-grade-form="rollback">
+      <div class="mb"><div data-preview-scope><b>BT-10472 · Single</b></div>
+        <p>Choose the correction. The bet returns to Unsettled until another Ops user reviews it.</p>
+        <dl class="settlement-metrics mt-10"><div><dt>Already paid</dt><dd data-preview-paid>THB 1,350.00</dd></div><div><dt>Corrections until</dt><dd><time datetime="2026-12-03T18:00Z">2026-12-03 18:00</time></dd></div></dl>
+        <div><label><input type="radio" name="correction-example-2" value="grade"> <b>Corrected grade</b></label> <label><input type="radio" name="correction-example-2" value="void" checked> <b>Void</b></label> <span class="n">1</span></div>
+        <div data-correction="grade" hidden>
+        <table class="grid result-bordered settlement-grid mt-10">
+          <thead><tr><th scope="col">Selection</th><th scope="col">Current</th><th scope="col">New grade</th></tr></thead>
+          <tbody data-bet-legs>
+            <tr><td><b>Pohang Steelers −0.75</b><div class="l2">Handicap · M-270101</div></td><td><span class="grade-token">Win half</span></td><td><select class="box" aria-label="New grade for Pohang Steelers −0.75"><option>Win</option><option selected>Win half</option><option>Lose</option></select></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="form mt-10" data-correction="void">
+          <label class="f"><span>Reason <span class="n">2</span></span><select class="box" name="reason" required>
+            <option value="">Choose a reason</option><option>Wrong odds</option><option>Wrong line</option><option>Wrong event mapping</option><option selected>Abnormal betting</option><option value="other">Other</option>
+          </select></label>
+          <label class="f full"><span>Description</span><textarea name="description" rows="2" placeholder="Required when the reason is Other"></textarea></label>
+          <dl class="settlement-metrics"><div><dt>Refund</dt><dd data-preview-refund>THB 850.00</dd></div><div><dt>Difference after approval <span class="n">3</span></dt><dd data-preview-delta>THB −500.00</dd></div></dl>
+        </div>
+        <div class="form mt-10"><label class="f full"><span>Basis</span><input class="box full" type="text" name="basis" required placeholder="Explain why the current settlement is wrong"></label></div>
+        <p class="hint" role="status" data-preview-message hidden>Preview only. No settlement or wallet changes were made.</p>
+      </div>
+      <div class="mf"><a class="btn" href="#s1">Cancel</a><button class="btn pri" type="submit">Submit rollback <span class="n">4</span></button></div>
+    </form>
+  </div></div>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>評定沒有錯、但注單本身應作廢時（例如錯誤賠率），選擇 Void，整張注單改為作廢；送出即回滾，與範例 1 同樣須另一人覆核。紀錄見畫面 6（R07-15、R07-17、R07-19）。</span></li>
+  <li><span class="n">2</span><span>原因與畫面 9 相同，只可選固定清單，選其他必填說明；原因對經銷商可見（R07-17）。</span></li>
+  <li><span class="n">3</span><span>覆核通過後重新結算為退還風險金額 850.00，已派彩 1,350.00，向錢包扣回差額 500.00；駁回後以原評定重新結算，差額 0（R07-15、R07-19、R07-21）。</span></li>
+  <li><span class="n">4</span><span>選定原因並填寫依據後才能送出（R04-19、R07-17、R07-19）。</span></li>
+</ol>
+
+<h2 id="s11">畫面 11：覆核單張注單的回滾</h2>
+<div lang="en" class="frame">
+  <div class="backdrop"><div class="modal" data-settlement-example="review">
+    <div class="mh"><span>Review bet rollback</span><a href="#s1" aria-label="Close">×</a></div>
+    <form data-bet-review-form>
+      <div class="mb"><div data-preview-scope><b>BT-10473 · Single</b></div>
+        <dl class="settlement-metrics mt-10"><div><dt>Submitted by <span class="n">1</span></dt><dd>ops.lee</dd></div><div><dt>Submitted</dt><dd><time datetime="2026-11-30T14:40Z" title="2026-11-30 14:40">14:40</time></dd></div><div><dt>Already paid</dt><dd>IDR 436,000</dd></div><div><dt>Difference after approval <span class="n">2</span></dt><dd>IDR −436,000</dd></div></dl>
+        <table class="grid result-bordered settlement-grid">
+          <thead><tr><th scope="col">Selection</th><th scope="col">Current</th><th scope="col">Requested <span class="n">3</span></th><th scope="col">Basis</th></tr></thead>
+          <tbody><tr><td><b>Over 0.5</b><div class="l2">1H Over/Under · M-270203</div></td><td><span class="grade-token">Win</span></td><td><span class="grade-token">Lose</span></td><td>Official report: the 31' goal was disallowed; 1H ended 0–0.</td></tr></tbody>
+        </table>
+        <p class="hint" role="status" data-preview-message hidden>Preview only. No settlement or wallet changes were made.</p>
+      </div>
+      <div class="mf"><a class="btn" href="#s1">Cancel</a><button class="btn" type="button" data-review-decision="reject">Reject</button><button class="btn pri" type="button" data-review-decision="approve">Approve <span class="n">4</span></button></div>
+    </form>
+  </div></div>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>從注單提出的回滾（畫面 10）在注單清單覆核；由盤口線回滾的注單在單場或冠軍盤結算明細覆核，此處只顯示原因（R04-19、R07-19）。</span></li>
+  <li><span class="n">2</span><span>原本為贏，印尼盤 −1.18 投注 200,000、風險金額 236,000，已派彩 436,000；改為輸後新派彩 0，核准後向錢包扣回 436,000（R07-05、R07-19、R07-21）。</span></li>
+  <li><span class="n">3</span><span>列出提出的更正：更正後的評定，或作廢與其原因（畫面 10 範例 2），以及提出人填寫的依據（R07-17、R07-19）。</span></li>
+  <li><span class="n">4</span><span>由提出人以外的人核准或駁回；提出人開啟時只能查看，Approve 與 Reject 不可按。Approve 後依更正重新結算，只入帳或扣回差額；Reject 後以原評定重新結算，差額 0，注單回到已結算。兩者都記錄覆核人與時間，列入結算紀錄（畫面 6，R04-19、R07-19、R07-24）。</span></li>
+</ol>
 </div>
 </body>
 </html>

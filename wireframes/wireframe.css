@@ -60,9 +60,14 @@ select.box { appearance: none; padding-right: 24px; border-radius: 0; }
 :is(.f, .odds-chart-tools label):has(> select.box)::after {
   position: absolute; right: 9px; bottom: 0; height: 28px; display: grid; align-items: center; pointer-events: none;
 }
-.btn { display: inline-block; border: 1px solid var(--mark); padding: 2px 10px; background: var(--paper);
-       font-size: 13px; white-space: nowrap; }
+/* 連結、原生按鈕與靜態按鈕採用相同的字體與盒模型。 */
+.btn { appearance: none; display: inline-block; margin: 0; border: 1px solid var(--mark); border-radius: 0;
+       padding: 2px 10px; background: var(--paper); color: var(--ink); font-family: inherit;
+       font-size: 13px; font-style: normal; font-weight: 400; line-height: 1.5;
+       text-align: center; text-decoration: none; vertical-align: middle; white-space: nowrap; }
 .btn.pri { background: var(--mark); color: #fff; }
+:is(a[href], button:enabled).btn { cursor: pointer; }
+.btn:disabled { background: var(--fill); color: var(--off); border-color: var(--line); }
 
 table.grid { width: 100%; border-collapse: collapse; font-size: 13px; }
 table.grid th { text-align: left; background: var(--fill-2); border-bottom: 1px solid var(--line);
@@ -156,10 +161,6 @@ table.grid tr.sel td { background: var(--fill-2); }
 /* 標籤 */
 .pill { border: 1px solid var(--line); border-radius: 12px; padding: 1px 10px; font-size: 12px; background: var(--paper); white-space: nowrap; }
 .pill.on { background: var(--mark); color: #fff; border-color: var(--mark); }
-
-/* 連結形式的按鈕 */
-a.btn { color: var(--ink); text-decoration: none; }
-a.btn.pri { color: #fff; }
 
 /* 共用版面：賽事側邊選單草稿（只用於 layout.html） */
 .sidebar-draft { grid-template-columns: 200px minmax(0, 1fr); min-height: 560px; }
@@ -283,7 +284,6 @@ a.odds-quote:hover { background: var(--fill); border-color: var(--mark); }
 .odds-workspace table.odds-matrix[data-outright-board] > tbody > tr > td { vertical-align: top; }
 [data-outright-board] .odds-outcome-grid .pb .l2 { margin: 4px 0; }
 
-
 /* 冠軍盤歷史：每筆變更並排投注項，來源證據從同一列展開。 */
 .odds-workspace table.odds-matrix[data-outright-history] { min-width: 760px; table-layout: fixed; }
 [data-outright-history] col:first-child { width: 104px; }
@@ -331,6 +331,7 @@ table.sched tr.grp td { background: var(--fill); font-weight: 600; letter-spacin
 table.sched .ids { color: var(--muted); font-size: 12px; text-align: right; }
 .bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
 .bar > div { display: flex; gap: 8px; align-items: center; }
+.bar > .filters { align-items: flex-end; } /* 篩選列放在 .bar 內時，按鈕與輸入框底部對齊 */
 
 /* 賽事明細：來源時間差與屬性變更紀錄 */
 .source-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
@@ -689,3 +690,71 @@ table.acc-tree tr.acc-market td { background: var(--fill); }
 table.acc-tree tr.acc-market td:first-child { padding-left: 24px; }
 table.acc-tree tr.acc-bet td:first-child { padding-left: 44px; }
 table.acc-tree td:last-child { white-space: nowrap; }
+
+/* 第六階段：結算共用的進度、盤口線與注單列尾選單。 */
+.settlement-workspace .page-head { gap: 12px; flex-wrap: wrap; }
+.settlement-workspace .panel, .settlement-workspace .fixture-scroll { margin-bottom: 12px; }
+.settlement-workspace .panel .fixture-scroll { margin-bottom: 0; }
+.settlement-context { margin-bottom: 10px; }
+.settlement-context time { font-size: 12px; }
+.settlement-filters .f { min-width: 105px; }
+.settlement-filters :is(input, select).box { font: inherit; font-size: 13px; color: var(--ink); }
+.settlement-grid th, .settlement-grid td { font-variant-numeric: tabular-nums; }
+table.settlement-grid td { padding: 8px; }
+table.settlement-grid tr.result-band th { background: var(--fill); padding: 6px 8px; font-size: 12px; letter-spacing: .03em; }
+.settlement-market-lines .result-band th b { font-size: 13px; }
+.settlement-market-lines .result-band th .l2 { margin-inline-start: 8px; }
+table.settlement-market-lines .result-band td { padding: 3px 8px; vertical-align: middle; }
+table.settlement-market-lines [data-market-line] { padding-inline-start: 20px; white-space: nowrap; }
+.settlement-line-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+.settlement-market-lines [data-market-collapsed] > [data-settlement-row] { display: none; }
+.settlement-market-toggle { display: inline-flex; align-items: baseline; border: 0; padding: 0; background: none;
+  color: inherit; font: inherit; cursor: pointer; }
+.settlement-market-toggle::before { content: "▾" / ""; width: 12px; margin-inline-end: 4px; color: var(--muted); }
+.settlement-market-toggle[aria-expanded="false"]::before { content: "▸" / ""; }
+.settlement-grid time { white-space: nowrap; }
+/* 單場結算清單的問題標籤：在欄寬內換行 */
+td.settlement-issues { min-width: 120px; max-width: 160px; }
+td.settlement-issues .chip { margin: 0 4px 4px 0; white-space: nowrap; }
+/* 篩選區塊左側的類別名稱 */
+.bucket > .bucket-label { align-self: center; margin-right: 4px; font-weight: 600; }
+.bucket > label { display: inline-flex; align-items: center; gap: 4px; margin-right: 8px; font-size: 13px; }
+/* 多組篩選區塊並排，以左框線分隔 */
+.bucket-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px 0; margin-bottom: 10px; }
+.bucket-row > .bucket { margin-bottom: 0; }
+.bucket-row > .bucket + .bucket { border-left: 1px solid var(--line); padding-left: 12px; margin-left: 12px; }
+.settlement-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(134px, 1fr)); gap: 8px; margin: 0 0 12px; }
+.settlement-metrics > div { min-width: 0; border: 1px solid var(--line-soft); padding: 8px 10px; background: var(--fill); }
+.settlement-metrics dt { color: var(--muted); font-size: 12px; }
+.settlement-metrics dd { margin: 2px 0 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.settlement-empty { padding: 12px; border: 1px dashed var(--line); color: var(--muted); }
+.settlement-workspace [hidden], :is([data-settlement-preview], [data-bet-grade-form]) [hidden] { display: none; }
+.settlement-menu-button { min-width: 34px; cursor: pointer; }
+.settlement-menu { position: fixed; inset: auto; margin: 0; padding: 4px; width: min(218px, calc(100vw - 16px)); border: 1px solid var(--line); background: var(--paper); color: var(--ink); box-shadow: 0 4px 16px rgb(0 0 0 / 15%); }
+.settlement-menu button { display: block; border: 0; padding: 7px 10px; background: transparent; color: inherit; width: 100%; text-align: left; font: inherit; cursor: pointer; }
+.settlement-menu button:not(:disabled):is(:hover, :focus-visible) { background: var(--fill); }
+.settlement-menu button:disabled { color: var(--muted); cursor: not-allowed; }
+.settlement-menu p { margin: 2px 4px 0; border-top: 1px solid var(--line-soft); padding: 6px; }
+.settlement-dialog { width: min(640px, calc(100vw - 24px)); max-height: calc(100vh - 36px); padding: 0; border: 0; background: transparent; color: var(--ink); }
+.settlement-dialog::backdrop { background: rgb(0 0 0 / 40%); }
+.settlement-dialog .modal { width: 100%; }
+:is([data-settlement-preview], [data-bet-grade-form], [data-bet-review-form]) .f > span { color: var(--muted); font-size: 12px; margin-bottom: 2px; }
+:is([data-settlement-preview], [data-bet-grade-form], [data-bet-review-form]) textarea { padding: 6px 8px; border: 1px solid var(--line); resize: vertical; font: inherit; }
+:is([data-settlement-preview], [data-bet-grade-form], [data-bet-review-form]) .form { margin-bottom: 10px; }
+:is([data-settlement-preview], [data-bet-grade-form], [data-bet-review-form]) [data-preview-message] { padding: 7px 9px; background: var(--fill); }
+
+/* 單場結算明細：行內投注項評定、待處理事項與人工結算編輯列 */
+.grade-pane { display: flex; flex-wrap: wrap; gap: 4px; }
+/* 單場結算明細的投注項欄收窄，例如波膽換行排列，讓其他欄位有空間 */
+.settlement-market-lines .grade-pane { max-width: 230px; }
+.settlement-market-lines .settlement-line-actions { flex-wrap: nowrap; }
+/* 玩法列的評定依據：依據下方以小字列出盤口線數，多個依據並排 */
+.grading-basis { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.grading-basis .l2 { display: block; }
+.grade-token { display: inline-flex; gap: 4px; border: 1px solid var(--line); padding: 0 6px; font-size: 12px; white-space: nowrap; background: var(--paper); }
+.grade-token b { font-weight: 600; }
+.grade-token.waiting { border-style: dashed; color: var(--muted); }
+.grade-editor { border: 1px solid var(--line); background: var(--fill); padding: 10px 12px; }
+.grade-editor table.grid { width: auto; margin-bottom: 8px; background: var(--paper); }
+.grade-editor .form { margin-bottom: 8px; }
+table.grid tr.editor-row > td { padding: 8px; background: var(--fill); }

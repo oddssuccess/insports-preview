@@ -22,16 +22,16 @@
         <span>畫面</span>
         <a href="#s1">1 滾球賠率</a>
         <a href="#s2">2 賽前賠率</a>
-        <a href="#s3">3 沒有符合條件的統一賠率</a>
+        <a href="#s3">3 沒有符合條件的賠率</a>
         <a href="#s4">4 選擇競賽</a>
       </nav>
       <table class="doc-t">
-        <tr><th>服務的工作</th><td>依運動與競賽查看滾球與賽前場次，比較同場各主要玩法的統一報價。</td></tr>
+        <tr><th>服務的工作</th><td>依運動與競賽查看滾球與賽前場次，比較同場各主要玩法在所選經銷商的報價。</td></tr>
         <tr><th>不在本頁</th><td><ul class="tight">
           <li>單一盤口線的價格走勢與產價過程：<a href="match-odds-history.html">單場賠率歷史</a>。</li>
           <li>單場所有玩法的報價：<a href="match-odds.html">單場賠率明細</a>。</li>
           <li>各來源自己的賠率清單：<a href="../provider/matches/odds.html">Provider › Matches › Odds</a>。</li>
-          <li>經銷商提供哪些賠率格式、玩家看到的價格：10 的 R10-01、05 的 R05-20。</li>
+          <li>價格等級 B 到 J 的價格：05 的 R05-20 第 8 步、10 的 R10-12。</li>
           <li>玩法設定模板的內容與指定：12 玩法設定。</li>
         </ul></td></tr>
       </table>
@@ -57,30 +57,36 @@
           </tr>
           <tr>
             <td>2</td>
+            <td>切換經銷商，查看該經銷商的 A 級價格；或切換到所有經銷商共用的無水基礎賠率。</td>
+            <td>R05-03、R05-13、R05-20、R10-08、R10-09、R10-11</td>
+            <td><a href="#s1">畫面 1</a></td>
+          </tr>
+          <tr>
+            <td>3</td>
             <td>切換賠率格式：歐洲盤、馬來盤、香港盤、印尼盤。</td>
             <td>R05-01、R05-02、R05-18、R10-01</td>
             <td><a href="#s1">畫面 1</a></td>
           </tr>
           <tr>
-            <td>3</td>
+            <td>4</td>
             <td>依運動列出主要玩法的各條盤口線，查看滾球比分、時段與套用的玩法設定模板。</td>
             <td>R01-17、R01-25、R04-12～14、R05-07、R05-13、R12-05、HDP-02</td>
             <td><a href="#s1">畫面 1</a></td>
           </tr>
           <tr>
-            <td>4</td>
+            <td>5</td>
             <td>查看賽前場次的開賽時間與報價，由盤口線進入價格歷史。</td>
             <td>R04-12、R05-13、R09-04</td>
             <td><a href="#s2">畫面 2</a></td>
           </tr>
           <tr>
-            <td>5</td>
-            <td>顯示查無統一報價的狀態。</td>
+            <td>6</td>
+            <td>顯示查無報價的狀態。</td>
             <td>R04-04、R05-06～07</td>
             <td><a href="#s3">畫面 3</a></td>
           </tr>
           <tr>
-            <td>6</td>
+            <td>7</td>
             <td>標示價格上升或下降的投注項</td>
             <td>—</td>
             <td><a href="#s1">畫面 1</a></td>
@@ -101,10 +107,19 @@
           <div class="page-head">
             <div>
               <h3>Odds</h3>
-              <div class="sub">Canonical match odds <span class="n">1</span></div>
+              <div class="sub">Match odds by distributor</div>
             </div>
           </div>
-          <div class="filters odds-toolbar">
+          <div class="filters">
+            <div class="f">
+              <label>Distributor <span class="n">1</span></label>
+              <select class="box" aria-label="Distributor">
+                <option>AS</option>
+                <option>BV</option>
+                <option>KL</option>
+                <option>Base (no margin)</option>
+              </select>
+            </div>
             <div class="f">
               <label>Sport</label>
               <span class="box caret">Soccer</span>
@@ -288,14 +303,14 @@
                   <td colspan="3" data-odds-unused></td>
                   <td colspan="3" data-odds-unused></td>
                 </tr>
-                <tr data-empty-row hidden><td colspan="14"><div class="commentary-empty">No canonical odds for these filters.</div></td></tr>
+                <tr data-empty-row hidden><td colspan="14"><div class="commentary-empty">No odds for these filters.</div></td></tr>
               </tbody>
             </table>
           </div>
         </main>
       </div>
       <ol class="notes">
-        <li><span class="n">1</span><span>清單顯示各場已發布的統一賠率（R05-03、R05-20）。</span></li>
+        <li><span class="n">1</span><span>Distributor 選擇要看哪個經銷商的價格。每個經銷商各自從基礎賠率起算：依自己適用的模板加水、校正、取報價階，再加 InSports 操盤手的偏移、跳水與經銷商的偏移，得到 A 級價格；因此同一條盤口線在各經銷商的價格可能不同，開出的盤口線也可能不同，例如盤口線數量不同，或經銷商關閉了某場賽事或玩法。本例是經銷商 AS 的 A 級價格。選 Base 顯示所有經銷商共用的無水基礎賠率（R05-03、R05-13、R05-20、R10-08、R10-09、R10-11）。</span></li>
         <li><span class="n">2</span><span>System sorting 依<a href="../catalog/tournaments.html">競賽目錄</a>的排序號排列競賽，同一競賽內依開賽時間排列（R01-28）。</span></li>
         <li><span class="n">3</span><span>Live 與 Prematch 依比賽進度分列場數，同場有多條盤口線仍只算一場。本例有三場滾球；點 Prematch 切換到賽前場次，見<a href="#s2">畫面 2</a>（R04-04、R04-12）。</span></li>
         <li><span class="n">4</span><span>點競賽名稱可收合該競賽，Collapse matches 可一次收合所有競賽。本例 AFC Champions League Elite 已收合，因此顯示 2 / 3 shown - 0 hidden（R01-28、R04-04）。</span></li>
@@ -303,7 +318,7 @@
         <li><span class="n">6</span><span>Time 欄的寫法同<a href="schedule.html">賽程</a>頁：上行是統一比分，下行是目前時段與比賽時間，例如 1H 6' 是上半場第 6 分鐘（R04-12～14）。</span></li>
         <li><span class="n">7</span><span>Match 欄的寫法同<a href="schedule.html">賽程</a>頁：上方是主隊、下方是客隊，右側是參賽方的統一識別；下方是賽事的統一識別與開賽時間，再下一行是本場套用的玩法設定模板（R01-25、R04-04～06、R12-05）。點隊名可看單場盤口。</span></li>
         <li><span class="n">8</span><span>足球列出讓分、大小、上半場讓分與上半場大小。讓分線以主隊為準，H、A 分別是主、客隊價格；Goal 是進球數，O、U 分別是大、小的價格。各玩法獨立排列盤口線，同一列的不同玩法彼此無關。滾球的進球讓分只計下注之後的進球，因此 Ahrobiznes Volochysk 落後 0：1 時，讓分線仍以接下來的進球計（R01-17、R01-25、R05-13、HDP-02）。</span></li>
-        <li><span class="n">9</span><span>↑、↓ 表示該價格與同一投注項的上一筆統一報價相比上升或下降，以歐洲盤比較，換算其他格式時箭頭不變；例如 Ahrobiznes Volochysk 讓 −1.00 的主隊價上升到 2.05，大小 3.50 的小分下降到 1.88。價格沒有變動的不標示。</span></li>
+        <li><span class="n">9</span><span>↑、↓ 表示該價格與同一經銷商、同一投注項的上一筆報價相比上升或下降，以歐洲盤比較，換算其他格式時箭頭不變；例如 Ahrobiznes Volochysk 讓 −1.00 的主隊價上升到 2.05，大小 3.50 的小分下降到 1.88。價格沒有變動的不標示。</span></li>
         <li><span class="n">10</span><span>「X / Y shown - Z hidden」：X 是目前已展開的 Match 數量；Y 是依搜尋條件取得的 Match 總數；Z 是因 Tournament 選擇而被隱藏的 Match 數量。Tournament 選擇只是畫面層級的過濾條件，不影響底層的搜尋結果。Tournaments 開啟競賽選擇，見<a href="#s4">畫面 4</a>。</span></li>
       </ol>
 
@@ -317,10 +332,19 @@
           <div class="page-head">
             <div>
               <h3>Odds</h3>
-              <div class="sub">Canonical match odds</div>
+              <div class="sub">Match odds by distributor</div>
             </div>
           </div>
-          <div class="filters odds-toolbar">
+          <div class="filters">
+            <div class="f">
+              <label>Distributor</label>
+              <select class="box" aria-label="Distributor">
+                <option>AS</option>
+                <option>BV</option>
+                <option>KL</option>
+                <option>Base (no margin)</option>
+              </select>
+            </div>
             <div class="f">
               <label>Sport</label>
               <span class="box caret">Basketball</span>
@@ -520,7 +544,7 @@
                   <td colspan="3" data-odds-unused></td>
                   <td colspan="3" data-odds-unused></td>
                 </tr>
-                <tr data-empty-row hidden><td colspan="18"><div class="commentary-empty">No canonical odds for these filters.</div></td></tr>
+                <tr data-empty-row hidden><td colspan="18"><div class="commentary-empty">No odds for these filters.</div></td></tr>
               </tbody>
             </table>
           </div>
@@ -541,10 +565,19 @@
           <div class="page-head">
             <div>
               <h3>Odds</h3>
-              <div class="sub">Canonical match odds</div>
+              <div class="sub">Match odds by distributor</div>
             </div>
           </div>
-          <div class="filters odds-toolbar">
+          <div class="filters">
+            <div class="f">
+              <label>Distributor</label>
+              <select class="box" aria-label="Distributor">
+                <option>AS</option>
+                <option>BV</option>
+                <option>KL</option>
+                <option>Base (no margin)</option>
+              </select>
+            </div>
             <div class="f">
               <label>Sport</label>
               <span class="box caret">Tennis</span>
@@ -686,7 +719,7 @@
                   <td class="odds-number" data-decimal="1.85">1.85</td>
                   <td class="odds-number" data-decimal="1.90">1.90</td>
                 </tr>
-                <tr data-empty-row hidden><td colspan="16"><div class="commentary-empty">No canonical odds for these filters.</div></td></tr>
+                <tr data-empty-row hidden><td colspan="16"><div class="commentary-empty">No odds for these filters.</div></td></tr>
               </tbody>
             </table>
           </div>
@@ -708,10 +741,19 @@
           <div class="page-head">
             <div>
               <h3>Odds</h3>
-              <div class="sub">Canonical match odds</div>
+              <div class="sub">Match odds by distributor</div>
             </div>
           </div>
-          <div class="filters odds-toolbar">
+          <div class="filters">
+            <div class="f">
+              <label>Distributor</label>
+              <select class="box" aria-label="Distributor">
+                <option>AS</option>
+                <option>BV</option>
+                <option>KL</option>
+                <option>Base (no margin)</option>
+              </select>
+            </div>
             <div class="f">
               <label>Sport</label>
               <span class="box caret">Soccer</span>
@@ -881,7 +923,7 @@
                   <td colspan="3" data-odds-unused></td>
                   <td colspan="3" data-odds-unused></td>
                 </tr>
-                <tr data-empty-row hidden><td colspan="14"><div class="commentary-empty">No canonical odds for these filters.</div></td></tr>
+                <tr data-empty-row hidden><td colspan="14"><div class="commentary-empty">No odds for these filters.</div></td></tr>
               </tbody>
             </table>
           </div>
@@ -893,7 +935,7 @@
         <li><span class="n">3</span><span>點盤口線可查看這條線的價格歷史，例如 Pohang Steelers 的 −0.25（R05-13、R09-04）。</span></li>
       </ol>
 
-      <h2 id="s3">畫面 3：沒有符合條件的統一賠率</h2>
+      <h2 id="s3">畫面 3：沒有符合條件的賠率</h2>
       <div lang="en" class="frame">
         <header class="top">
           <nav aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../layout.html" title="Main menu">Matches</a> <span aria-hidden="true">›</span> Odds</nav>
@@ -903,10 +945,19 @@
           <div class="page-head">
             <div>
               <h3>Odds</h3>
-              <div class="sub">Canonical match odds</div>
+              <div class="sub">Match odds by distributor</div>
             </div>
           </div>
-          <div class="filters odds-toolbar">
+          <div class="filters">
+            <div class="f">
+              <label>Distributor</label>
+              <select class="box" aria-label="Distributor">
+                <option>AS</option>
+                <option>BV</option>
+                <option>KL</option>
+                <option>Base (no margin)</option>
+              </select>
+            </div>
             <div class="f">
               <label>Sport</label>
               <span class="box caret">Soccer</span>
@@ -970,7 +1021,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr data-empty-row><td colspan="14"><div class="commentary-empty">No canonical odds for these filters. <span class="n">2</span></div></td></tr>
+                <tr data-empty-row><td colspan="14"><div class="commentary-empty">No odds for these filters. <span class="n">2</span></div></td></tr>
               </tbody>
             </table>
           </div>

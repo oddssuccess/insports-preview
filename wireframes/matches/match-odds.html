@@ -20,16 +20,16 @@
       <nav class="jump" aria-label="本頁段落">
         <a href="#features">功能清單</a>
         <span>畫面</span>
-        <a href="#s1">1 單場統一盤口</a>
+        <a href="#s1">1 單場盤口</a>
         <a href="#s4">2 僅有部分玩法的場次</a>
         <a href="#s5">3 籃球盤口</a>
         <a href="#s6">4 網球盤口</a>
       </nav>
       <table class="doc-t">
-        <tr><th>服務的工作</th><td>依計分項目、時段與玩法查看單場統一報價。</td></tr>
+        <tr><th>服務的工作</th><td>依計分項目、時段與玩法查看單場在所選經銷商的報價。</td></tr>
         <tr><th>不在本頁</th><td><ul class="tight">
           <li>多場並列的主要玩法：<a href="odds.html">單場賠率清單</a>。</li>
-          <li>經銷商提供哪些賠率格式、玩家看到的價格：10 的 R10-01、05 的 R05-20。</li>
+          <li>價格等級 B 到 J 的價格：05 的 R05-20 第 8 步、10 的 R10-12。</li>
           <li>玩法設定模板的內容與指定：12 玩法設定。</li>
         </ul></td></tr>
       </table>
@@ -67,18 +67,24 @@
           </tr>
           <tr>
             <td>4</td>
+            <td>切換經銷商，查看該經銷商的 A 級價格；或切換到所有經銷商共用的無水基礎賠率。</td>
+            <td>R05-03、R05-13、R05-20、R10-08、R10-09、R10-11</td>
+            <td><a href="#s1">畫面 1</a></td>
+          </tr>
+          <tr>
+            <td>5</td>
             <td>切換賠率格式：玩法支援所選格式時換算顯示，不支援時維持該玩法的預設格式。</td>
             <td>R05-01、R05-02、R05-18、R10-01</td>
             <td><a href="#s1">畫面 1</a></td>
           </tr>
           <tr>
-            <td>5</td>
+            <td>6</td>
             <td>查看只有部分玩法的場次。</td>
-            <td>R01-17、R05-06～07、R12-09～10</td>
+            <td>R01-17、R05-06～07、R10-08、R12-09～10</td>
             <td><a href="#s4">畫面 2</a></td>
           </tr>
           <tr>
-            <td>6</td>
+            <td>7</td>
             <td>標示價格上升或下降的投注項</td>
             <td>—</td>
             <td><a href="#s1">畫面 1</a></td>
@@ -86,7 +92,7 @@
         </tbody>
       </table>
 
-      <h2 id="s1">畫面 1：單場統一盤口</h2>
+      <h2 id="s1">畫面 1：單場盤口</h2>
       <div lang="en" class="frame">
         <header class="top">
           <nav aria-label="Breadcrumb"><a href="../index.html">Home</a> <span aria-hidden="true">›</span> <a href="../layout.html" title="Main menu">Matches</a> <span aria-hidden="true">›</span> Odds <span aria-hidden="true">›</span> Odds Detail</nav>
@@ -97,7 +103,7 @@
             <div>
               <a href="odds.html">‹ Back to Odds</a>
               <h3>Odds Detail</h3>
-              <div class="sub">Every canonical market offered for this match</div>
+              <div class="sub">Every market offered to the selected distributor</div>
             </div>
             <nav class="source-heading" aria-label="Match views">
               <span class="n">1</span>
@@ -106,6 +112,7 @@
               <a class="btn" href="match-result.html">Result</a>
               <span class="btn pri" aria-current="page">Odds</span>
               <a class="btn" href="match-odds-history.html#s1">Odds History</a>
+              <a class="btn" href="match-settlement.html#s1">Settlement</a>
             </nav>
           </div>
           <div class="match-context match-summary">
@@ -120,7 +127,7 @@
               <div class="l2">Template 16</div>
             </div>
           </div>
-          <div class="filters odds-toolbar" data-match-market-toolbar>
+          <div class="filters" data-match-market-toolbar>
             <div class="f">
               <label>
                 Score unit
@@ -140,7 +147,16 @@
               </div>
             </div>
             <div class="f">
-              <label>Odds format <span class="n">4</span></label>
+              <label>Distributor <span class="n">4</span></label>
+              <select class="box" aria-label="Distributor">
+                <option>AS</option>
+                <option>BV</option>
+                <option>KL</option>
+                <option>Base (no margin)</option>
+              </select>
+            </div>
+            <div class="f">
+              <label>Odds format <span class="n">5</span></label>
               <select class="box" data-format aria-label="Odds format">
                 <option>Decimal</option>
                 <option>Malay</option>
@@ -148,7 +164,7 @@
                 <option>Indonesian</option>
               </select>
             </div>
-            <button type="button" class="btn" data-refresh-markets>Refresh</button> <span class="n">5</span>
+            <button type="button" class="btn" data-refresh-markets>Refresh</button> <span class="n">6</span>
           </div>
           <section data-market-scope="Goal" data-period-name="Regular Time">
             <div class="bar">
@@ -157,7 +173,7 @@
             </div>
             <div class="odds-market-grid">
               <section class="panel">
-                <div class="ph">Handicap <span class="n">6</span></div>
+                <div class="ph">Handicap <span class="n">7</span></div>
                 <div class="pb">
                   <table class="grid odds-matrix">
                     <thead>
@@ -170,7 +186,7 @@
                     <tbody>
                       <tr>
                         <td>−0.75</td>
-                        <td data-price-movement="up"><b data-decimal="2.72">2.72</b> <span aria-label="Price increased">↑</span> <span class="n">10</span></td>
+                        <td data-price-movement="up"><b data-decimal="2.72">2.72</b> <span aria-label="Price increased">↑</span> <span class="n">11</span></td>
                         <td data-price-movement="down"><b data-decimal="1.51">1.51</b> <span aria-label="Price decreased">↓</span></td>
                       </tr>
                       <tr>
@@ -198,7 +214,7 @@
                 </div>
               </section>
               <section class="panel">
-                <div class="ph">Over/Under <span class="n">7</span></div>
+                <div class="ph">Over/Under <span class="n">8</span></div>
                 <div class="pb">
                   <table class="grid odds-matrix">
                     <thead>
@@ -239,7 +255,7 @@
                 </div>
               </section>
               <section class="panel">
-                <div class="ph">1X2 <span class="n">8</span></div>
+                <div class="ph">1X2 <span class="n">9</span></div>
                 <div class="pb">
                   <table class="grid odds-matrix">
                     <thead>
@@ -260,7 +276,7 @@
                 </div>
               </section>
               <section class="panel">
-                <div class="ph">Odd/Even <span class="n">9</span></div>
+                <div class="ph">Odd/Even <span class="n">10</span></div>
                 <div class="pb">
                   <table class="grid odds-matrix">
                     <thead>
@@ -376,31 +392,35 @@
         </li>
         <li>
           <span class="n">4</span>
-          <span>賠率格式可選 Decimal（歐洲盤）、Malay（馬來盤）、Hong Kong（香港盤）與 Indonesian（印尼盤），只改變價格的表示方式。玩法支援所選格式時，價格換算成該格式顯示；不支援時維持該玩法的預設格式，見 1X2（R05-01、R05-02、R05-18、R10-01）。</span>
+          <span>Distributor 選擇要看哪個經銷商的價格。每個經銷商各自從基礎賠率起算：依自己適用的模板加水、校正、取報價階，再加 InSports 操盤手的偏移、跳水與經銷商的偏移，得到 A 級價格；因此同一場在各經銷商的價格可能不同，開出的盤口與盤口線也可能不同，例如盤口線數量不同，或經銷商關閉了某個玩法。本例是經銷商 AS 的 A 級價格。選 Base 顯示所有經銷商共用的無水基礎賠率（R05-03、R05-13、R05-20、R10-08、R10-09、R10-11）。</span>
         </li>
         <li>
           <span class="n">5</span>
-          <span>Refresh 重新讀取本場目前已發布的報價。</span>
+          <span>賠率格式可選 Decimal（歐洲盤）、Malay（馬來盤）、Hong Kong（香港盤）與 Indonesian（印尼盤），只改變價格的表示方式。玩法支援所選格式時，價格換算成該格式顯示；不支援時維持該玩法的預設格式，見 1X2（R05-01、R05-02、R05-18、R10-01）。</span>
         </li>
         <li>
           <span class="n">6</span>
-          <span>讓分線以主隊為準。例如 −0.25 這一列報的是主隊 −0.25、客隊 +0.25 的價格。常規時間的讓分與大小是進球模型的必要錨定玩法；模型以自己的平衡線為中心開出多條線，本例是五條（R01-25、R05-06、R05-13）。</span>
+          <span>Refresh 重新讀取本場目前已發布的報價。</span>
         </li>
         <li>
           <span class="n">7</span>
-          <span>大小線以進球數為準，Over、Under 分別是大、小的價格；同樣以平衡線 2.25 為中心開出五條（R05-13）。</span>
+          <span>讓分線以主隊為準。例如 −0.25 這一列報的是主隊 −0.25、客隊 +0.25 的價格。常規時間的讓分與大小是進球模型的必要錨定玩法；模型以自己的平衡線為中心開出多條線，本例是五條（R01-25、R05-06、R05-13）。</span>
         </li>
         <li>
           <span class="n">8</span>
-          <span>獨贏（三項）有主、和、客三個投注項，預設格式為歐洲盤；所選格式不支援時維持歐洲盤（R05-18）。</span>
+          <span>大小線以進球數為準，Over、Under 分別是大、小的價格；同樣以平衡線 2.25 為中心開出五條（R05-13）。</span>
         </li>
         <li>
           <span class="n">9</span>
-          <span>常規時間的讓分、大小、獨贏與單雙都由進球模型定價；單雙屬衍生玩法，用同一組模型參數算出總進球為單數與雙數的機率（R05-04～05、R05B-03）。</span>
+          <span>獨贏（三項）有主、和、客三個投注項，預設格式為歐洲盤；所選格式不支援時維持歐洲盤（R05-18）。</span>
         </li>
         <li>
           <span class="n">10</span>
-          <span>↑、↓ 表示該價格與同一投注項的上一筆統一報價相比上升或下降，以歐洲盤比較，換算其他格式時箭頭不變；例如 讓分 −0.75 的主隊價上升到 2.72，客隊價下降到 1.51。價格沒有變動的不標示。</span>
+          <span>常規時間的讓分、大小、獨贏與單雙都由進球模型定價；單雙屬衍生玩法，用同一組模型參數算出總進球為單數與雙數的機率（R05-04～05、R05B-03）。</span>
+        </li>
+        <li>
+          <span class="n">11</span>
+          <span>↑、↓ 表示該價格與同一經銷商、同一投注項的上一筆報價相比上升或下降，以歐洲盤比較，換算其他格式時箭頭不變；例如 讓分 −0.75 的主隊價上升到 2.72，客隊價下降到 1.51。價格沒有變動的不標示。</span>
         </li>
       </ol>
 
@@ -415,7 +435,7 @@
             <div>
               <a href="odds.html">‹ Back to Odds</a>
               <h3>Odds Detail</h3>
-              <div class="sub">Every canonical market offered for this match</div>
+              <div class="sub">Every market offered to the selected distributor</div>
             </div>
             <nav class="source-heading" aria-label="Match views">
               <a class="btn" href="match-detail.html">Detail</a>
@@ -423,6 +443,7 @@
               <a class="btn" href="match-result.html">Result</a>
               <span class="btn pri" aria-current="page">Odds</span>
               <a class="btn" href="match-odds-history.html#s1">Odds History</a>
+              <a class="btn" href="match-settlement.html#s1">Settlement</a>
             </nav>
           </div>
           <div class="match-context match-summary">
@@ -437,7 +458,7 @@
               <div class="l2">Template 16</div>
             </div>
           </div>
-          <div class="filters odds-toolbar" data-match-market-toolbar>
+          <div class="filters" data-match-market-toolbar>
             <div class="f">
               <label>
                 Score unit
@@ -454,6 +475,15 @@
                 <button class="btn" type="button" data-period="1st Half" data-under="Goal">1st Half (1)</button>
                 <button class="btn" type="button" data-period="Regular Time" data-under="Corner" hidden>Regular Time (1)</button>
               </div>
+            </div>
+            <div class="f">
+              <label>Distributor</label>
+              <select class="box" aria-label="Distributor">
+                <option>AS</option>
+                <option>BV</option>
+                <option>KL</option>
+                <option>Base (no margin)</option>
+              </select>
             </div>
             <div class="f">
               <label>Odds format</label>
@@ -529,11 +559,11 @@
       <ol class="notes">
         <li>
           <span class="n">1</span>
-          <span>Buriram 本場有兩個不同範圍的統一盤口。選進球可查上半場讓分，選角球可查常規時間大小。計分項目依目錄的順序排列，預設選第一個，本例為進球。按鈕只計入該範圍已發布的玩法（R01-17、R04-11、R05-07）。</span>
+          <span>Buriram 本場在經銷商 AS 有兩個不同範圍的盤口。選進球可查上半場讓分，選角球可查常規時間大小。計分項目依目錄的順序排列，預設選第一個，本例為進球。按鈕只計入該範圍已發布的玩法（R01-17、R04-11、R05-07）。</span>
         </li>
         <li>
           <span class="n">2</span>
-          <span>上半場讓分 0.00 的主、客各報 1.88、2.04。各玩法須分別符合自己的開盤條件，單憑某項已有報價，無法判定本場其他玩法的供價狀態（R05-06～07、R12-09～10）。</span>
+          <span>上半場讓分 0.00 的主、客各報 1.88、2.04。各玩法須分別符合自己的開盤條件，單憑某項已有報價，無法判定本場其他玩法的供價狀態；經銷商關閉的玩法也只在該經銷商不顯示（R05-06～07、R10-08、R12-09～10）。</span>
         </li>
       </ol>
 
@@ -548,7 +578,7 @@
             <div>
               <a href="odds.html">‹ Back to Odds</a>
               <h3>Odds Detail</h3>
-              <div class="sub">Every canonical market offered for this match</div>
+              <div class="sub">Every market offered to the selected distributor</div>
             </div>
             <nav class="source-heading" aria-label="Match views">
               <a class="btn" href="match-detail.html#s1-basketball">Detail</a>
@@ -556,6 +586,7 @@
               <a class="btn" href="match-result.html#s3-basketball">Result</a>
               <span class="btn pri" aria-current="page">Odds</span>
               <a class="btn" href="match-odds-history.html#s1">Odds History</a>
+              <a class="btn" href="match-settlement.html#s1">Settlement</a>
             </nav>
           </div>
           <div class="match-context match-summary">
@@ -571,7 +602,7 @@
               <div class="l2">Template 30</div>
             </div>
           </div>
-          <div class="filters odds-toolbar" data-match-market-toolbar>
+          <div class="filters" data-match-market-toolbar>
             <div class="f">
               <label>Score unit</label>
               <div class="bucket" role="group" aria-label="Score unit">
@@ -584,6 +615,15 @@
                 <button class="btn" type="button" data-period="Whole Match" data-under="Points">Whole Match (3)</button>
                 <button class="btn" type="button" data-period="1st Half" data-under="Points">1st Half (2)</button>
               </div>
+            </div>
+            <div class="f">
+              <label>Distributor</label>
+              <select class="box" aria-label="Distributor">
+                <option>AS</option>
+                <option>BV</option>
+                <option>KL</option>
+                <option>Base (no margin)</option>
+              </select>
             </div>
             <div class="f">
               <label>Odds format</label>
@@ -766,7 +806,7 @@
             <div>
               <a href="odds.html">‹ Back to Odds</a>
               <h3>Odds Detail</h3>
-              <div class="sub">Every canonical market offered for this match</div>
+              <div class="sub">Every market offered to the selected distributor</div>
             </div>
             <nav class="source-heading" aria-label="Match views">
               <a class="btn" href="match-detail.html#s1-tennis">Detail</a>
@@ -774,6 +814,7 @@
               <a class="btn" href="match-result.html#s3-tennis">Result</a>
               <span class="btn pri" aria-current="page">Odds</span>
               <a class="btn" href="match-odds-history.html#s1">Odds History</a>
+              <a class="btn" href="match-settlement.html#s1">Settlement</a>
             </nav>
           </div>
           <div class="match-context match-summary">
@@ -788,7 +829,7 @@
               <div class="l2">Template 22</div>
             </div>
           </div>
-          <div class="filters odds-toolbar" data-match-market-toolbar>
+          <div class="filters" data-match-market-toolbar>
             <div class="f">
               <label>Score unit <span class="n">2</span></label>
               <div class="bucket" role="group" aria-label="Score unit">
@@ -803,6 +844,15 @@
                 <button class="btn" type="button" data-period="Whole Match" data-under="Game">Whole Match (3)</button>
                 <button class="btn" type="button" data-period="Set 1" data-under="Game">Set 1 (3)</button>
               </div>
+            </div>
+            <div class="f">
+              <label>Distributor</label>
+              <select class="box" aria-label="Distributor">
+                <option>AS</option>
+                <option>BV</option>
+                <option>KL</option>
+                <option>Base (no margin)</option>
+              </select>
             </div>
             <div class="f">
               <label>Odds format</label>

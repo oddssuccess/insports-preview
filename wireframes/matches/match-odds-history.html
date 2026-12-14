@@ -16,6 +16,7 @@
         <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/04-event-data-and-mapping.md">04 賽事資料與對應</a>、
         <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/05-odds-and-trading.md">05 賠率與操盤</a>、
         <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/09-risk-control.md">09 風險控管</a>、
+        <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/10-distributor-settings.md">10 經銷商設定</a>、
         <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/11-back-office-and-reports.md">11 後台與報表</a>、
         <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/12-market-settings.md">12 玩法設定</a> · <a href="../index.html">畫面索引</a>
       </p>
@@ -29,10 +30,10 @@
         <a href="#s6">5 單筆變更明細</a>
       </nav>
       <table class="doc-t">
-        <tr><th>服務的工作</th><td>依盤口線查看 InSports 的價格變更、生成依據與異動紀錄。</td></tr>
+        <tr><th>服務的工作</th><td>依盤口線查看基礎賠率與所選經銷商的價格變更、生成依據與異動紀錄。</td></tr>
         <tr><th>不在本頁</th><td><ul class="tight">
           <li>本場目前的各玩法報價：<a href="match-odds.html">單場賠率明細</a>。</li>
-          <li>各經銷商的跳水、經銷商偏移、價格等級及玩家看到的價格：05 的 R05-20、10 經銷商設定。</li>
+          <li>價格等級 B 到 J 的價格：05 的 R05-20 第 8 步、10 的 R10-12。</li>
           <li>玩法設定模板的內容與指定：12 玩法設定。</li>
         </ul></td></tr>
       </table>
@@ -52,8 +53,8 @@
         <tbody>
           <tr>
             <td>1</td>
-            <td>搜尋並切換賽事，依玩法及盤口線查閱價格與狀態的變更紀錄，可切換賠率格式。</td>
-            <td>R03-08、R04-11、R05-11～13、R05-18、R05-20、R09-04</td>
+            <td>搜尋並切換賽事，依經銷商、玩法及盤口線查閱價格與狀態的變更紀錄，可切換賠率格式；也可只看共用的基礎賠率。</td>
+            <td>R03-08、R04-11、R05-03、R05-11～13、R05-17～18、R05-20、R09-04、R10-05、R10-08、R10-11、R12-08</td>
             <td><a href="#s1">畫面 1</a></td>
           </tr>
           <tr>
@@ -76,8 +77,8 @@
           </tr>
           <tr>
             <td>5</td>
-            <td>查閱單筆變更的來源報價、反推依據、Base 與 Canonical、當時設定與觸發紀錄。</td>
-            <td>R03-08、R05-08～11、R09-04、R12-04～05</td>
+            <td>查閱單筆變更的來源報價、反推依據、Base 與所選經銷商的價格、當時設定與觸發紀錄。</td>
+            <td>R03-08、R05-08～11、R09-04、R10-11、R12-04～05、R12-08</td>
             <td><a href="#s6">畫面 5</a></td>
           </tr>
         </tbody>
@@ -93,7 +94,7 @@
           <div class="page-head">
             <div>
               <h3>Match Odds History</h3>
-              <div class="sub">Per-change canonical odds timeline</div>
+              <div class="sub">Per-change odds timeline by distributor</div>
             </div>
             <nav class="source-heading" aria-label="Match views">
               <a class="btn" href="match-detail.html">Detail</a>
@@ -101,9 +102,10 @@
               <a class="btn" href="match-result.html">Result</a>
               <a class="btn" href="match-odds.html#s1">Odds</a>
               <span class="btn pri" aria-current="page">Odds History</span>
+              <a class="btn" href="match-settlement.html#s1">Settlement</a>
             </nav>
           </div>
-          <div class="filters odds-toolbar">
+          <div class="filters">
             <div class="f">
               <label for="s1-match">Match <span class="n">1</span></label>
               <input class="box" id="s1-match" type="search" list="match-options" placeholder="Team / match ID…" />
@@ -111,6 +113,15 @@
             <div class="f">
               <label>Market Type</label>
               <span class="box caret">Handicap</span>
+            </div>
+            <div class="f">
+              <label>Distributor</label>
+              <select class="box" aria-label="Distributor">
+                <option>AS</option>
+                <option>BV</option>
+                <option>KL</option>
+                <option>Base (no margin)</option>
+              </select>
             </div>
             <div class="f">
               <label>Odds format</label>
@@ -192,7 +203,7 @@
                         <th rowspan="2">Margin <span class="n">6</span></th>
                         <th colspan="3" class="odds-market-heading">λ · BiPoisson <span class="n">7</span></th>
                         <th class="odds-market-heading" colspan="2">Base</th>
-                        <th class="odds-market-heading" colspan="2">Canonical <span class="n">8</span></th>
+                        <th class="odds-market-heading" colspan="2">AS · A grade <span class="n">8</span></th>
                         <th rowspan="2">Status <span class="n">9</span></th>
                       </tr>
                       <tr>
@@ -206,9 +217,26 @@
                       </tr>
                     </thead>
                     <tbody>
-                      <tr data-tick="0" data-trader="ops.chen" data-action="Line offset" data-scope="Handicap −0.25 · All distributors">
+                      <tr data-tick="0" data-trader="as.lee" data-action="Distributor line offset" data-scope="Handicap −0.25 · AS only">
                         <td>
-                          <a href="#s6" data-detail="0"><time datetime="2026-11-30T13:24:00Z">2026-11-30 13:24:00</time></a>
+                          <a href="#s6" data-detail="0"><time datetime="2026-11-30T13:26:00Z">2026-11-30 13:26:00</time></a>
+                        </td>
+                        <td>00:02:00</td>
+                        <td><span title="Distributor">Distributor · AS · as.lee</span></td>
+                        <td>0 : 0</td>
+                        <td class="odds-number">0.08</td>
+                        <td>1.20</td>
+                        <td>0.90</td>
+                        <td>0.20</td>
+                        <td class="odds-number">0.99</td>
+                        <td class="odds-number">-0.99</td>
+                        <td class="odds-number">0.92</td>
+                        <td class="odds-number">1.00</td>
+                        <td>Open</td>
+                      </tr>
+                      <tr data-tick="1" data-trader="ops.chen" data-action="Line offset" data-scope="Handicap −0.25 · All distributors">
+                        <td>
+                          <a href="#s6" data-detail="1"><time datetime="2026-11-30T13:24:00Z">2026-11-30 13:24:00</time></a>
                         </td>
                         <td>00:02:02</td>
                         <td><span title="Trader">Trader · ops.chen</span></td>
@@ -223,9 +251,9 @@
                         <td class="odds-number">0.99</td>
                         <td>Open</td>
                       </tr>
-                      <tr data-tick="1">
+                      <tr data-tick="2">
                         <td>
-                          <a href="#s6" data-detail="1" id="price-update"><time datetime="2026-11-30T13:21:58Z">2026-11-30 13:21:58</time></a>
+                          <a href="#s6" data-detail="2" id="price-update"><time datetime="2026-11-30T13:21:58Z">2026-11-30 13:21:58</time></a>
                         </td>
                         <td>00:07:58</td>
                         <td>
@@ -245,9 +273,9 @@
                         <td class="odds-number">0.97</td>
                         <td>Open</td>
                       </tr>
-                      <tr data-tick="2">
+                      <tr data-tick="3">
                         <td>
-                          <a href="#s6" data-detail="2"><time datetime="2026-11-30T13:14:00Z">2026-11-30 13:14:00</time></a>
+                          <a href="#s6" data-detail="3"><time datetime="2026-11-30T13:14:00Z">2026-11-30 13:14:00</time></a>
                         </td>
                         <td>00:05:00</td>
                         <td>
@@ -264,9 +292,9 @@
                         <td class="odds-number">0.96</td>
                         <td>Open</td>
                       </tr>
-                      <tr data-tick="3" data-trader="ops.chen" data-action="Reopen line" data-scope="Handicap −0.25">
+                      <tr data-tick="4" data-trader="ops.chen" data-action="Reopen line" data-scope="Handicap −0.25">
                         <td>
-                          <a href="#s6" data-detail="3"><time datetime="2026-11-30T13:09:00Z">2026-11-30 13:09:00</time></a>
+                          <a href="#s6" data-detail="4"><time datetime="2026-11-30T13:09:00Z">2026-11-30 13:09:00</time></a>
                         </td>
                         <td>00:04:00</td>
                         <td><span title="Trader">Trader · ops.chen</span></td>
@@ -281,9 +309,9 @@
                         <td class="odds-number">0.94</td>
                         <td>Open</td>
                       </tr>
-                      <tr data-tick="4" data-trader="ops.chen" data-action="Close line" data-scope="Handicap −0.25" data-reason="Awaiting confirmed lineups">
+                      <tr data-tick="5" data-trader="ops.chen" data-action="Close line" data-scope="Handicap −0.25" data-reason="Awaiting confirmed lineups">
                         <td>
-                          <a href="#s6" data-detail="4"><time datetime="2026-11-30T13:05:00Z">2026-11-30 13:05:00</time></a>
+                          <a href="#s6" data-detail="5"><time datetime="2026-11-30T13:05:00Z">2026-11-30 13:05:00</time></a>
                         </td>
                         <td>00:04:30</td>
                         <td><span title="Trader">Trader · ops.chen</span></td>
@@ -298,9 +326,9 @@
                         <td class="odds-number">—</td>
                         <td>Closed</td>
                       </tr>
-                      <tr data-tick="5" data-action="Template phase change">
+                      <tr data-tick="6" data-action="Template phase change">
                         <td>
-                          <a href="#s6" data-detail="5"><time datetime="2026-11-30T13:00:30Z">2026-11-30 13:00:30</time></a>
+                          <a href="#s6" data-detail="6"><time datetime="2026-11-30T13:00:30Z">2026-11-30 13:00:30</time></a>
                         </td>
                         <td>—</td>
                         <td><span title="Template phase">Template · Phase 1D</span></td>
@@ -326,11 +354,11 @@
       <ol class="notes">
         <li>
           <span class="n">1</span>
-          <span>Match 輸入隊名或賽事編號，從建議清單切換到其他場次。找到賽事後，頁首右上才顯示 Detail、Commentary、Result、Odds 與 Odds History，切換到該場的其他頁面。Market Type 選擇本場的玩法。Odds format 切換價格的顯示格式，各格式由基準格式換算；兩項玩法的基準格式是馬來盤。Refresh 重新查詢目前所選的盤口線（R05-01、R05-18）。</span>
+          <span>Match 輸入隊名或賽事編號，從建議清單切換到其他場次。找到賽事後，頁首右上才顯示 Detail、Commentary、Result、Odds 與 Odds History，切換到該場的其他頁面。Market Type 選擇本場的玩法。Distributor 選擇要看哪個經銷商的紀錄：每個經銷商各自從基礎賠率起算，依自己適用的模板加水、校正、取報價階，再加 InSports 操盤手的偏移、跳水與經銷商的偏移，因此各經銷商的價格與紀錄不同；選 Base 只列所有經銷商共用的基礎賠率及其變更。Odds format 切換價格的顯示格式，各格式由基準格式換算；兩項玩法的基準格式是馬來盤。Refresh 重新查詢目前所選的盤口線（R05-01、R05-03、R05-18、R05-20、R10-09、R10-11）。</span>
         </li>
         <li>
           <span class="n">2</span>
-          <span>左側列出本場出現過的盤口線及其目前狀態。All 含已關閉的線，例如 −1.00 已關閉，仍可查閱其歷史；Open 只列目前開出的線（R04-04、R04-11、R05-13）。</span>
+          <span>左側列出本場在所選經銷商出現過的盤口線及其目前狀態；經銷商的盤口線數量與開關不同，列出的線也可能不同。All 含已關閉的線，例如 −1.00 已關閉，仍可查閱其歷史；Open 只列目前開出的線（R04-04、R04-11、R05-13、R10-08）。</span>
         </li>
         <li>
           <span class="n">3</span>
@@ -338,7 +366,7 @@
         </li>
         <li>
           <span class="n">4</span>
-          <span>Trigger 顯示觸發變更的來源、模板階段或操盤手。13:00:30 賽事進入模板的 1D 階段，依該階段的設定重新產價；13:21:58 列出 Saba 與 Sbobet；13:24:00 由操盤手 ops.chen 的偏移觸發。可在明細核對當時的設定（R03-08、R05-11、R09-04、R11-02、R12-02～04）。</span>
+          <span>Trigger 顯示觸發變更的來源、模板階段、操盤手或所選經銷商自己的變更。13:00:30 賽事進入模板的 1D 階段，依該階段的設定重新產價；13:21:58 列出 Saba 與 Sbobet；13:24:00 由操盤手 ops.chen 的偏移觸發，作用於所有經銷商；13:26:00 由經銷商 AS 的使用者 as.lee 加上經銷商偏移觸發，只改 AS 的價格，Base 不變。跳水、經銷商的模板與開關的變更也列為經銷商觸發；InSports 人員代辦時記下實際操作的人員。可在明細核對當時的設定（R03-08、R05-11、R05-17、R09-04、R10-05、R10-08、R10-11、R11-02、R12-02～04、R12-08）。</span>
         </li>
         <li>
           <span class="n">5</span>
@@ -346,7 +374,7 @@
         </li>
         <li>
           <span class="n">6</span>
-          <span>Margin 是該筆產價時採用的 InSports 模板水位。讓分屬於兩項玩法，水位以馬來盤兩邊的價差表示，例如 0.08（R05-12、R12-08）。</span>
+          <span>Margin 是該筆產價時，所選經銷商適用的模板水位：經銷商有指定自己的模板時用自己的，否則用 InSports 模板的值。讓分屬於兩項玩法，水位以馬來盤兩邊的價差表示，例如 0.08（R05-12、R12-08）。</span>
         </li>
         <li>
           <span class="n">7</span>
@@ -354,11 +382,11 @@
         </li>
         <li>
           <span class="n">8</span>
-          <span>Base 是無水的基礎賠率（R05-03）。Canonical 是 Base 依 InSports 模板經加水、校正、報價階及操盤手偏移後，交給各經銷商後續步驟的價格（R05-20 第 1～5 步）。日後視需求可增加欄位，呈現各步驟的明細。13:24:00 的主隊偏移 −0.02 使 Canonical 從 0.95／0.97 變為 0.93／0.99（R05-11）。</span>
+          <span>Base 是無水的基礎賠率，所有經銷商共用（R05-03）。AS · A grade 是經銷商 AS 從 Base 起算，經加水、校正、報價階、操盤手偏移、跳水與經銷商偏移後的 A 級價格（R05-20 第 1～7 步）。日後視需求可增加欄位，呈現各步驟的明細。13:24:00 操盤手的主隊偏移 −0.02 使 AS 的價格從 0.95／0.97 變為 0.93／0.99；13:26:00 AS 的主隊偏移 −0.01 再使它變為 0.92／1.00（R05-11、R10-11）。</span>
         </li>
         <li>
           <span class="n">9</span>
-          <span>Status 是該筆紀錄當時的盤口狀態。例如 13:05:00 ops.chen 關閉 −0.25 線，關閉期間 Canonical 顯示「—」，不以前一筆價格填補，13:09:00 重新開盤；範圍與原因在變更明細的 Trigger 查看（R05-11、R09-04）。</span>
+          <span>Status 是該筆紀錄當時的盤口狀態。例如 13:05:00 ops.chen 關閉 −0.25 線，關閉期間 AS 的價格顯示「—」，不以前一筆價格填補，13:09:00 重新開盤；範圍與原因在變更明細的 Trigger 查看（R05-11、R09-04）。</span>
         </li>
       </ol>
 
@@ -372,7 +400,7 @@
           <div class="page-head">
             <div>
               <h3>Match Odds History</h3>
-              <div class="sub">Per-change canonical odds timeline</div>
+              <div class="sub">Per-change odds timeline by distributor</div>
             </div>
             <nav class="source-heading" aria-label="Match views">
               <a class="btn" href="match-detail.html">Detail</a>
@@ -380,9 +408,10 @@
               <a class="btn" href="match-result.html">Result</a>
               <a class="btn" href="match-odds.html#s1">Odds</a>
               <span class="btn pri" aria-current="page">Odds History</span>
+              <a class="btn" href="match-settlement.html#s1">Settlement</a>
             </nav>
           </div>
-          <div class="filters odds-toolbar">
+          <div class="filters">
             <div class="f">
               <label for="s8-match">Match</label>
               <input class="box" id="s8-match" type="search" list="match-options" placeholder="Team / match ID…" />
@@ -390,6 +419,15 @@
             <div class="f">
               <label>Market Type <span class="n">1</span></label>
               <span class="box caret">Correct Score</span>
+            </div>
+            <div class="f">
+              <label>Distributor</label>
+              <select class="box" aria-label="Distributor">
+                <option>AS</option>
+                <option>BV</option>
+                <option>KL</option>
+                <option>Base (no margin)</option>
+              </select>
             </div>
             <div class="f">
               <label>Odds format</label>
@@ -449,7 +487,7 @@
                         <th rowspan="2">Margin <span class="n">3</span></th>
                         <th colspan="3" class="odds-market-heading">λ · BiPoisson</th>
                         <th rowspan="2">Base <span class="n">4</span></th>
-                        <th rowspan="2">Canonical</th>
+                        <th rowspan="2">AS · A grade</th>
                         <th rowspan="2">Status <span class="n">5</span></th>
                       </tr>
                       <tr>
@@ -543,15 +581,15 @@
         </li>
         <li>
           <span class="n">3</span>
-          <span>三項以上的玩法，水位以超出的比例表示，0.12 即 12%（R05-12、R05A-08）。</span>
+          <span>Margin 是經銷商 AS 適用的模板水位。三項以上的玩法，水位以超出的比例表示，0.12 即 12%（R05-12、R05A-08、R12-08）。</span>
         </li>
         <li>
           <span class="n">4</span>
-          <span>Base 是所選投注項的無水價，由比分格的機率換算。13:21:58 的 λ 下 1:1 的機率為 0.1283，Base 為 7.79；Canonical 是加水並取到報價階後的價格。波膽整板一起加水，任一來源更新都會使整板重算，因此每筆紀錄同時改變所有投注項，切換左側投注項即可查看其他比分（R05-03、R05-20、R05B-03）。</span>
+          <span>Base 是所選投注項的無水價，由比分格的機率換算。13:21:58 的 λ 下 1:1 的機率為 0.1283，Base 為 7.79；AS · A grade 是經銷商 AS 加水並取到報價階後的價格，三項以上的玩法不分價格等級。波膽整板一起加水，任一來源更新都會使整板重算，因此每筆紀錄同時改變所有投注項，切換左側投注項即可查看其他比分（R05-03、R05-20、R05B-03）。</span>
         </li>
         <li>
           <span class="n">5</span>
-          <span>Status 是玩法當時的狀態。13:05:00 ops.chen 暫停整個波膽，所有投注項同時暫停，Canonical 顯示「—」，不以前一筆價格填補；13:09:00 恢復報價（R05-11）。</span>
+          <span>Status 是玩法當時的狀態。13:05:00 ops.chen 暫停整個波膽，所有投注項同時暫停，AS 的價格顯示「—」，不以前一筆價格填補；13:09:00 恢復報價（R05-11）。</span>
         </li>
       </ol>
 
@@ -565,7 +603,7 @@
           <div class="page-head">
             <div>
               <h3>Match Odds History</h3>
-              <div class="sub">Per-change canonical odds timeline</div>
+              <div class="sub">Per-change odds timeline by distributor</div>
             </div>
             <nav class="source-heading" aria-label="Match views">
               <a class="btn" href="match-detail.html">Detail</a>
@@ -573,9 +611,10 @@
               <a class="btn" href="match-result.html">Result</a>
               <a class="btn" href="match-odds.html#s1">Odds</a>
               <span class="btn pri" aria-current="page">Odds History</span>
+              <a class="btn" href="match-settlement.html#s1">Settlement</a>
             </nav>
           </div>
-          <div class="filters odds-toolbar">
+          <div class="filters">
             <div class="f">
               <label for="s4-match">Match</label>
               <input class="box" id="s4-match" type="search" list="match-options" placeholder="Team / match ID…" />
@@ -583,6 +622,15 @@
             <div class="f">
               <label>Market Type</label>
               <span class="box caret">Handicap</span>
+            </div>
+            <div class="f">
+              <label>Distributor</label>
+              <select class="box" aria-label="Distributor">
+                <option>AS</option>
+                <option>BV</option>
+                <option>KL</option>
+                <option>Base (no margin)</option>
+              </select>
             </div>
             <div class="f">
               <label>Odds format</label>
@@ -627,7 +675,7 @@
               <div class="ph"><strong>Handicap · 0.00</strong></div>
               <div class="pb">
                 <div class="commentary-empty">No retained changes for this line. <span class="n">2</span></div>
-                <p>Current Canonical · Malay: Home 0.60 / Away −0.68 · Open</p>
+                <p>Current AS · A grade · Malay: Home 0.60 / Away −0.68 · Open</p>
               </div>
             </section>
           </div>
@@ -640,7 +688,7 @@
         </li>
         <li>
           <span class="n">2</span>
-          <span>0.00 線在保存期間內沒有留存變更，畫面列出目前的 Canonical 及狀態，避免誤認為沒有報價。沒有紀錄時不補零價或推定當時的盤口狀態。保存期限另依非功能需求（R09-04）。</span>
+          <span>0.00 線在保存期間內沒有留存變更，畫面列出所選經銷商目前的價格及狀態，避免誤認為沒有報價。沒有紀錄時不補零價或推定當時的盤口狀態。保存期限另依非功能需求（R09-04）。</span>
         </li>
       </ol>
 
@@ -654,10 +702,10 @@
           <div class="page-head">
             <div>
               <h3>Match Odds History</h3>
-              <div class="sub">Per-change canonical odds timeline</div>
+              <div class="sub">Per-change odds timeline by distributor</div>
             </div>
           </div>
-          <div class="filters odds-toolbar">
+          <div class="filters">
             <div class="f">
               <label for="s7-match">Match <span class="n">1</span></label>
               <input class="box" id="s7-match" type="search" list="match-options" placeholder="Team / match ID…" />
@@ -669,7 +717,7 @@
       <ol class="notes">
         <li>
           <span class="n">1</span>
-          <span>從選單開啟時尚未選擇賽事，頁面只提供 Match 搜尋，並提示先輸入隊名或賽事編號。選定賽事後才帶出賽事摘要、Market Type、Odds format、盤口線清單，以及頁首右上的 Detail、Commentary、Result、Odds 與 Odds History。</span>
+          <span>從選單開啟時尚未選擇賽事，頁面只提供 Match 搜尋，並提示先輸入隊名或賽事編號。選定賽事後才帶出賽事摘要、Market Type、Distributor、Odds format、盤口線清單，以及頁首右上的 Detail、Commentary、Result、Odds 與 Odds History。</span>
         </li>
       </ol>
 
@@ -743,15 +791,15 @@
         </li>
         <li>
           <span class="n">3</span>
-          <span>Generation 的 Base consensus 並列各來源原價與去水後的加權共識。13:21:58 的讓分與大小採用 Saba 一份、Sbobet 兩份權重，再以共同目標反推 Fused 參數。另列依單一來源報價試算的參數供比對。展開後可查反推目標，以及該筆的 Base 與 Canonical（R05-09～10、R05A-05、R05B-06、R09-04）。</span>
+          <span>Generation 的 Base consensus 並列各來源原價與去水後的加權共識。13:21:58 的讓分與大小採用 Saba 一份、Sbobet 兩份權重，再以共同目標反推 Fused 參數。另列依單一來源報價試算的參數供比對。展開後可查反推目標，以及該筆的 Base 與所選經銷商的價格（R05-09～10、R05A-05、R05B-06、R09-04）。</span>
         </li>
         <li>
           <span class="n">4</span>
-          <span>Setting 顯示當時採用的模板、階段與水位。切到 13:24:00 的操盤手偏移時，可查本次作用的線、主隊偏移 −0.02，以及主客 Canonical 調整前後的值（R05-11、R05A-10、R12-04～05）。</span>
+          <span>Setting 顯示當時採用的模板、階段與水位；InSports 欄位與經銷商欄位可能來自不同的模板，分開列出。切到 13:24:00 的操盤手偏移時，可查本次作用的線、主隊偏移 −0.02，以及 AS 主客價格調整前後的值；切到 13:26:00 可查 AS 的經銷商偏移（R05-11、R05A-10、R10-11、R12-04～05、R12-08）。</span>
         </li>
         <li>
           <span class="n">5</span>
-          <span>Trigger 列出觸發者、時間及前後的 Canonical。13:21:58 可核對 Saba 與 Sbobet 的回報，13:24:00 可查操盤手與調整範圍，13:05:00 可查關閉的範圍與原因（R03-08、R05-11、R09-04）。</span>
+          <span>Trigger 列出觸發者、時間及所選經銷商前後的價格。13:21:58 可核對 Saba 與 Sbobet 的回報，13:24:00 可查操盤手與調整範圍，13:26:00 可查 AS 的操作人員與範圍，13:05:00 可查關閉的範圍與原因（R03-08、R05-11、R09-04、R10-05、R10-11）。</span>
         </li>
       </ol>
     </div>

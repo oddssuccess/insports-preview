@@ -1,5 +1,6 @@
 const providerQuotes = JSON.parse(document.querySelector('[data-odds-provider-quotes]').textContent);
 const manualChangeTime = '2026-11-30T13:24:00Z';
+const distributorChangeTime = '2026-11-30T13:26:00Z';
 
 function quoteAt(provider, time) {
   return providerQuotes[provider].findLast(([received]) => received <= time);
@@ -148,7 +149,7 @@ const fitEstimates = [
 function renderGeneration(panel, row) {
   const cells = row.cells;
   const at = row.querySelector('time').dateTime;
-  const manual = at === manualChangeTime;
+  const manual = at === manualChangeTime || at === distributorChangeTime;
   const fit = at === retainedFit.at || manual ? retainedFit : null;
   const books = comparisonFixtures.pohang.books.map(([name]) => name);
   const score = cells[3].textContent.trim().replace(/\s*:\s*/, '–');
@@ -206,20 +207,27 @@ function renderGeneration(panel, row) {
     ['Fitting target', '0.503419', '0.509501', '0.295005']
   ] : [...books, 'Fitting target'].map(label => [label, '—', '—', '—'])));
   evidence.append(evidenceTable('Recorded prices · Malay', ['Price', 'Home', 'Away'], [
-    ['Base', ...pricesAt(8)], ['Canonical', ...pricesAt(10)]
+    ['Base', ...pricesAt(8)], ['AS · A grade', ...pricesAt(10)]
   ]));
+}
+
+function adjustedPrices(row) {
+  const previous = row.nextElementSibling;
+  return ['Home −0.25 · AS', 'Away +0.25 · AS'].map((label, i) =>
+    [label, previous.cells[10 + i].textContent, row.cells[10 + i].textContent]);
 }
 
 function renderSettings(panel, row) {
   const instant = row.querySelector('time').dateTime;
-  const hasPricingSettings = instant === retainedFit.at || instant === manualChangeTime;
+  const hasPricingSettings = instant === retainedFit.at || instant === manualChangeTime || instant === distributorChangeTime;
 
   const settings = [
     ['Saved with change', row.querySelector('time').textContent],
-    ['Template', instant === retainedFit.at ? 'Template 16 · Tournament assignment' : 'Template 16'],
+    ['Distributor', 'AS'],
+    ['Template · InSports fields', instant === retainedFit.at ? 'Template 16 · Tournament assignment' : 'Template 16'],
+    ['Template · Distributor fields', 'Template 16 · AS has no template assigned'],
     ['Market scope', 'Soccer · Goal · Regular time · Handicap'],
     ['Phase', '1D · Match day, prematch'],
-    ['Price basis', 'Malay · Two outcomes · 0.01 step'],
     ['Margin', row.cells[4].textContent.trim() + ' Malay spread'],
   ];
   const fitHere = instant === retainedFit.at;
@@ -233,12 +241,17 @@ function renderSettings(panel, row) {
 
   if (instant === manualChangeTime) {
     const previous = row.nextElementSibling;
-    const prices = ['Home −0.25 Canonical', 'Away +0.25 Canonical'].map((label, i) =>
-      [label, previous.cells[10 + i].textContent, row.cells[10 + i].textContent]);
-    panel.append(evidenceTable('Manual adjustment · Selected line, all distributors', ['Offset or price (Malay)', 'Before', 'After'], [
+    panel.append(evidenceTable('Trader adjustment · Selected line, all distributors', ['Offset or price (Malay)', 'Before', 'After'], [
       ['Market offset · Home direction', '0.00', '0.00'],
       ['Line offset · Home direction', '0.00', '−0.02'],
-      ...prices,
+      ...adjustedPrices(row),
+    ]));
+  } else if (instant === distributorChangeTime) {
+    panel.append(evidenceTable('Distributor adjustment · Selected line, AS only', ['Offset or price (Malay)', 'Before', 'After'], [
+      ['Trader line offset · Home direction', '−0.02', '−0.02'],
+      ['AS market offset · Home direction', '0.00', '0.00'],
+      ['AS line offset · Home direction', '0.00', '−0.01'],
+      ...adjustedPrices(row),
     ]));
   }
 }
@@ -255,11 +268,11 @@ function renderTrigger(panel, row) {
     ['Event', cause],
     ['Change time', row.querySelector('time').textContent],
     ['Line status', cells[12].textContent.trim()],
-    ...(trader ? [['Trader', trader], ['Scope', scope]] : []),
+    ...(trader ? [[instant === distributorChangeTime ? 'Distributor user' : 'Trader', trader], ['Scope', scope]] : []),
     ...(reason ? [['Reason', reason]] : []),
     ['Previous change', previous ? previous.querySelector('time').textContent + ' · ' + cells[1].textContent + ' earlier' : '—'],
-    ['Previous Canonical · H / A', previous ? finalOdds(previous) : '—'],
-    ['Canonical · H / A (Malay)', finalOdds(row)],
+    ['Previous AS · A grade · H / A', previous ? finalOdds(previous) : '—'],
+    ['AS · A grade · H / A (Malay)', finalOdds(row)],
   ]);
 
   const triggerPane = document.createElement('div');
@@ -272,12 +285,14 @@ function renderTrigger(panel, row) {
   else if (trader) summary.textContent = trader + ' · ' + action;
   else summary.textContent = 'Template 16 · Phase 1D started';
   causeCard.append(heading, summary);
-  if (instant === manualChangeTime) {
+  if (instant === distributorChangeTime) {
+    causeCard.append(evidenceNote('At 13:26:00 distributor AS set its own home offset to −0.01 Malay for this handicap line. Base and other distributors are unchanged.'));
+  } else if (instant === manualChangeTime) {
     causeCard.append(evidenceNote('At 13:24:00 the trader set the home offset to −0.02 Malay for this handicap line across all distributors.'));
   } else if (reason) {
     causeCard.append(evidenceNote('The line was closed with no price until a trader reopened it.'));
   } else if (trader) {
-    causeCard.append(evidenceNote('The line reopened with the current Canonical prices.'));
+    causeCard.append(evidenceNote('The line reopened with the current prices.'));
   } else if (!providers.length) {
     causeCard.append(evidenceNote('Pricing re-ran with the new phase values.'));
   }
@@ -376,8 +391,8 @@ detail.querySelector('[data-close-detail]').addEventListener('click', (event) =>
 });
 detail.addEventListener('close', () => {
   detail.open = true;
-  showTick(1);
+  showTick(2);
   showTab(0);
 });
 
-showTick(1);
+showTick(2);

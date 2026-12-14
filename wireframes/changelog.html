@@ -13,6 +13,25 @@
 <p class="meta"><a href="index.html">返回畫面索引</a> · <a href="page-history.html">逐頁變更紀錄</a></p>
 <p>本頁記錄整套後台畫面示意的版本與主要異動。要查個別畫面的紀錄，可前往逐頁變更紀錄，也可從畫面索引頁首的目前版本進入。</p>
 
+<h2 id="v1-1-1">v1.1.1 · <time datetime="2026-12-14">2026-12-14</time></h2>
+<p>賠率畫面依經銷商切換價格。依 05 的 R05-20，所有經銷商共用的只有無水的基礎賠率，加水以後的步驟由各經銷商分別執行，因此移除單一「統一報價」（Canonical）的說法。</p>
+<ul class="tight">
+  <li><a href="page-history.html#page-matches-odds">單場賠率清單</a>、<a href="page-history.html#page-matches-match-odds">單場賠率明細</a>、<a href="page-history.html#page-outrights-odds">冠軍盤賠率</a>與<a href="page-history.html#page-outrights-outright-odds">冠軍盤賠率明細</a>：新增 Distributor 切換，顯示所選經銷商的 A 級價格，或所有經銷商共用的無水基礎賠率。</li>
+  <li><a href="page-history.html#page-matches-match-odds-history">單場賠率歷史</a>與<a href="page-history.html#page-outrights-outright-odds-history">冠軍盤賠率歷史</a>：新增 Distributor 切換，Base 旁改列所選經銷商的價格；Trigger 納入經銷商自己的偏移、跳水、模板與開關變更。</li>
+</ul>
+
+<h2 id="v1-1-0">v1.1.0 · <time datetime="2026-12-13">2026-12-13</time></h2>
+<p>納入<a href="index.html#phase-6">第六階段結算線框稿</a>。以下畫面的異動日期為 <time datetime="2026-12-08">2026-12-08</time> 至 <time datetime="2026-12-13">2026-12-13</time>。</p>
+<ul class="tight">
+  <li><a href="page-history.html#page-matches-settlement">單場結算清單</a>與<a href="page-history.html#page-matches-match-settlement">單場結算明細</a>：依場次查看盤口線評定與注單結算進度，操作人工評定、評定衝突裁定、覆核、回滾與作廢；明細頁首可返回清單並切換同一場的賽事頁面。</li>
+  <li><a href="page-history.html#page-outrights-settlement">冠軍盤結算清單</a>與<a href="page-history.html#page-outrights-outright-settlement">冠軍盤結算明細</a>：查看官方結果、投注項評定與注單進度，操作方式與單場相同；清單可由網址帶入冠軍盤編號。</li>
+  <li><a href="page-history.html#page-bets-list">注單清單</a>：列尾選單依狀態提供人工結算（冠軍盤可填並列人數）、作廢、回滾（更正評定或改為作廢）與覆核，有待處理事項時不能操作。</li>
+  <li><a href="page-history.html#page-matches-match-result">單場賽果明細</a>、<a href="page-history.html#page-matches-results-issues">單場賽果問題</a>與<a href="page-history.html#page-outrights-results">冠軍盤賽果</a>：銜接結算與賽果檢視、評定矛盾處理或覆核。</li>
+  <li><a href="page-history.html#page-matches-match-detail">賽事明細</a>、<a href="page-history.html#page-matches-match-commentary-history">文字轉播歷史</a>、<a href="page-history.html#page-matches-match-result">單場賽果明細</a>、<a href="page-history.html#page-matches-match-odds">單場賠率明細</a>、<a href="page-history.html#page-matches-match-odds-history">單場賠率歷史</a>、<a href="page-history.html#page-outrights-outright-detail">冠軍盤明細</a>、<a href="page-history.html#page-outrights-outright-odds">冠軍盤賠率明細</a>與<a href="page-history.html#page-outrights-outright-odds-history">冠軍盤賠率歷史</a>：頁首新增 Settlement 按鈕。</li>
+  <li><a href="page-history.html#page-layout">共用版面</a>：新增單場及冠軍盤結算導覽。</li>
+  <li>共用樣式統一連結與按鈕外觀，補上結算進度、盤口線及選單樣式；賠率畫面移除未定義的樣式名稱。</li>
+</ul>
+
 <h2 id="v1-0-0">v1.0.0 · <time datetime="2026-12-10">2026-12-10</time></h2>
 <p>首筆版本紀錄，涵蓋第一至第五階段的所有現有畫面。索引新增目前版本與最後更新日期，並在階段表逐頁標記。<a href="page-history.html#page-layout">共用版面</a>亦納入此版，最近一次更新為 <time datetime="2026-12-06">2026-12-06</time>，整理注單導覽。</p>
 

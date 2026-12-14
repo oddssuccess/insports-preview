@@ -16,7 +16,8 @@
         <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/04-event-data-and-mapping.md">04 賽事資料與對應</a>、
         <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/05-odds-and-trading.md">05 賠率與操盤</a>、
         <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/05a-pricing-calculations.md">05A 定價計算</a>、
-        <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/09-risk-control.md">09 風險控管</a> · <a href="../index.html">畫面索引</a>
+        <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/09-risk-control.md">09 風險控管</a>、
+        <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/10-distributor-settings.md">10 經銷商設定</a> · <a href="../index.html">畫面索引</a>
       </p>
       <nav class="jump" aria-label="本頁段落">
         <a href="#features">功能清單</a>
@@ -27,9 +28,9 @@
         <a href="#s3">4 單筆變更明細</a>
       </nav>
       <table class="doc-t">
-        <tr><th>服務的工作</th><td>依投注項查看 InSports 冠軍盤統一報價的變更、生成依據與異動紀錄。</td></tr>
+        <tr><th>服務的工作</th><td>依投注項查看冠軍盤基礎賠率與所選經銷商價格的變更、生成依據與異動紀錄。</td></tr>
         <tr><th>不在本頁</th><td><ul class="tight">
-          <li>各冠軍盤目前的統一報價：<a href="odds.html#s1">冠軍盤賠率</a>。</li>
+          <li>各冠軍盤目前的報價：<a href="odds.html#s1">冠軍盤賠率</a>。</li>
           <li>單一來源的異動批次與原始事件編號：<a href="../provider/outrights/outright-odds-history.html">來源冠軍盤賠率歷史</a>。</li>
           <li>冠軍盤的玩法設定：12 玩法設定暫緩，與 05 的冠軍盤一起再議。</li>
         </ul></td></tr>
@@ -50,13 +51,13 @@
         <tbody>
           <tr>
             <td>1</td>
-            <td>搜尋並切換冠軍盤賽事，再選擇賽事上的玩法。</td>
-            <td>R01-12、R04-18</td>
+            <td>搜尋並切換冠軍盤賽事，再選擇賽事上的玩法與經銷商；也可只看共用的基礎賠率。</td>
+            <td>R01-12、R04-18、R05-03、R05-20、R10-09、R10-11</td>
             <td><a href="#s1">畫面 1</a></td>
           </tr>
           <tr>
             <td>2</td>
-            <td>依投注項查閱基礎賠率、統一報價與狀態的變更紀錄。</td>
+            <td>依投注項查閱基礎賠率、所選經銷商的價格與狀態的變更紀錄。</td>
             <td>R05-03、R05-11、R05-14、R09-04</td>
             <td><a href="#s1">畫面 1</a></td>
           </tr>
@@ -91,15 +92,16 @@
           <div class="page-head">
             <div>
               <h3>Outright Odds History</h3>
-              <div class="sub">Per-change canonical odds timeline</div>
+              <div class="sub">Per-change odds timeline by distributor</div>
             </div>
             <nav class="source-heading" aria-label="Outright views">
               <a class="btn" href="outright-detail.html#s1">Detail</a>
               <a class="btn" href="outright-odds.html#s1">Odds</a>
               <span class="btn pri" aria-current="page">Odds History</span>
+              <a class="btn" href="settlement.html?outright_id=O-81001#s1">Settlement</a>
             </nav>
           </div>
-          <div class="filters odds-toolbar">
+          <div class="filters">
             <div class="f">
               <label for="s1-outright">Outright <span class="n">1</span></label>
               <input class="box" id="s1-outright" type="search" list="outright-options" data-event-search placeholder="Competition / outright ID…" />
@@ -107,6 +109,10 @@
             <div class="f">
               <label for="s1-market">Market Type <span class="n">2</span></label>
               <select class="box" id="s1-market"><option selected>Group Winner</option><option>Top 2</option></select>
+            </div>
+<div class="f">
+              <label for="s1-dist">Distributor</label>
+              <select class="box" id="s1-dist"><option selected>AS</option><option>BV</option><option>KL</option><option>Base (no margin)</option></select>
             </div>
             <span class="btn">Refresh</span>
           </div>
@@ -156,7 +162,7 @@
                         <th>Elapsed</th>
                         <th>Trigger <span class="n">5</span></th>
                         <th>Base <span class="n">6</span></th>
-                        <th>Canonical</th>
+                        <th>AS price</th>
                         <th>Status <span class="n">7</span></th>
                       </tr>
                     </thead>
@@ -228,7 +234,7 @@
       <ol class="notes">
         <li>
           <span class="n">1</span>
-          <span>輸入競賽名稱或統一冠軍盤編號，從建議清單切換到其他冠軍盤賽事，例如從 A 組切到 B 組（<a href="#s2">畫面 2</a>）。找到冠軍盤後，頁首右上才顯示 Detail、Odds 與 Odds History，切換到該冠軍盤的其他頁面。Refresh 重新查詢目前所選的投注項（R01-12、R04-18）。</span>
+          <span>輸入競賽名稱或統一冠軍盤編號，從建議清單切換到其他冠軍盤賽事，例如從 A 組切到 B 組（<a href="#s2">畫面 2</a>）。找到冠軍盤後，頁首右上才顯示 Detail、Odds 與 Odds History，切換到該冠軍盤的其他頁面。Distributor 選擇要看哪個經銷商的紀錄：每個經銷商各自從基礎賠率起算，依自己適用的模板加水、取報價階，再加偏移，因此各經銷商的價格與紀錄不同；選 Base 只列所有經銷商共用的基礎賠率及其變更。Refresh 重新查詢目前所選的投注項（R01-12、R04-18、R05-03、R05-20、R10-09、R10-11）。</span>
         </li>
         <li>
           <span class="n">2</span>
@@ -244,15 +250,15 @@
         </li>
         <li>
           <span class="n">5</span>
-          <span>Trigger 顯示觸發變更的來源或操盤手。來源更新任一投注項，整個玩法都重新歸一，因此每個投注項都留下一筆紀錄（R03-08、R05-11、R05A-04、R09-04）。</span>
+          <span>Trigger 顯示觸發變更的來源、操盤手或所選經銷商自己的變更，例如經銷商的偏移或開關；經銷商的變更只影響該經銷商的價格，Base 不變。來源更新任一投注項，整個玩法都重新歸一，因此每個投注項都留下一筆紀錄（R03-08、R05-11、R05A-04、R09-04、R10-08、R10-11）。</span>
         </li>
         <li>
           <span class="n">6</span>
-          <span>Base 是各來源等比例去水、等權平均再歸一後的無水價；Canonical 是 Base 以乘法加水、再往下取到報價階的價格。範例的水位為 5%：13:21:57 四隊無水價皆為 4.00，加水後 3.810，取報價階為 3.80。13:14:00 的 Base 由 3.47 變為 3.52，Canonical 仍為 3.30（R05-03、R05-14、R05A-08、R05A-16）。</span>
+          <span>Base 是各來源等比例去水、等權平均再歸一後的無水價；AS price 是經銷商 AS 從 Base 起算，以乘法加水、再往下取到報價階的價格；冠軍盤是三項以上的玩法，不分價格等級。AS 適用模板的水位為 5%：13:21:57 四隊無水價皆為 4.00，加水後 3.810，取報價階為 3.80。13:14:00 的 Base 由 3.47 變為 3.52，AS 的價格仍為 3.30（R05-03、R05-14、R05-20、R05A-08、R05A-16）。</span>
         </li>
         <li>
           <span class="n">7</span>
-          <span>Status 是該筆紀錄當時玩法的報價狀態。13:05:00 ops.chen 暫停整個冠軍盤，暫停期間 Canonical 顯示「—」，不以前一筆價格填補；Base 照常計算，13:09:00 恢復後即依最新的 Base 報價。原因在變更明細的 Trigger 查看（R05-11、R05-14、R09-04）。</span>
+          <span>Status 是該筆紀錄當時玩法的報價狀態。13:05:00 ops.chen 暫停整個冠軍盤，暫停期間 AS 的價格顯示「—」，不以前一筆價格填補；Base 照常計算，13:09:00 恢復後即依最新的 Base 報價。原因在變更明細的 Trigger 查看（R05-11、R05-14、R09-04）。</span>
         </li>
       </ol>
 
@@ -266,15 +272,16 @@
           <div class="page-head">
             <div>
               <h3>Outright Odds History</h3>
-              <div class="sub">Per-change canonical odds timeline</div>
+              <div class="sub">Per-change odds timeline by distributor</div>
             </div>
             <nav class="source-heading" aria-label="Outright views">
               <a class="btn" href="outright-detail.html#s1">Detail</a>
               <a class="btn" href="outright-odds.html#s2">Odds</a>
               <span class="btn pri" aria-current="page">Odds History</span>
+              <a class="btn" href="settlement.html?outright_id=O-81002#s1">Settlement</a>
             </nav>
           </div>
-          <div class="filters odds-toolbar">
+          <div class="filters">
             <div class="f">
               <label for="s2-outright">Outright</label>
               <input class="box" id="s2-outright" type="search" list="outright-options" data-event-search placeholder="Competition / outright ID…" />
@@ -282,6 +289,10 @@
             <div class="f">
               <label for="s2-market">Market Type</label>
               <select class="box" id="s2-market"><option selected>Group Winner</option></select>
+            </div>
+<div class="f">
+              <label for="s2-dist">Distributor</label>
+              <select class="box" id="s2-dist"><option selected>AS</option><option>BV</option><option>KL</option><option>Base (no margin)</option></select>
             </div>
             <span class="btn">Refresh</span>
           </div>
@@ -320,7 +331,7 @@
                         <th>Elapsed</th>
                         <th>Trigger</th>
                         <th>Base</th>
-                        <th>Canonical</th>
+                        <th>AS price</th>
                         <th>Status</th>
                       </tr>
                     </thead>
@@ -360,7 +371,7 @@
       <ol class="notes">
         <li>
           <span class="n">1</span>
-          <span>B 組只對應 Saba 一個來源。12:40:00 Saba 關閉整個冠軍盤，所有來源都已關閉，玩法自動暫停：Base 與 Canonical 都顯示「—」，兩個投注項保留在名單上。Saba 重新開出後才恢復報價（R05-14）。</span>
+          <span>B 組只對應 Saba 一個來源。12:40:00 Saba 關閉整個冠軍盤，所有來源都已關閉，玩法自動暫停：Base 與 AS 的價格都顯示「—」，兩個投注項保留在名單上。Saba 重新開出後才恢復報價（R05-14）。</span>
         </li>
       </ol>
 
@@ -374,10 +385,10 @@
           <div class="page-head">
             <div>
               <h3>Outright Odds History</h3>
-              <div class="sub">Per-change canonical odds timeline</div>
+              <div class="sub">Per-change odds timeline by distributor</div>
             </div>
           </div>
-          <div class="filters odds-toolbar">
+          <div class="filters">
             <div class="f">
               <label for="s4-outright">Outright <span class="n">1</span></label>
               <input class="box" id="s4-outright" type="search" list="outright-options" data-event-search placeholder="Competition / outright ID…" />
@@ -389,7 +400,7 @@
       <ol class="notes">
         <li>
           <span class="n">1</span>
-          <span>從選單開啟時尚未選擇冠軍盤，頁面只提供 Outright 搜尋，並提示先輸入競賽名稱或統一冠軍盤編號。選定後才帶出冠軍盤摘要、Market Type、投注項清單，以及頁首右上的 Detail、Odds 與 Odds History。</span>
+          <span>從選單開啟時尚未選擇冠軍盤，頁面只提供 Outright 搜尋，並提示先輸入競賽名稱或統一冠軍盤編號。選定後才帶出冠軍盤摘要、Market Type、Distributor、投注項清單，以及頁首右上的 Detail、Odds 與 Odds History。</span>
         </li>
       </ol>
 
@@ -434,11 +445,11 @@
         </li>
         <li>
           <span class="n">3</span>
-          <span>Generation 逐步列出各來源等比例去水後的無水機率、有開出該投注項的來源等權平均、歸一後的 Base，以及加水與取報價階後的 Canonical。13:21:56 Saba 四隊同價、Sbobet 仍為舊價，平均後丹麥的無水機率為 26.8%（R05A-04、R05A-08、R05A-15～16）。</span>
+          <span>Generation 逐步列出各來源等比例去水後的無水機率、有開出該投注項的來源等權平均、歸一後的 Base，以及經銷商 AS 加水與取報價階後的價格。13:21:56 Saba 四隊同價、Sbobet 仍為舊價，平均後丹麥的無水機率為 26.8%（R05A-04、R05A-08、R05A-15～16）。</span>
         </li>
         <li>
           <span class="n">4</span>
-          <span>Trigger 列出觸發者、時間及前後的 Canonical。來源觸發的紀錄可核對來源時間與收到時間；13:05:00 可查暫停的操盤手與原因（R03-08、R05-11、R09-04）。</span>
+          <span>Trigger 列出觸發者、時間及所選經銷商前後的價格。來源觸發的紀錄可核對來源時間與收到時間；13:05:00 可查暫停的操盤手與原因（R03-08、R05-11、R09-04）。</span>
         </li>
       </ol>
     </div>

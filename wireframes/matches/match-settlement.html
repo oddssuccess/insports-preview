@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>單場結算明細（Match Settlement） wireframe</title>
+<link rel="stylesheet" href="../wireframe.css">
+</head>
+<body>
+<div class="doc">
+<h1>單場結算明細（Match Settlement）</h1>
+<p class="meta"><b>選單</b>：Matches › Settlement › Match Settlement · <b>對應 PRD</b>：<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/01-sports-and-markets-catalog.md">01 運動與玩法目錄</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/04-event-data-and-mapping.md">04 賽事資料與對應</a>、<a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/07-settlement-and-payout.md">07 結算與派彩</a> · <a href="../index.html#phase-6">畫面索引</a></p>
+<nav class="jump" aria-label="本頁段落"><a href="#features">功能清單</a><span>畫面</span><a href="#s1">1 盤口線與評定</a><a href="#s2">2 人工評定</a><a href="#s3">3 作廢</a><a href="#s4">4 評定歷程</a><a href="#s5">5 評定衝突</a><a href="#s6">6 覆核</a><a href="#s7">7 回滾</a></nav>
+
+<table class="doc-t">
+  <tr><th>服務的工作</th><td>營運人員核對一場比賽每條開出過的盤口線的評定，處理卡住的盤口線，並對盤口線或玩法執行作廢與回滾。</td></tr>
+  <tr><th>不在本頁</th><td><ul class="tight"><li><a href="results-issues.html">單場賽果問題</a>處理賽果本身的人工裁定與覆核，包括腰斬後的時段賽果（R04-15、R04-19、R07-16）；待取消見<a href="issues.html">賽事問題</a>（R04-23）。</li><li><a href="../bets/list.html#s1">注單清單</a>處理單張注單，以及暫緩結算、待入帳與待扣回的注單（R07-17、R07-21～22）。</li><li>暫緩結算的觸發與解除見 <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/09-risk-control.md">09 風險控管</a>（R07-22）。</li></ul></td></tr>
+</table>
+<p class="disclaimer">本頁是需求示意，用來說明畫面要提供哪些資訊與操作，不約束版面、元件或資料模型（見 <a href="https://github.com/oddssuccess/insports/blob/main/docs/prd/README.md#prd-與-spec-的分工">PRD 與 SPEC 的分工</a>）。畫面中的名稱與數字都是範例，時間皆為 UTC。側邊主選單見<a href="../layout.html">共用版面</a>。</p>
+
+<h2 id="features">功能清單</h2>
+<table class="doc-t">
+  <thead><tr><th>#</th><th>功能</th><th>對應規則</th><th>畫面</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>查看賽事摘要：對戰、識別、開賽時間、賽事狀態與比分；已評定／總盤口線數、已決定／總關數、最近評定時間與更正期限。</td><td>R04-04、R04-12、R07-01、R07-09、R07-15、R07-20、R07-23</td><td><a href="#s1">畫面 1</a></td></tr>
+    <tr><td>2</td><td>依盤口線狀態（Awaiting、Graded、Void）與待處理事項（評定衝突、裁定待覆核、回滾待覆核）篩選；依玩法分組，可展開或收合。</td><td>R01-17、R07-01、R07-15、R07-19</td><td><a href="#s1">畫面 1</a></td></tr>
+    <tr><td>3</td><td>在每條盤口線上查看各投注項的評定與評定依據（賽果、外部評定來源、人工評定或作廢原因）；玩法列的依據不同時分列並註明盤口線數。</td><td>R01-21、R07-01～04、R07-07、R07-13、R07-17</td><td><a href="#s1">畫面 1</a></td></tr>
+    <tr><td>4</td><td>玩法列出已評定／總盤口線數，盤口線列出狀態與待處理事項；兩者都列出已決定／總關數與最近評定時間。</td><td>R07-01、R07-09～11、R07-15、R07-23</td><td><a href="#s1">畫面 1</a></td></tr>
+    <tr><td>5</td><td>對 Awaiting 且沒有待處理事項的盤口線，在下方展開人工評定，逐項選擇評定並附依據後直接套用。</td><td>R04-19、R07-01～02、R07-04</td><td><a href="#s2">畫面 2</a></td></tr>
+    <tr><td>6</td><td>依固定原因作廢單條盤口線或一個玩法的全部盤口線，確認範圍內的盤口線數與注單數。</td><td>R07-15、R07-17、R07-24</td><td><a href="#s3">畫面 3</a></td></tr>
+    <tr><td>7</td><td>查看盤口線的歷程：評定與結算、收到的評定、評定衝突、裁定、覆核、回滾與作廢。</td><td>R04-19、R07-01、R07-17、R07-19</td><td><a href="#s4">畫面 4</a></td></tr>
+    <tr><td>8</td><td>處理評定衝突：並列收到的評定，套用其一或逐項輸入並附依據後送出覆核，或改為作廢；已結算的盤口線送出不同評定時即回滾。</td><td>R04-19、R07-01、R07-17、R07-19～20</td><td><a href="#s5">畫面 5</a></td></tr>
+    <tr><td>9</td><td>由提出人以外的人覆核裁定與回滾，核准或駁回；整個玩法的回滾以玩法為單位覆核。</td><td>R04-19、R07-01、R07-19</td><td><a href="#s6">畫面 6</a></td></tr>
+    <tr><td>10</td><td>對已評定或已作廢的盤口線或整個玩法提出回滾，附上逐項的新評定與依據，送出即回滾並等待覆核。</td><td>R04-19、R07-19～20、R08-01</td><td><a href="#s7">畫面 7</a></td></tr>
+  </tbody>
+</table>
+
+<h2 id="s1">畫面 1：盤口線與評定</h2>
+<div lang="en" class="frame">
+  <header class="top"><nav aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../layout.html">Matches</a> › <a href="settlement.html#s1">Settlement</a> › Match Settlement</nav><span>Language: English ▾ · ops.user ▾</span></header>
+  <main class="main settlement-workspace">
+<div class="page-head"><div><a href="settlement.html#s1">‹ Back to Settlement</a><h3>Match Settlement</h3><div class="sub">One grade per offered line of the match.</div></div><div class="source-heading"><a class="btn" href="match-detail.html#s1">Detail</a><a class="btn" href="match-commentary-history.html#s1">Commentary</a><a class="btn" href="match-result.html#s1">Result</a><a class="btn" href="match-odds.html#s1">Odds</a><a class="btn" href="match-odds-history.html#s1">Odds History</a><span class="btn pri" aria-current="page">Settlement</span></div></div>
+<div class="match-context settlement-context"><div><div class="match-team"><b>Pohang Steelers</b><span class="ids">C-10644</span></div><div class="match-team"><b>Gamba Osaka</b><span class="ids">C-7338</span></div><div class="l2">AFC Champions League Elite · M-270101 · Kickoff 2026-11-30 18:00 · Ended</div></div></div>
+<dl class="settlement-metrics"><div><dt>Lines <span class="n">1</span></dt><dd>14 / 19</dd></div><div><dt>Bets</dt><dd>136 / 161</dd></div><div><dt>Last graded</dt><dd><time datetime="2026-11-30T20:20Z" title="2026-11-30 20:20">20:20</time></dd></div><div><dt>Corrections until <span class="n">2</span></dt><dd><time datetime="2026-12-03T18:00Z">2026-12-03 18:00</time></dd></div></dl>
+<div class="bucket-row"><div class="bucket" role="radiogroup" aria-label="Line state"><b class="bucket-label">Line state:</b><span>Awaiting 5</span><span>Graded 13</span><span>Void 1</span> <span class="n">3</span></div><div class="bucket" role="radiogroup" aria-label="Issue"><b class="bucket-label">Issue:</b><span>Grade conflict 2</span><span>Ruling in review 1</span><span>Rollback in review 1</span> <span class="n">4</span></div></div><div class="bar"><div role="group" aria-label="Market groups"><button type="button" class="btn">Expand all</button><button type="button" class="btn">Collapse all</button></div></div>
+<div class="fixture-scroll" tabindex="0" role="region" aria-label="Markets and lines">
+<table class="grid result-bordered settlement-grid settlement-market-lines">
+<thead><tr><th scope="col">Line <span class="n">5</span></th><th scope="col">Outcomes <span class="n">6</span></th><th scope="col">Grading <span class="n">7</span></th><th scope="col">Lines <span class="n">8</span></th><th scope="col" class="ta-right">Bets <span class="n">9</span></th><th scope="col">Last graded <span class="n">10</span></th><th scope="col">Actions <span class="n">11</span></th></tr></thead>
+<tbody><tr class="result-band"><th scope="rowgroup" colspan="2"><button type="button" class="settlement-market-toggle" aria-expanded="true"><b>1X2</b></button></th><td>2–1</td><td>1 / 1</td><td class="ta-right"><b>12 / 12</b></td><td><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">19:58</time></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+<tr><td>—</td><td><div class="grade-pane"><span class="grade-token">Home <b>Win</b></span><span class="grade-token">Draw <b>Lose</b></span><span class="grade-token">Away <b>Lose</b></span></div></td><td>2–1</td><td>Graded</td><td class="ta-right">12 / 12</td><td><a href="#s4" title="Open history"><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">19:58</time></a></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+</tbody>
+<tbody><tr class="result-band"><th scope="rowgroup" colspan="2"><button type="button" class="settlement-market-toggle" aria-expanded="true"><b>Handicap</b></button></th><td>2–1</td><td>2 / 2</td><td class="ta-right"><b>24 / 24</b></td><td><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">19:58</time></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+<tr><td>−0.75</td><td><div class="grade-pane"><span class="grade-token">Home <b>Win half</b></span><span class="grade-token">Away <b>Lose half</b></span></div></td><td>2–1</td><td>Graded</td><td class="ta-right">16 / 16</td><td><a href="#s4" title="Open history"><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">19:58</time></a></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+<tr><td>−0.25</td><td><div class="grade-pane"><span class="grade-token">Home <b>Win</b></span><span class="grade-token">Away <b>Lose</b></span></div></td><td>2–1</td><td>Graded</td><td class="ta-right">8 / 8</td><td><a href="#s4" title="Open history"><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">19:58</time></a></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+</tbody>
+<tbody><tr class="result-band"><th scope="rowgroup" colspan="2"><button type="button" class="settlement-market-toggle" aria-expanded="true"><b>Over/Under</b></button></th><td><div class="grading-basis"><div>1–1<span class="l2">1 line</span></div><div>2–1<span class="l2">3 lines</span></div></div> <span class="n">12</span></td><td>4 / 5</td><td class="ta-right"><b>39 / 52</b></td><td><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">19:58</time></td><td></td></tr>
+<tr><td>1.50</td><td><div class="grade-pane"><span class="grade-token">Over <b>Win</b></span><span class="grade-token">Under <b>Lose</b></span></div></td><td>1–1</td><td>Graded <span class="n">13</span></td><td class="ta-right">12 / 12</td><td><a href="#s4" title="Open history"><time datetime="2026-11-30T19:12Z" title="2026-11-30 19:12">19:12</time></a></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+<tr><td>1.75</td><td><div class="grade-pane"><span class="grade-token">Over <b>Win</b></span><span class="grade-token">Under <b>Lose</b></span></div></td><td>2–1</td><td>Graded</td><td class="ta-right">8 / 8</td><td><a href="#s4" title="Open history"><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">19:58</time></a></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+<tr><td>2.00</td><td><div class="grade-pane"><span class="grade-token">Over <b>Win</b></span><span class="grade-token">Under <b>Lose</b></span></div></td><td>2–1</td><td>Graded</td><td class="ta-right">10 / 10</td><td><a href="#s4" title="Open history"><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">19:58</time></a></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+<tr><td>2.25</td><td><div class="grade-pane"><span class="grade-token waiting">Over <b>—</b></span><span class="grade-token waiting">Under <b>—</b></span></div></td><td>—</td><td>Awaiting · Rollback in review <span class="n">14</span></td><td class="ta-right">0 / 13</td><td><a href="#s4">History</a></td><td><div class="settlement-line-actions"><a class="btn pri" href="#s6">Review</a></div></td></tr>
+<tr><td>3.00</td><td><div class="grade-pane"><span class="grade-token">Over <b>Push</b></span><span class="grade-token">Under <b>Push</b></span></div></td><td>2–1</td><td>Graded</td><td class="ta-right">9 / 9</td><td><a href="#s4" title="Open history"><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">19:58</time></a></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+</tbody>
+<tbody><tr class="result-band"><th scope="rowgroup" colspan="2"><button type="button" class="settlement-market-toggle" aria-expanded="true"><b>Correct Score</b></button></th><td>2–1</td><td>1 / 1</td><td class="ta-right"><b>22 / 22</b></td><td><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">19:58</time></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+<tr><td>—</td><td><div class="grade-pane"><span class="grade-token">0–0 <b>Lose</b></span><span class="grade-token">0–1 <b>Lose</b></span><span class="grade-token">0–2 <b>Lose</b></span><span class="grade-token">0–3 <b>Lose</b></span><span class="grade-token">1–0 <b>Lose</b></span><span class="grade-token">1–1 <b>Lose</b></span><span class="grade-token">1–2 <b>Lose</b></span><span class="grade-token">1–3 <b>Lose</b></span><span class="grade-token">2–0 <b>Lose</b></span><span class="grade-token">2–1 <b>Win</b></span><span class="grade-token">2–2 <b>Lose</b></span><span class="grade-token">2–3 <b>Lose</b></span><span class="grade-token">3–0 <b>Lose</b></span><span class="grade-token">3–1 <b>Lose</b></span><span class="grade-token">3–2 <b>Lose</b></span><span class="grade-token">3–3 <b>Lose</b></span><span class="grade-token">Other <b>Lose</b></span></div></td><td>2–1</td><td>Graded <span class="n">15</span></td><td class="ta-right">22 / 22</td><td><a href="#s4" title="Open history"><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">19:58</time></a></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+</tbody>
+<tbody><tr class="result-band"><th scope="rowgroup" colspan="2"><button type="button" class="settlement-market-toggle" aria-expanded="true"><b>Corner Over/Under</b></button></th><td>—</td><td>0 / 2</td><td class="ta-right"><b>0 / 5</b></td><td>—</td><td><div class="settlement-line-actions"><a class="btn" href="#s3">Void</a></div></td></tr>
+<tr><td>9.50</td><td><div class="grade-pane"><span class="grade-token waiting">Over <b>—</b></span><span class="grade-token waiting">Under <b>—</b></span></div></td><td>—</td><td>Awaiting</td><td class="ta-right">0 / 3</td><td>—</td><td><div class="settlement-line-actions"><a class="btn pri" href="#s2">Grade</a><a class="btn" href="#s3">Void</a></div></td></tr>
+<tr><td>10.50</td><td><div class="grade-pane"><span class="grade-token waiting">Over <b>—</b></span><span class="grade-token waiting">Under <b>—</b></span></div></td><td>—</td><td>Awaiting</td><td class="ta-right">0 / 2</td><td>—</td><td><div class="settlement-line-actions"><a class="btn pri" href="#s2">Grade</a><a class="btn" href="#s3">Void</a></div></td></tr>
+</tbody>
+<tbody><tr class="result-band"><th scope="rowgroup" colspan="2"><button type="button" class="settlement-market-toggle" aria-expanded="true"><b>Corner Handicap</b></button></th><td>{Provider}</td><td>2 / 2</td><td class="ta-right"><b>10 / 10</b></td><td><time datetime="2026-11-30T20:03Z" title="2026-11-30 20:03">20:03</time></td><td></td></tr>
+<tr><td>−1.50</td><td><div class="grade-pane"><span class="grade-token">Home <b>Win</b></span><span class="grade-token">Away <b>Lose</b></span></div></td><td>{Provider}</td><td>Graded <span class="n">16</span></td><td class="ta-right">6 / 6</td><td><a href="#s4" title="Open history"><time datetime="2026-11-30T20:03Z" title="2026-11-30 20:03">20:03</time></a></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+<tr><td>−0.50</td><td><div class="grade-pane"><span class="grade-token">Home <b>Lose</b></span><span class="grade-token">Away <b>Win</b></span></div></td><td>{Provider}</td><td>Graded · Grade conflict <span class="n">21</span></td><td class="ta-right">4 / 4</td><td><a href="#s4" title="Open history"><time datetime="2026-11-30T20:03Z" title="2026-11-30 20:03">20:03</time></a></td><td><div class="settlement-line-actions"><a class="btn pri" href="#s5">Review</a></div></td></tr>
+</tbody>
+<tbody><tr class="result-band"><th scope="rowgroup" colspan="2"><button type="button" class="settlement-market-toggle" aria-expanded="true"><b>Booking Handicap</b></button></th><td>Manual</td><td>1 / 3</td><td class="ta-right"><b>5 / 12</b></td><td><time datetime="2026-11-30T20:20Z" title="2026-11-30 20:20">20:20</time></td><td></td></tr>
+<tr><td>−0.50</td><td><div class="grade-pane"><span class="grade-token waiting">Home <b>—</b></span><span class="grade-token waiting">Away <b>—</b></span></div></td><td>—</td><td>Awaiting · Grade conflict <span class="n">17</span></td><td class="ta-right">0 / 4</td><td><a href="#s4">History</a></td><td><div class="settlement-line-actions"><a class="btn pri" href="#s5">Review</a></div></td></tr>
+<tr><td>−1.50</td><td><div class="grade-pane"><span class="grade-token waiting">Home <b>—</b></span><span class="grade-token waiting">Away <b>—</b></span></div></td><td>—</td><td>Awaiting · Ruling in review <span class="n">18</span></td><td class="ta-right">0 / 3</td><td><a href="#s4">History</a></td><td><div class="settlement-line-actions"><button type="button" class="btn pri">Review</button></div></td></tr>
+<tr><td>+0.50</td><td><div class="grade-pane"><span class="grade-token">Home <b>Win</b></span><span class="grade-token">Away <b>Lose</b></span></div></td><td>Manual</td><td>Graded <span class="n">19</span></td><td class="ta-right">5 / 5</td><td><a href="#s4" title="Open history"><time datetime="2026-11-30T20:20Z" title="2026-11-30 20:20">20:20</time></a></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+</tbody>
+<tbody><tr class="result-band"><th scope="rowgroup" colspan="2"><button type="button" class="settlement-market-toggle" aria-expanded="true"><b>1H Handicap</b></button></th><td>1–0</td><td>1 / 1</td><td class="ta-right"><b>5 / 5</b></td><td><time datetime="2026-11-30T18:47Z" title="2026-11-30 18:47">18:47</time></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+<tr><td>−0.50</td><td><div class="grade-pane"><span class="grade-token">Home <b>Win</b></span><span class="grade-token">Away <b>Lose</b></span></div></td><td>1–0</td><td>Graded</td><td class="ta-right">5 / 5</td><td><a href="#s4" title="Open history"><time datetime="2026-11-30T18:47Z" title="2026-11-30 18:47">18:47</time></a></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+</tbody>
+<tbody><tr class="result-band"><th scope="rowgroup" colspan="2"><button type="button" class="settlement-market-toggle" aria-expanded="true"><b>1H Over/Under</b></button></th><td>1–0</td><td>1 / 1</td><td class="ta-right"><b>12 / 12</b></td><td><time datetime="2026-11-30T18:47Z" title="2026-11-30 18:47">18:47</time></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+<tr><td>0.50</td><td><div class="grade-pane"><span class="grade-token">Over <b>Win</b></span><span class="grade-token">Under <b>Lose</b></span></div></td><td>1–0</td><td>Graded</td><td class="ta-right">12 / 12</td><td><a href="#s4" title="Open history"><time datetime="2026-11-30T18:47Z" title="2026-11-30 18:47">18:47</time></a></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+</tbody>
+<tbody><tr class="result-band"><th scope="rowgroup" colspan="2"><button type="button" class="settlement-market-toggle" aria-expanded="true"><b>ET Handicap</b></button></th><td>Manual - Other | period not played</td><td>1 / 1</td><td class="ta-right"><b>7 / 7</b></td><td><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">19:58</time></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+<tr><td>−0.50</td><td><div class="grade-pane"><span class="grade-token">Home <b>Refund</b></span><span class="grade-token">Away <b>Refund</b></span></div></td><td>Manual - Other | period not played</td><td>Void <span class="n">20</span></td><td class="ta-right">7 / 7</td><td><a href="#s4" title="Open history"><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">19:58</time></a></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+</tbody>
+</table>
+</div>
+  </main>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>已評定的盤口線數／盤口線總數；作廢的盤口線也算已評定（R07-01、R07-15）。Bets 為本場已決定的關數／下注的關數（R07-09～11、R07-23）。</span></li>
+  <li><span class="n">2</span><span>原定開賽後 72 小時。此後官方或來源對賽果、評定的變更不再回滾重算，InSports 自身的錯誤不受此限（R07-20）。</span></li>
+  <li><span class="n">3</span><span>盤口線狀態：Awaiting（尚未評定，含評定衝突、裁定待覆核與回滾待覆核）、Graded（已評定）、Void（已作廢）。一次選一項，再點一次取消；數字為盤口線數（R07-01～02、R07-15）。</span></li>
+  <li><span class="n">4</span><span>需要處理的事項，與盤口線狀態分開篩選：Grade conflict（內外評定不一致，R07-01）、Ruling in review（裁定已提出，等待另一人覆核，R04-19）、Rollback in review（已結算的盤口線已回滾，等待另一人覆核，R07-19）。</span></li>
+  <li><span class="n">5</span><span>盤口線依玩法分組，分為玩法列與盤口線列，玩法列可收合。盤口線列列出盤口線數值，沒有盤口線數值的玩法（1X2、波膽）列「—」（R01-17）。</span></li>
+  <li><span class="n">6</span><span>每個投注項及其評定：Win、Win half、Push、Lose half、Lose、Refund，緬甸讓分與緬甸大小另有 Partial；例如大小 3.00 在總進球 3 時為 Push。尚未評定時以虛線框與「—」表示（R07-01、R07-04、R07-07、R07-15）。</span></li>
+  <li><span class="n">7</span><span>評定的依據：賽果（例如 2–1）、外部評定來源名稱、Manual（人工評定），或人工作廢的原因與說明；尚未評定時為「—」。玩法列只有一種依據時直接列出（R07-01～02、R07-13、R07-17）。</span></li>
+  <li><span class="n">8</span><span>玩法列為已評定／總盤口線數；盤口線列為盤口線狀態，有待處理事項時以「·」接在狀態後（R07-01、R07-15）。</span></li>
+  <li><span class="n">9</span><span>已決定的關數／下注的關數，玩法列與盤口線列各自計算；同一張過關若在同玩法有多條盤口線的關，玩法列只計一次。回滾的關回到未決（R07-09～11、R07-19、R07-23）。</span></li>
+  <li><span class="n">10</span><span>盤口線最近一次評定的時間，點選開啟評定歷程（畫面 4）；玩法列取組內最新，不提供連結。尚未評定但已有紀錄（評定衝突、裁定或回滾待覆核）時顯示 History 連結；沒有任何紀錄時為「—」（R04-19、R07-01、R07-19）。</span></li>
+  <li><span class="n">11</span><span>按鈕依狀態顯示：<ul class="tight">
+    <li>盤口線列：Awaiting 且沒有待處理事項時提供 Grade（畫面 2）與 Void（畫面 3）；有待處理事項時（不論 Awaiting 或 Graded）只提供 Review，依事項比對評定、提出裁定或覆核（畫面 5、畫面 6）；Graded 與 Void 只提供 Rollback：已評定的盤口線須先回滾才能重新評定或作廢，已作廢的盤口線也以回滾撤回作廢。</li>
+    <li>玩法列：組內全部 Graded 或全部 Void、依據相同且都沒有待處理事項時提供 Rollback（畫面 7）；整個玩法一起回滾、等待覆核時，只在玩法列提供 Review（畫面 6）；組內全部 Awaiting 且都沒有待處理事項時提供 Void，範圍為該玩法全部盤口線（畫面 3）；其餘情況（狀態混合、依據不同或有待處理事項）不提供操作，改在盤口線列操作。</li>
+  </ul>（R04-19、R07-01、R07-17、R07-19）</span></li>
+  <li><span class="n">12</span><span>組內盤口線的依據不同時，逐一列出依據並在下方註明盤口線數，例如 1–1 一條、2–1 三條（R07-01、R07-13）。</span></li>
+  <li><span class="n">13</span><span>提前結算：比分 1–1 時大 1.50 已確定，依穩定的統一滾球比分評定，不等時段結束（R07-13）。</span></li>
+  <li><span class="n">14</span><span>已結算的盤口線提出回滾後回到 Awaiting：投注項評定清空、注單回到未決，原本的評定保留在歷程；另一人以 Review 核准或駁回（畫面 6 範例 2），駁回時以原評定重新結算（R04-19、R07-19）。</span></li>
+  <li><span class="n">15</span><span>波膽的比分是投注項，全部列出；「Other」涵蓋開盤時未列出的比分，範圍於開盤時確定（R01-21、R07-03）。</span></li>
+  <li><span class="n">16</span><span>由外部評定來源涵蓋的盤口線，依據列出評定來源名稱；送達即結算，不等統一賽果穩定（R07-01～02）。</span></li>
+  <li><span class="n">17</span><span>外部評定與內部評定有任一投注項的結果不同，盤口線不結算；以 Review 比對兩者並提出裁定（畫面 5，R07-01）。</span></li>
+  <li><span class="n">18</span><span>裁定已提出、等待另一人覆核，期間盤口線維持未評定；覆核者以 Review 查看裁定內容後核准或駁回（畫面 6），提出者不能自行覆核（R04-19、R07-01）。</span></li>
+  <li><span class="n">19</span><span>裁定經覆核通過後依裁定結算，依據列為 Manual（R04-19、R07-01）。</span></li>
+  <li><span class="n">20</span><span>人工作廢後所有投注項評定為 Refund，依據列出作廢原因與說明，例如原因 Other、說明加時賽未進行。作廢退款也是已結算的結果，可以回滾（R07-15、R07-17、R07-19）。</span></li>
+  <li><span class="n">21</span><span>已依外部評定結算後，內部評定才送達且結果不同（或來源事後更正評定）：盤口線維持已結算並標示 Grade conflict，以 Review 提出裁定（畫面 5 範例 2）；受終局性限制（R07-01、R07-20）。</span></li>
+</ol>
+<h2 id="s2">畫面 2：人工評定</h2>
+<div lang="en" class="frame">
+  <header class="top"><nav aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../layout.html">Matches</a> › <a href="settlement.html#s1">Settlement</a> › Match Settlement</nav><span>Language: English ▾ · ops.user ▾</span></header>
+  <main class="main settlement-workspace">
+<div class="page-head"><div><a href="settlement.html#s1">‹ Back to Settlement</a><h3>Match Settlement</h3><div class="sub">One grade per offered line of the match.</div></div><div class="source-heading"><a class="btn" href="match-detail.html#s1">Detail</a><a class="btn" href="match-commentary-history.html#s1">Commentary</a><a class="btn" href="match-result.html#s1">Result</a><a class="btn" href="match-odds.html#s1">Odds</a><a class="btn" href="match-odds-history.html#s1">Odds History</a><span class="btn pri" aria-current="page">Settlement</span></div></div>
+<div class="match-context settlement-context"><div><div class="match-team"><b>Pohang Steelers</b><span class="ids">C-10644</span></div><div class="match-team"><b>Gamba Osaka</b><span class="ids">C-7338</span></div><div class="l2">AFC Champions League Elite · M-270101 · Kickoff 2026-11-30 18:00 · Ended</div></div></div>
+<div class="fixture-scroll" tabindex="0" role="region" aria-label="Markets and lines">
+<table class="grid result-bordered settlement-grid settlement-market-lines">
+<thead><tr><th scope="col">Line</th><th scope="col">Outcomes <span class="n">1</span></th><th scope="col">Grading</th><th scope="col">Lines</th><th scope="col" class="ta-right">Bets</th><th scope="col">Last graded</th><th scope="col">Actions</th></tr></thead>
+<tbody><tr class="result-band"><th scope="rowgroup" colspan="2"><button type="button" class="settlement-market-toggle" aria-expanded="true"><b>Corner Over/Under</b></button></th><td>—</td><td>0 / 2</td><td class="ta-right"><b>0 / 5</b></td><td>—</td><td><div class="settlement-line-actions"><a class="btn" href="#s3">Void</a></div></td></tr>
+<tr><td>9.50</td><td><div class="grade-pane"><span class="grade-token waiting">Over <b>—</b></span><span class="grade-token waiting">Under <b>—</b></span></div></td><td>—</td><td>Awaiting</td><td class="ta-right">0 / 3</td><td>—</td><td><div class="settlement-line-actions"><button type="button" class="btn pri" aria-expanded="true">Grade</button><a class="btn" href="#s3">Void</a></div></td></tr>
+<tr class="editor-row"><td colspan="7"><div class="grade-editor"><div><b>Manual grade — Over/Under 9.50</b> <span class="n">2</span></div><p class="l2">Choose a grade for each selection.</p><div class="filters settlement-filters"><div class="f"><label>Over</label><select class="box"><option>—</option><option>Win</option><option>Lose</option></select></div><div class="f"><label>Under</label><select class="box"><option>—</option><option>Win</option><option>Lose</option></select></div> <span class="n">3</span></div><div class="form"><label class="f full"><span>Basis</span><input class="box full" type="text" placeholder="Basis for the manual grade"></label></div><div class="settlement-line-actions"><button class="btn pri" type="button" disabled>Save grade</button><a class="btn" href="#s1">Cancel</a></div> <span class="n">4</span></div></td></tr></tbody>
+</table>
+</div>
+  </main>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>同畫面 1 的頁面，只節錄角球大小 9.50 這組。Awaiting 且沒有待處理事項的盤口線按 Grade，在該盤口線下方展開人工評定，同時只開一條（R07-01～02）。</span></li>
+  <li><span class="n">2</span><span>只處理這條盤口線，不改統一賽果，也不影響同玩法的其他盤口線（R07-01）。</span></li>
+  <li><span class="n">3</span><span>逐項選擇評定，選項只限該盤口線可能的結果：9.50 為半球盤，只有 Win、Lose（R07-01、R07-04）。</span></li>
+  <li><span class="n">4</span><span>每個投注項都選定評定且填寫依據後才能儲存。儲存後直接套用評定並結算，不需另一人覆核，因為這條盤口線還沒有已結算的注單；依據列為 Manual，記錄人員、時間與依據並記入歷程（畫面 4，R04-19、R07-01～02）。</span></li>
+</ol>
+<h2 id="s3">畫面 3：作廢</h2>
+<h3 class="example">範例 1：作廢整個玩法</h3>
+<div lang="en" class="frame">
+  <header class="top"><nav aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../layout.html">Matches</a> › <a href="settlement.html#s1">Settlement</a> › Match Settlement</nav><span>Language: English ▾ · ops.user ▾</span></header>
+  <main class="main settlement-workspace">
+<div class="page-head"><div><a href="settlement.html#s1">‹ Back to Settlement</a><h3>Match Settlement</h3><div class="sub">One grade per offered line of the match.</div></div><div class="source-heading"><a class="btn" href="match-detail.html#s1">Detail</a><a class="btn" href="match-commentary-history.html#s1">Commentary</a><a class="btn" href="match-result.html#s1">Result</a><a class="btn" href="match-odds.html#s1">Odds</a><a class="btn" href="match-odds-history.html#s1">Odds History</a><span class="btn pri" aria-current="page">Settlement</span></div></div>
+<div class="match-context settlement-context"><div><div class="match-team"><b>Pohang Steelers</b><span class="ids">C-10644</span></div><div class="match-team"><b>Gamba Osaka</b><span class="ids">C-7338</span></div><div class="l2">AFC Champions League Elite · M-270101 · Kickoff 2026-11-30 18:00 · Ended</div></div></div>
+<div class="fixture-scroll" tabindex="0" role="region" aria-label="Markets and lines">
+<table class="grid result-bordered settlement-grid settlement-market-lines">
+<thead><tr><th scope="col">Line <span class="n">1</span></th><th scope="col">Outcomes</th><th scope="col">Grading</th><th scope="col">Lines</th><th scope="col" class="ta-right">Bets</th><th scope="col">Last graded</th><th scope="col">Actions</th></tr></thead>
+<tbody><tr class="result-band"><th scope="rowgroup" colspan="2"><button type="button" class="settlement-market-toggle" aria-expanded="true"><b>Corner Over/Under</b></button></th><td>—</td><td>0 / 2</td><td class="ta-right"><b>0 / 5</b></td><td>—</td><td><div class="settlement-line-actions"><button type="button" class="btn" aria-expanded="true">Void</button></div></td></tr>
+<tr class="editor-row"><td colspan="7"><div class="grade-editor"><div><b>Void market — Corner Over/Under (all lines)</b> <span class="n">2</span></div><dl class="settlement-metrics"><div><dt>Lines</dt><dd>2</dd></div><div><dt>Bets</dt><dd>5</dd></div></dl><div class="form"><label class="f"><span>Reason <span class="n">3</span></span><select class="box"><option>Choose a reason</option><option>Wrong odds</option><option>Wrong line</option><option>Wrong event mapping</option><option>Abnormal betting</option><option>Other</option></select></label><label class="f full"><span>Description</span><input class="box full" type="text" placeholder="Required when the reason is Other"></label></div><div class="settlement-line-actions"><button class="btn pri" type="button" disabled>Confirm void</button><a class="btn" href="#s1">Cancel</a></div> <span class="n">4</span></div></td></tr>
+<tr><td>9.50</td><td><div class="grade-pane"><span class="grade-token waiting">Over <b>—</b></span><span class="grade-token waiting">Under <b>—</b></span></div></td><td>—</td><td>Awaiting</td><td class="ta-right">0 / 3</td><td>—</td><td><div class="settlement-line-actions"><a class="btn pri" href="#s2">Grade</a><a class="btn" href="#s3">Void</a></div></td></tr>
+<tr><td>10.50</td><td><div class="grade-pane"><span class="grade-token waiting">Over <b>—</b></span><span class="grade-token waiting">Under <b>—</b></span></div></td><td>—</td><td>Awaiting</td><td class="ta-right">0 / 2</td><td>—</td><td><div class="settlement-line-actions"><a class="btn pri" href="#s2">Grade</a><a class="btn" href="#s3">Void</a></div></td></tr>
+</tbody>
+</table>
+</div>
+  </main>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>同畫面 1 的頁面，只節錄角球大小這組。玩法列的 Void 只在組內全部 Awaiting 且都沒有待處理事項時提供，按下後在玩法列下方展開作廢；同時只開一個編輯區（R07-17）。</span></li>
+  <li><span class="n">2</span><span>範圍是該玩法全部盤口線，包括被篩選隱藏的盤口線；Lines 與 Bets 是範圍內的盤口線數與注單數（R07-17）。</span></li>
+  <li><span class="n">3</span><span>原因限錯誤賠率、錯誤盤口線、錯誤賽事對應、異常投注與其他；選其他必填說明。原因對經銷商可見（R07-17）。</span></li>
+  <li><span class="n">4</span><span>選定原因（選其他時另填說明）後才能確認。確認後直接生效，不需另一人覆核：範圍內盤口線改為 Void，所有投注項評定為 Refund，依據列為「Manual - 原因」，選其他時接上說明，例如畫面 1 的加時賽讓分；記錄人員、時間與原因並記入歷程（畫面 4）。過關中作廢的關倍率為 1，同場過關依剩餘投注項重新計價（R07-09～11、R07-15、R07-17、R07-24）。</span></li>
+</ol>
+<h3 class="example">範例 2：作廢單條盤口線</h3>
+<div lang="en" class="frame">
+  <header class="top"><nav aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../layout.html">Matches</a> › <a href="settlement.html#s1">Settlement</a> › Match Settlement</nav><span>Language: English ▾ · ops.user ▾</span></header>
+  <main class="main settlement-workspace">
+<div class="page-head"><div><a href="settlement.html#s1">‹ Back to Settlement</a><h3>Match Settlement</h3><div class="sub">One grade per offered line of the match.</div></div><div class="source-heading"><a class="btn" href="match-detail.html#s1">Detail</a><a class="btn" href="match-commentary-history.html#s1">Commentary</a><a class="btn" href="match-result.html#s1">Result</a><a class="btn" href="match-odds.html#s1">Odds</a><a class="btn" href="match-odds-history.html#s1">Odds History</a><span class="btn pri" aria-current="page">Settlement</span></div></div>
+<div class="match-context settlement-context"><div><div class="match-team"><b>Pohang Steelers</b><span class="ids">C-10644</span></div><div class="match-team"><b>Gamba Osaka</b><span class="ids">C-7338</span></div><div class="l2">AFC Champions League Elite · M-270101 · Kickoff 2026-11-30 18:00 · Ended</div></div></div>
+<div class="fixture-scroll" tabindex="0" role="region" aria-label="Markets and lines">
+<table class="grid result-bordered settlement-grid settlement-market-lines">
+<thead><tr><th scope="col">Line</th><th scope="col">Outcomes</th><th scope="col">Grading</th><th scope="col">Lines</th><th scope="col" class="ta-right">Bets</th><th scope="col">Last graded</th><th scope="col">Actions</th></tr></thead>
+<tbody><tr class="result-band"><th scope="rowgroup" colspan="2"><button type="button" class="settlement-market-toggle" aria-expanded="true"><b>Corner Over/Under</b></button></th><td>—</td><td>0 / 2</td><td class="ta-right"><b>0 / 5</b></td><td>—</td><td><div class="settlement-line-actions"><a class="btn" href="#s3">Void</a></div></td></tr>
+<tr><td>9.50</td><td><div class="grade-pane"><span class="grade-token waiting">Over <b>—</b></span><span class="grade-token waiting">Under <b>—</b></span></div></td><td>—</td><td>Awaiting</td><td class="ta-right">0 / 3</td><td>—</td><td><div class="settlement-line-actions"><a class="btn pri" href="#s2">Grade</a><button type="button" class="btn" aria-expanded="true">Void</button></div></td></tr>
+<tr class="editor-row"><td colspan="7"><div class="grade-editor"><div><b>Void line — Corner Over/Under 9.50</b> <span class="n">1</span></div><dl class="settlement-metrics"><div><dt>Lines</dt><dd>1</dd></div><div><dt>Bets</dt><dd>3</dd></div></dl><div class="form"><label class="f"><span>Reason <span class="n">2</span></span><select class="box"><option>Choose a reason</option><option>Wrong odds</option><option>Wrong line</option><option>Wrong event mapping</option><option>Abnormal betting</option><option>Other</option></select></label><label class="f full"><span>Description</span><input class="box full" type="text" placeholder="Required when the reason is Other"></label></div><div class="settlement-line-actions"><button class="btn pri" type="button" disabled>Confirm void</button><a class="btn" href="#s1">Cancel</a></div> <span class="n">3</span></div></td></tr>
+<tr><td>10.50</td><td><div class="grade-pane"><span class="grade-token waiting">Over <b>—</b></span><span class="grade-token waiting">Under <b>—</b></span></div></td><td>—</td><td>Awaiting</td><td class="ta-right">0 / 2</td><td>—</td><td><div class="settlement-line-actions"><a class="btn pri" href="#s2">Grade</a><a class="btn" href="#s3">Void</a></div></td></tr>
+</tbody>
+</table>
+</div>
+  </main>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>盤口線列的 Void 只在 Awaiting 且沒有待處理事項時提供，按下後在該盤口線下方展開作廢；範圍只有這條盤口線，不影響同玩法的其他盤口線（R07-17）。</span></li>
+  <li><span class="n">2</span><span>原因與說明同範例 1（R07-17）。</span></li>
+  <li><span class="n">3</span><span>確認後的效果同範例 1，只套用在這條盤口線（R07-15、R07-17）。</span></li>
+</ol>
+<h2 id="s4">畫面 4：評定歷程</h2>
+<h3 class="example">範例 1：已結算後提出回滾</h3>
+<div lang="en" class="frame">
+  <div class="backdrop"><div class="modal">
+    <div class="mh"><span>History</span><a href="#s1" aria-label="Close">×</a></div>
+    <div class="mb">
+<div class="bar"><b>Over/Under 2.25</b><span>Awaiting · Rollback in review <span class="n">1</span></span></div><p class="l2">Pohang Steelers vs Gamba Osaka · M-270101</p><table class="grid result-bordered settlement-grid"><thead><tr><th scope="col">Time</th><th scope="col">Event <span class="n">2</span></th><th scope="col">Outcomes</th><th scope="col">Basis</th><th scope="col">By</th></tr></thead><tbody><tr><td><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">2026-11-30 19:58</time></td><td>Graded · 13 bets settled</td><td><div class="grade-pane"><span class="grade-token">Over <b>Win</b></span><span class="grade-token">Under <b>Lose</b></span></div></td><td>2–1</td><td>System</td></tr><tr><td><time datetime="2026-11-30T20:30Z" title="2026-11-30 20:30">2026-11-30 20:30</time></td><td>Rollback submitted · 13 bets rolled back</td><td><div class="grade-pane"><span class="grade-token">Over <b>Lose half</b></span><span class="grade-token">Under <b>Win half</b></span></div></td><td>Home goal at 88' disallowed in the official report; FT 1–1.</td><td>ops.amy</td></tr></tbody></table>
+    </div>
+    <div class="mf"><a class="btn" href="#s1">Close</a></div>
+  </div></div>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>從盤口線 Last graded 的時間或 History 連結開啟，標題列出盤口線與目前狀態（R07-01、R07-19）。</span></li>
+  <li><span class="n">2</span><span>依時間列出這條盤口線的每一次紀錄：評定與結算、收到的評定、評定衝突、提出與覆核裁定、回滾、作廢；每筆記錄時間、各投注項的評定、依據與執行者，系統自動評定記為 System，外部評定記為來源名稱。新的紀錄不覆蓋舊的，原本的評定保留可查（R04-19、R07-01、R07-17、R07-19）。</span></li>
+</ol>
+<h3 class="example">範例 2：評定衝突與裁定</h3>
+<div lang="en" class="frame">
+  <div class="backdrop"><div class="modal">
+    <div class="mh"><span>History</span><a href="#s1" aria-label="Close">×</a></div>
+    <div class="mb">
+<div class="bar"><b>Booking Handicap −1.50</b><span>Awaiting · Ruling in review <span class="n">1</span></span></div><p class="l2">Pohang Steelers vs Gamba Osaka · M-270101</p><table class="grid result-bordered settlement-grid"><thead><tr><th scope="col">Time</th><th scope="col">Event <span class="n">2</span></th><th scope="col">Outcomes</th><th scope="col">Basis</th><th scope="col">By</th></tr></thead><tbody><tr><td><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">2026-11-30 19:58</time></td><td>Grade received</td><td><div class="grade-pane"><span class="grade-token">Home <b>Lose</b></span><span class="grade-token">Away <b>Win</b></span></div></td><td>Bookings 3–2</td><td>Internal</td></tr><tr><td><time datetime="2026-11-30T20:06Z" title="2026-11-30 20:06">2026-11-30 20:06</time></td><td>Grade received · Grade conflict</td><td><div class="grade-pane"><span class="grade-token">Home <b>Win</b></span><span class="grade-token">Away <b>Lose</b></span></div></td><td>{Provider} grade</td><td>{Provider}</td></tr><tr><td><time datetime="2026-11-30T20:12Z" title="2026-11-30 20:12">2026-11-30 20:12</time></td><td>Ruling submitted</td><td><div class="grade-pane"><span class="grade-token">Home <b>Lose</b></span><span class="grade-token">Away <b>Win</b></span></div></td><td>Official match report: 3 bookings for home, 2 for away.</td><td>ops.amy</td></tr></tbody></table>
+    </div>
+    <div class="mf"><a class="btn" href="#s1">Close</a></div>
+  </div></div>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>評定衝突的盤口線，從 History 連結開啟（R07-01）。</span></li>
+  <li><span class="n">2</span><span>內部評定與外部評定各記一筆；兩者不同時記為評定衝突，盤口線不結算。提出的裁定記錄提出人與依據，覆核後再記一筆核准或駁回（R04-19、R07-01）。</span></li>
+</ol>
+<h2 id="s5">畫面 5：評定衝突</h2>
+<h3 class="example">範例 1：尚未結算的盤口線</h3>
+<div lang="en" class="frame">
+  <header class="top"><nav aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../layout.html">Matches</a> › <a href="settlement.html#s1">Settlement</a> › Match Settlement</nav><span>Language: English ▾ · ops.user ▾</span></header>
+  <main class="main settlement-workspace">
+<div class="page-head"><div><a href="settlement.html#s1">‹ Back to Settlement</a><h3>Match Settlement</h3><div class="sub">One grade per offered line of the match.</div></div><div class="source-heading"><a class="btn" href="match-detail.html#s1">Detail</a><a class="btn" href="match-commentary-history.html#s1">Commentary</a><a class="btn" href="match-result.html#s1">Result</a><a class="btn" href="match-odds.html#s1">Odds</a><a class="btn" href="match-odds-history.html#s1">Odds History</a><span class="btn pri" aria-current="page">Settlement</span></div></div>
+<div class="match-context settlement-context"><div><div class="match-team"><b>Pohang Steelers</b><span class="ids">C-10644</span></div><div class="match-team"><b>Gamba Osaka</b><span class="ids">C-7338</span></div><div class="l2">AFC Champions League Elite · M-270101 · Kickoff 2026-11-30 18:00 · Ended</div></div></div>
+<div class="fixture-scroll" tabindex="0" role="region" aria-label="Markets and lines">
+<table class="grid result-bordered settlement-grid settlement-market-lines">
+<thead><tr><th scope="col">Line</th><th scope="col">Outcomes</th><th scope="col">Grading</th><th scope="col">Lines</th><th scope="col" class="ta-right">Bets</th><th scope="col">Last graded</th><th scope="col">Actions</th></tr></thead>
+<tbody><tr class="result-band"><th scope="rowgroup" colspan="2"><button type="button" class="settlement-market-toggle" aria-expanded="true"><b>Booking Handicap</b></button></th><td>Manual</td><td>1 / 3</td><td class="ta-right"><b>5 / 12</b></td><td><time datetime="2026-11-30T20:20Z" title="2026-11-30 20:20">20:20</time></td><td></td></tr>
+<tr><td>−0.50</td><td><div class="grade-pane"><span class="grade-token waiting">Home <b>—</b></span><span class="grade-token waiting">Away <b>—</b></span></div></td><td>—</td><td>Awaiting · Grade conflict</td><td class="ta-right">0 / 4</td><td><a href="#s4">History</a></td><td><div class="settlement-line-actions"><button type="button" class="btn pri" aria-expanded="true">Review</button></div></td></tr>
+<tr class="editor-row"><td colspan="7"><div class="grade-editor"><div><b>Grade conflict — Booking Handicap −0.50</b> <span class="n">1</span></div>
+<table class="grid result-bordered settlement-grid"><thead><tr><th scope="col">Grading <span class="n">2</span></th><th scope="col">Outcomes</th><th scope="col">Basis</th><th scope="col">Received</th></tr></thead><tbody>
+<tr><td>Internal</td><td><div class="grade-pane"><span class="grade-token">Home <b>Win</b></span><span class="grade-token">Away <b>Lose</b></span></div></td><td>Bookings 3–2</td><td><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">19:58</time></td></tr>
+<tr><td>{Provider}</td><td><div class="grade-pane"><span class="grade-token">Home <b>Lose</b></span><span class="grade-token">Away <b>Win</b></span></div></td><td>{Provider} grade</td><td><time datetime="2026-11-30T20:05Z" title="2026-11-30 20:05">20:05</time></td></tr>
+</tbody></table>
+<div class="settlement-line-actions"><button type="button" class="btn">Apply Internal</button><button type="button" class="btn">Apply {Provider}</button> <span class="n">3</span></div>
+<div class="filters settlement-filters"><div class="f"><label>Home</label><select class="box"><option>Win</option><option>—</option><option>Lose</option></select></div><div class="f"><label>Away</label><select class="box"><option>Lose</option><option>—</option><option>Win</option></select></div> <span class="n">4</span></div>
+<div class="form"><label class="f full"><span>Basis</span><input class="box full" type="text" value="Official match report: 3 bookings for home, 2 for away."></label></div>
+<div class="settlement-line-actions"><button class="btn pri" type="button">Submit for review</button><a class="btn" href="#s3">Void</a><a class="btn" href="#s1">Cancel</a> <span class="n">5</span></div></div></td></tr>
+<tr><td>−1.50</td><td><div class="grade-pane"><span class="grade-token waiting">Home <b>—</b></span><span class="grade-token waiting">Away <b>—</b></span></div></td><td>—</td><td>Awaiting · Ruling in review</td><td class="ta-right">0 / 3</td><td><a href="#s4">History</a></td><td><div class="settlement-line-actions"><a class="btn pri" href="#s6">Review</a></div></td></tr>
+<tr><td>+0.50</td><td><div class="grade-pane"><span class="grade-token">Home <b>Win</b></span><span class="grade-token">Away <b>Lose</b></span></div></td><td>Manual</td><td>Graded</td><td class="ta-right">5 / 5</td><td><a href="#s4" title="Open history"><time datetime="2026-11-30T20:20Z" title="2026-11-30 20:20">20:20</time></a></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr></tbody>
+</table>
+</div>
+  </main>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>同畫面 1 的頁面，只節錄訂牌讓分這組。外部評定與內部評定有任一投注項的結果不同時，盤口線不結算、狀態為 Awaiting · Grade conflict；按 Review 在盤口線下方展開，同時只開一個編輯區（R07-01）。</span></li>
+  <li><span class="n">2</span><span>並列這條盤口線收到的評定作為參考：內部評定與其所用的穩定賽果，以及外部評定來源的評定與送達時間（R07-01）。</span></li>
+  <li><span class="n">3</span><span>按 Apply 把該評定填入下方表單，之後仍可逐項修改；本例已套用內部評定（R07-01）。</span></li>
+  <li><span class="n">4</span><span>逐項選擇評定，選項只限該盤口線可能的結果，同畫面 2（R07-01、R07-04）。</span></li>
+  <li><span class="n">5</span><span>每個投注項都選定評定且填寫依據後才能送出。Submit for review 送出裁定，盤口線改為 Awaiting · Ruling in review，等待另一人覆核，通過後依裁定結算、依據列為 Manual（R04-19、R07-01）。Void 改為作廢這條盤口線，展開同畫面 3 的作廢，不需覆核（R07-17）。</span></li>
+</ol>
+<h3 class="example">範例 2：已結算的盤口線</h3>
+<div lang="en" class="frame">
+  <header class="top"><nav aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../layout.html">Matches</a> › <a href="settlement.html#s1">Settlement</a> › Match Settlement</nav><span>Language: English ▾ · ops.user ▾</span></header>
+  <main class="main settlement-workspace">
+<div class="page-head"><div><a href="settlement.html#s1">‹ Back to Settlement</a><h3>Match Settlement</h3><div class="sub">One grade per offered line of the match.</div></div><div class="source-heading"><a class="btn" href="match-detail.html#s1">Detail</a><a class="btn" href="match-commentary-history.html#s1">Commentary</a><a class="btn" href="match-result.html#s1">Result</a><a class="btn" href="match-odds.html#s1">Odds</a><a class="btn" href="match-odds-history.html#s1">Odds History</a><span class="btn pri" aria-current="page">Settlement</span></div></div>
+<div class="match-context settlement-context"><div><div class="match-team"><b>Pohang Steelers</b><span class="ids">C-10644</span></div><div class="match-team"><b>Gamba Osaka</b><span class="ids">C-7338</span></div><div class="l2">AFC Champions League Elite · M-270101 · Kickoff 2026-11-30 18:00 · Ended</div></div></div>
+<div class="fixture-scroll" tabindex="0" role="region" aria-label="Markets and lines">
+<table class="grid result-bordered settlement-grid settlement-market-lines">
+<thead><tr><th scope="col">Line</th><th scope="col">Outcomes</th><th scope="col">Grading</th><th scope="col">Lines</th><th scope="col" class="ta-right">Bets</th><th scope="col">Last graded</th><th scope="col">Actions</th></tr></thead>
+<tbody><tr class="result-band"><th scope="rowgroup" colspan="2"><button type="button" class="settlement-market-toggle" aria-expanded="true"><b>Corner Handicap</b></button></th><td>{Provider}</td><td>2 / 2</td><td class="ta-right"><b>10 / 10</b></td><td><time datetime="2026-11-30T20:03Z" title="2026-11-30 20:03">20:03</time></td><td></td></tr>
+<tr><td>−1.50</td><td><div class="grade-pane"><span class="grade-token">Home <b>Win</b></span><span class="grade-token">Away <b>Lose</b></span></div></td><td>{Provider}</td><td>Graded</td><td class="ta-right">6 / 6</td><td><a href="#s4" title="Open history"><time datetime="2026-11-30T20:03Z" title="2026-11-30 20:03">20:03</time></a></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+<tr><td>−0.50</td><td><div class="grade-pane"><span class="grade-token">Home <b>Lose</b></span><span class="grade-token">Away <b>Win</b></span></div></td><td>{Provider}</td><td>Graded · Grade conflict</td><td class="ta-right">4 / 4</td><td><a href="#s4" title="Open history"><time datetime="2026-11-30T20:03Z" title="2026-11-30 20:03">20:03</time></a></td><td><div class="settlement-line-actions"><button type="button" class="btn pri" aria-expanded="true">Review</button></div></td></tr>
+<tr class="editor-row"><td colspan="7"><div class="grade-editor"><div><b>Grade conflict — Corner Handicap −0.50</b> <span class="n">1</span></div>
+<dl class="settlement-metrics"><div><dt>Bets settled</dt><dd>4</dd></div><div><dt>Corrections until</dt><dd><time datetime="2026-12-03T18:00Z">2026-12-03 18:00</time></dd></div></dl>
+<table class="grid result-bordered settlement-grid"><thead><tr><th scope="col">Grading <span class="n">2</span></th><th scope="col">Outcomes</th><th scope="col">Basis</th><th scope="col">Received</th></tr></thead><tbody>
+<tr><td><b>Current</b></td><td><div class="grade-pane"><span class="grade-token">Home <b>Lose</b></span><span class="grade-token">Away <b>Win</b></span></div></td><td>{Provider}</td><td><time datetime="2026-11-30T20:03Z" title="2026-11-30 20:03">20:03</time></td></tr>
+<tr><td>Internal</td><td><div class="grade-pane"><span class="grade-token">Home <b>Win</b></span><span class="grade-token">Away <b>Lose</b></span></div></td><td>Corners 6–5</td><td><time datetime="2026-11-30T20:09Z" title="2026-11-30 20:09">20:09</time></td></tr>
+</tbody></table>
+<div class="settlement-line-actions"><button type="button" class="btn">Apply Internal</button><button type="button" class="btn">Apply {Provider}</button></div>
+<div class="filters settlement-filters"><div class="f"><label>Home</label><select class="box"><option>Win</option><option>Win half</option><option>Push</option><option>Lose half</option><option>Lose</option></select></div><div class="f"><label>Away</label><select class="box"><option>Lose</option><option>Win</option><option>Win half</option><option>Push</option><option>Lose half</option></select></div> <span class="n">3</span></div>
+<div class="form"><label class="f full"><span>Basis</span><input class="box full" type="text" value="Official corner count 6–5; home covers −0.5."></label></div>
+<div class="settlement-line-actions"><button class="btn pri" type="button">Submit for review</button><a class="btn" href="#s1">Cancel</a> <span class="n">4</span></div></div></td></tr></tbody>
+</table>
+</div>
+  </main>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>已依外部評定結算後，內部評定才送達且結果不同（或來源事後更正評定），盤口線維持 Graded 並標示 Grade conflict；按 Review 展開。上方列出已結算的注單數與更正期限（R07-01、R07-20）。</span></li>
+  <li><span class="n">2</span><span>第一列是目前用來結算的評定，下方是之後收到的不同評定（R07-01）。</span></li>
+  <li><span class="n">3</span><span>Apply 與逐項選擇同範例 1；本例已套用內部評定（R07-01、R07-04）。</span></li>
+  <li><span class="n">4</span><span>每個投注項都選定評定且填寫依據後才能送出。裁定與目前評定不同時，送出即回滾：注單回到未結算並標記已回滾，錢包不動，盤口線改為 Awaiting · Ruling in review；覆核通過後以裁定重新結算，只入帳或扣回差額，駁回則以原評定重新結算、差額 0。裁定與目前評定相同時不回滾，覆核通過後只解除衝突。已結算的盤口線不提供 Void，須先回滾（R04-19、R07-01、R07-19）。</span></li>
+</ol>
+<h2 id="s6">畫面 6：覆核</h2>
+<h3 class="example">範例 1：覆核評定衝突的裁定</h3>
+<div lang="en" class="frame">
+  <header class="top"><nav aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../layout.html">Matches</a> › <a href="settlement.html#s1">Settlement</a> › Match Settlement</nav><span>Language: English ▾ · ops.user ▾</span></header>
+  <main class="main settlement-workspace">
+<div class="page-head"><div><a href="settlement.html#s1">‹ Back to Settlement</a><h3>Match Settlement</h3><div class="sub">One grade per offered line of the match.</div></div><div class="source-heading"><a class="btn" href="match-detail.html#s1">Detail</a><a class="btn" href="match-commentary-history.html#s1">Commentary</a><a class="btn" href="match-result.html#s1">Result</a><a class="btn" href="match-odds.html#s1">Odds</a><a class="btn" href="match-odds-history.html#s1">Odds History</a><span class="btn pri" aria-current="page">Settlement</span></div></div>
+<div class="match-context settlement-context"><div><div class="match-team"><b>Pohang Steelers</b><span class="ids">C-10644</span></div><div class="match-team"><b>Gamba Osaka</b><span class="ids">C-7338</span></div><div class="l2">AFC Champions League Elite · M-270101 · Kickoff 2026-11-30 18:00 · Ended</div></div></div>
+<div class="fixture-scroll" tabindex="0" role="region" aria-label="Markets and lines">
+<table class="grid result-bordered settlement-grid settlement-market-lines">
+<thead><tr><th scope="col">Line</th><th scope="col">Outcomes</th><th scope="col">Grading</th><th scope="col">Lines</th><th scope="col" class="ta-right">Bets</th><th scope="col">Last graded</th><th scope="col">Actions</th></tr></thead>
+<tbody><tr class="result-band"><th scope="rowgroup" colspan="2"><button type="button" class="settlement-market-toggle" aria-expanded="true"><b>Booking Handicap</b></button></th><td>Manual</td><td>1 / 3</td><td class="ta-right"><b>5 / 12</b></td><td><time datetime="2026-11-30T20:20Z" title="2026-11-30 20:20">20:20</time></td><td></td></tr>
+<tr><td>−0.50</td><td><div class="grade-pane"><span class="grade-token waiting">Home <b>—</b></span><span class="grade-token waiting">Away <b>—</b></span></div></td><td>—</td><td>Awaiting · Grade conflict</td><td class="ta-right">0 / 4</td><td><a href="#s4">History</a></td><td><div class="settlement-line-actions"><a class="btn pri" href="#s5">Review</a></div></td></tr>
+<tr><td>−1.50</td><td><div class="grade-pane"><span class="grade-token waiting">Home <b>—</b></span><span class="grade-token waiting">Away <b>—</b></span></div></td><td>—</td><td>Awaiting · Ruling in review</td><td class="ta-right">0 / 3</td><td><a href="#s4">History</a></td><td><div class="settlement-line-actions"><button type="button" class="btn pri" aria-expanded="true">Review</button></div></td></tr>
+<tr class="editor-row"><td colspan="7"><div class="grade-editor"><div><b>Ruling in review — Booking Handicap −1.50</b> <span class="n">1</span></div>
+<dl class="settlement-metrics"><div><dt>Submitted by</dt><dd>ops.amy</dd></div><div><dt>Submitted</dt><dd><time datetime="2026-11-30T20:12Z" title="2026-11-30 20:12">20:12</time></dd></div><div><dt>Bets</dt><dd>3</dd></div></dl>
+<table class="grid result-bordered settlement-grid"><thead><tr><th scope="col">Grading <span class="n">2</span></th><th scope="col">Outcomes</th><th scope="col">Basis</th><th scope="col">Received</th></tr></thead><tbody>
+<tr><td><b>Ruling</b></td><td><div class="grade-pane"><span class="grade-token">Home <b>Lose</b></span><span class="grade-token">Away <b>Win</b></span></div></td><td>Official match report: 3 bookings for home, 2 for away.</td><td><time datetime="2026-11-30T20:12Z" title="2026-11-30 20:12">20:12</time></td></tr>
+<tr><td>Internal</td><td><div class="grade-pane"><span class="grade-token">Home <b>Lose</b></span><span class="grade-token">Away <b>Win</b></span></div></td><td>Bookings 3–2</td><td><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">19:58</time></td></tr>
+<tr><td>{Provider}</td><td><div class="grade-pane"><span class="grade-token">Home <b>Win</b></span><span class="grade-token">Away <b>Lose</b></span></div></td><td>{Provider} grade</td><td><time datetime="2026-11-30T20:06Z" title="2026-11-30 20:06">20:06</time></td></tr>
+</tbody></table>
+<div class="settlement-line-actions"><button class="btn pri" type="button">Approve</button><button class="btn" type="button">Reject</button><a class="btn" href="#s1">Cancel</a> <span class="n">3</span></div></div></td></tr>
+<tr><td>+0.50</td><td><div class="grade-pane"><span class="grade-token">Home <b>Win</b></span><span class="grade-token">Away <b>Lose</b></span></div></td><td>Manual</td><td>Graded</td><td class="ta-right">5 / 5</td><td><a href="#s4" title="Open history"><time datetime="2026-11-30T20:20Z" title="2026-11-30 20:20">20:20</time></a></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr></tbody>
+</table>
+</div>
+  </main>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>同畫面 1 的頁面，只節錄訂牌讓分這組。裁定已提出、等待覆核的盤口線按 Review，在盤口線下方展開；上方列出提出人、提出時間與範圍內的注單數（R04-19、R07-01）。</span></li>
+  <li><span class="n">2</span><span>第一列是送出的裁定：各投注項的評定與依據；下方並列這條盤口線收到的評定作為參考，同畫面 5（R07-01）。</span></li>
+  <li><span class="n">3</span><span>由提出人以外的人核准或駁回；提出人展開時只能查看，Approve 與 Reject 不可按。Approve 後依裁定結算，盤口線改為 Graded、依據列為 Manual；Reject 後裁定不生效，盤口線回到 Awaiting · Grade conflict，可重新提出。兩者都記錄覆核人與時間並記入歷程（畫面 4，R04-19、R07-01）。</span></li>
+</ol>
+<h3 class="example">範例 2：覆核回滾</h3>
+<div lang="en" class="frame">
+  <header class="top"><nav aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../layout.html">Matches</a> › <a href="settlement.html#s1">Settlement</a> › Match Settlement</nav><span>Language: English ▾ · ops.user ▾</span></header>
+  <main class="main settlement-workspace">
+<div class="page-head"><div><a href="settlement.html#s1">‹ Back to Settlement</a><h3>Match Settlement</h3><div class="sub">One grade per offered line of the match.</div></div><div class="source-heading"><a class="btn" href="match-detail.html#s1">Detail</a><a class="btn" href="match-commentary-history.html#s1">Commentary</a><a class="btn" href="match-result.html#s1">Result</a><a class="btn" href="match-odds.html#s1">Odds</a><a class="btn" href="match-odds-history.html#s1">Odds History</a><span class="btn pri" aria-current="page">Settlement</span></div></div>
+<div class="match-context settlement-context"><div><div class="match-team"><b>Pohang Steelers</b><span class="ids">C-10644</span></div><div class="match-team"><b>Gamba Osaka</b><span class="ids">C-7338</span></div><div class="l2">AFC Champions League Elite · M-270101 · Kickoff 2026-11-30 18:00 · Ended</div></div></div>
+<div class="fixture-scroll" tabindex="0" role="region" aria-label="Markets and lines">
+<table class="grid result-bordered settlement-grid settlement-market-lines">
+<thead><tr><th scope="col">Line</th><th scope="col">Outcomes</th><th scope="col">Grading</th><th scope="col">Lines</th><th scope="col" class="ta-right">Bets</th><th scope="col">Last graded</th><th scope="col">Actions</th></tr></thead>
+<tbody><tr class="result-band"><th scope="rowgroup" colspan="2"><button type="button" class="settlement-market-toggle" aria-expanded="true"><b>Over/Under</b></button></th><td><div class="grading-basis"><div>1–1<span class="l2">1 line</span></div><div>2–1<span class="l2">3 lines</span></div></div></td><td>4 / 5</td><td class="ta-right"><b>39 / 52</b></td><td><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">19:58</time></td><td></td></tr>
+<tr><td>1.50</td><td><div class="grade-pane"><span class="grade-token">Over <b>Win</b></span><span class="grade-token">Under <b>Lose</b></span></div></td><td>1–1</td><td>Graded</td><td class="ta-right">12 / 12</td><td><a href="#s4" title="Open history"><time datetime="2026-11-30T19:12Z" title="2026-11-30 19:12">19:12</time></a></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+<tr><td>1.75</td><td><div class="grade-pane"><span class="grade-token">Over <b>Win</b></span><span class="grade-token">Under <b>Lose</b></span></div></td><td>2–1</td><td>Graded</td><td class="ta-right">8 / 8</td><td><a href="#s4" title="Open history"><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">19:58</time></a></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+<tr><td>2.00</td><td><div class="grade-pane"><span class="grade-token">Over <b>Win</b></span><span class="grade-token">Under <b>Lose</b></span></div></td><td>2–1</td><td>Graded</td><td class="ta-right">10 / 10</td><td><a href="#s4" title="Open history"><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">19:58</time></a></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+<tr><td>2.25</td><td><div class="grade-pane"><span class="grade-token waiting">Over <b>—</b></span><span class="grade-token waiting">Under <b>—</b></span></div></td><td>—</td><td>Awaiting · Rollback in review</td><td class="ta-right">0 / 13</td><td><a href="#s4">History</a></td><td><div class="settlement-line-actions"><button type="button" class="btn pri" aria-expanded="true">Review</button></div></td></tr>
+<tr class="editor-row"><td colspan="7"><div class="grade-editor"><div><b>Rollback in review — Over/Under 2.25</b> <span class="n">1</span></div>
+<dl class="settlement-metrics"><div><dt>Submitted by</dt><dd>ops.amy</dd></div><div><dt>Submitted</dt><dd><time datetime="2026-11-30T20:30Z" title="2026-11-30 20:30">20:30</time></dd></div><div><dt>Bets rolled back</dt><dd>13</dd></div></dl>
+<table class="grid result-bordered settlement-grid"><thead><tr><th scope="col">Grading <span class="n">2</span></th><th scope="col">Outcomes</th><th scope="col">Basis</th><th scope="col">Time</th></tr></thead><tbody>
+<tr><td><b>New</b></td><td><div class="grade-pane"><span class="grade-token">Over <b>Lose half</b></span><span class="grade-token">Under <b>Win half</b></span></div></td><td>Home goal at 88' disallowed in the official report; FT 1–1.</td><td><time datetime="2026-11-30T20:30Z" title="2026-11-30 20:30">20:30</time></td></tr>
+<tr><td>Original</td><td><div class="grade-pane"><span class="grade-token">Over <b>Win</b></span><span class="grade-token">Under <b>Lose</b></span></div></td><td>2–1</td><td><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">19:58</time></td></tr>
+</tbody></table>
+<div class="settlement-line-actions"><button class="btn pri" type="button">Approve</button><button class="btn" type="button">Reject</button><a class="btn" href="#s1">Cancel</a> <span class="n">3</span></div></div></td></tr>
+<tr><td>3.00</td><td><div class="grade-pane"><span class="grade-token">Over <b>Push</b></span><span class="grade-token">Under <b>Push</b></span></div></td><td>2–1</td><td>Graded</td><td class="ta-right">9 / 9</td><td><a href="#s4" title="Open history"><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">19:58</time></a></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+</tbody>
+</table>
+</div>
+  </main>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>同畫面 1 的頁面，只節錄大小這組。回滾待覆核的盤口線按 Review 在下方展開；上方列出提出人、提出時間與已回滾的注單數。等待期間注單停留在已回滾，不可提前兌現（R07-19、R08-01）。</span></li>
+  <li><span class="n">2</span><span>第一列是回滾時提出的新評定與依據，第二列是原本的評定。本例更正為 1–1，總進球 2：大 2.25 的一半走盤、一半輸，改為 Lose half（R07-01、R07-04、R07-19）。</span></li>
+  <li><span class="n">3</span><span>由提出人以外的人核准或駁回，提出人只能查看。Approve 後以新評定重新結算，只入帳或扣回差額，盤口線改為 Graded、依據列為 Manual；Reject 後以原評定重新結算，差額 0，盤口線回到 Graded、依據仍為 2–1。兩者都記錄覆核人與時間並記入歷程（畫面 4，R04-19、R07-19、R07-24）。</span></li>
+</ol>
+<h3 class="example">範例 3：覆核整個玩法的回滾</h3>
+<div lang="en" class="frame">
+  <header class="top"><nav aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../layout.html">Matches</a> › <a href="settlement.html#s1">Settlement</a> › Match Settlement</nav><span>Language: English ▾ · ops.user ▾</span></header>
+  <main class="main settlement-workspace">
+<div class="page-head"><div><a href="settlement.html#s1">‹ Back to Settlement</a><h3>Match Settlement</h3><div class="sub">One grade per offered line of the match.</div></div><div class="source-heading"><a class="btn" href="match-detail.html#s1">Detail</a><a class="btn" href="match-commentary-history.html#s1">Commentary</a><a class="btn" href="match-result.html#s1">Result</a><a class="btn" href="match-odds.html#s1">Odds</a><a class="btn" href="match-odds-history.html#s1">Odds History</a><span class="btn pri" aria-current="page">Settlement</span></div></div>
+<div class="match-context settlement-context"><div><div class="match-team"><b>Pohang Steelers</b><span class="ids">C-10644</span></div><div class="match-team"><b>Gamba Osaka</b><span class="ids">C-7338</span></div><div class="l2">AFC Champions League Elite · M-270101 · Kickoff 2026-11-30 18:00 · Ended</div></div></div>
+<div class="fixture-scroll" tabindex="0" role="region" aria-label="Markets and lines">
+<table class="grid result-bordered settlement-grid settlement-market-lines">
+<thead><tr><th scope="col">Line</th><th scope="col">Outcomes</th><th scope="col">Grading</th><th scope="col">Lines</th><th scope="col" class="ta-right">Bets</th><th scope="col">Last graded</th><th scope="col">Actions</th></tr></thead>
+<tbody><tr class="result-band"><th scope="rowgroup" colspan="2"><button type="button" class="settlement-market-toggle" aria-expanded="true"><b>Handicap</b></button></th><td>—</td><td>0 / 2</td><td class="ta-right"><b>0 / 24</b></td><td><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">19:58</time></td><td><div class="settlement-line-actions"><button type="button" class="btn pri" aria-expanded="true">Review</button></div></td></tr>
+<tr class="editor-row"><td colspan="7"><div class="grade-editor"><div><b>Rollback in review — Handicap (all lines)</b> <span class="n">1</span></div>
+<dl class="settlement-metrics"><div><dt>Submitted by</dt><dd>ops.amy</dd></div><div><dt>Submitted</dt><dd><time datetime="2026-11-30T20:40Z" title="2026-11-30 20:40">20:40</time></dd></div><div><dt>Lines</dt><dd>2</dd></div><div><dt>Bets rolled back</dt><dd>24</dd></div></dl>
+<table class="grid result-bordered settlement-grid"><thead><tr><th scope="col">Line</th><th scope="col">Original</th><th scope="col">New <span class="n">2</span></th></tr></thead><tbody>
+<tr><td>−0.75</td><td><div class="grade-pane"><span class="grade-token">Home <b>Win half</b></span><span class="grade-token">Away <b>Lose half</b></span></div></td><td><div class="grade-pane"><span class="grade-token">Home <b>Lose</b></span><span class="grade-token">Away <b>Win</b></span></div></td></tr>
+<tr><td>−0.25</td><td><div class="grade-pane"><span class="grade-token">Home <b>Win</b></span><span class="grade-token">Away <b>Lose</b></span></div></td><td><div class="grade-pane"><span class="grade-token">Home <b>Lose half</b></span><span class="grade-token">Away <b>Win half</b></span></div></td></tr>
+</tbody></table>
+<p class="l2">Basis: Home goal at 88' disallowed in the official report; FT 1–1.</p>
+<div class="settlement-line-actions"><button class="btn pri" type="button">Approve</button><button class="btn" type="button">Reject</button><a class="btn" href="#s1">Cancel</a> <span class="n">3</span></div></div></td></tr>
+<tr><td>−0.75</td><td><div class="grade-pane"><span class="grade-token waiting">Home <b>—</b></span><span class="grade-token waiting">Away <b>—</b></span></div></td><td>—</td><td>Awaiting · Rollback in review</td><td class="ta-right">0 / 16</td><td><a href="#s4">History</a></td><td></td></tr>
+<tr><td>−0.25</td><td><div class="grade-pane"><span class="grade-token waiting">Home <b>—</b></span><span class="grade-token waiting">Away <b>—</b></span></div></td><td>—</td><td>Awaiting · Rollback in review</td><td class="ta-right">0 / 8</td><td><a href="#s4">History</a></td><td></td></tr></tbody>
+</table>
+</div>
+  </main>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>整個玩法一起回滾時，以玩法為單位覆核：Review 只在玩法列提供，盤口線列不提供操作。上方列出提出人、時間、盤口線數與已回滾的注單數（R04-19、R07-19）。</span></li>
+  <li><span class="n">2</span><span>逐條盤口線並列原本與新的評定；依據整組共用（R07-01、R07-19）。</span></li>
+  <li><span class="n">3</span><span>核准或駁回套用到整組盤口線，不能逐條決定；其餘同範例 2（R04-19、R07-19）。</span></li>
+</ol>
+<h2 id="s7">畫面 7：回滾</h2>
+<h3 class="example">範例 1：回滾單條盤口線</h3>
+<div lang="en" class="frame">
+  <header class="top"><nav aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../layout.html">Matches</a> › <a href="settlement.html#s1">Settlement</a> › Match Settlement</nav><span>Language: English ▾ · ops.user ▾</span></header>
+  <main class="main settlement-workspace">
+<div class="page-head"><div><a href="settlement.html#s1">‹ Back to Settlement</a><h3>Match Settlement</h3><div class="sub">One grade per offered line of the match.</div></div><div class="source-heading"><a class="btn" href="match-detail.html#s1">Detail</a><a class="btn" href="match-commentary-history.html#s1">Commentary</a><a class="btn" href="match-result.html#s1">Result</a><a class="btn" href="match-odds.html#s1">Odds</a><a class="btn" href="match-odds-history.html#s1">Odds History</a><span class="btn pri" aria-current="page">Settlement</span></div></div>
+<div class="match-context settlement-context"><div><div class="match-team"><b>Pohang Steelers</b><span class="ids">C-10644</span></div><div class="match-team"><b>Gamba Osaka</b><span class="ids">C-7338</span></div><div class="l2">AFC Champions League Elite · M-270101 · Kickoff 2026-11-30 18:00 · Ended</div></div></div>
+<div class="fixture-scroll" tabindex="0" role="region" aria-label="Markets and lines">
+<table class="grid result-bordered settlement-grid settlement-market-lines">
+<thead><tr><th scope="col">Line</th><th scope="col">Outcomes</th><th scope="col">Grading</th><th scope="col">Lines</th><th scope="col" class="ta-right">Bets</th><th scope="col">Last graded</th><th scope="col">Actions</th></tr></thead>
+<tbody><tr class="result-band"><th scope="rowgroup" colspan="2"><button type="button" class="settlement-market-toggle" aria-expanded="true"><b>Corner Handicap</b></button></th><td>{Provider}</td><td>1 / 1</td><td class="ta-right"><b>6 / 6</b></td><td><time datetime="2026-11-30T20:03Z" title="2026-11-30 20:03">20:03</time></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+<tr><td>−1.50</td><td><div class="grade-pane"><span class="grade-token">Home <b>Win</b></span><span class="grade-token">Away <b>Lose</b></span></div></td><td>{Provider}</td><td>Graded</td><td class="ta-right">6 / 6</td><td><a href="#s4" title="Open history"><time datetime="2026-11-30T20:03Z" title="2026-11-30 20:03">20:03</time></a></td><td><div class="settlement-line-actions"><button type="button" class="btn" aria-expanded="true">Rollback</button></div></td></tr>
+<tr class="editor-row"><td colspan="7"><div class="grade-editor"><div><b>Rollback — Corner Handicap −1.50</b> <span class="n">1</span></div><dl class="settlement-metrics"><div><dt>Bets to roll back</dt><dd>6</dd></div><div><dt>Corrections until <span class="n">2</span></dt><dd><time datetime="2026-12-03T18:00Z">2026-12-03 18:00</time></dd></div></dl><table class="grid result-bordered settlement-grid"><thead><tr><th scope="col">Grading</th><th scope="col">Outcomes</th><th scope="col">Basis</th><th scope="col">Graded</th></tr></thead><tbody><tr><td>Current</td><td><div class="grade-pane"><span class="grade-token">Home <b>Win</b></span><span class="grade-token">Away <b>Lose</b></span></div></td><td>{Provider}</td><td><time datetime="2026-11-30T20:03Z" title="2026-11-30 20:03">20:03</time></td></tr></tbody></table><div><b>New grade</b> <span class="n">3</span></div><div class="filters settlement-filters"><div class="f"><label>Home</label><select class="box"><option>Lose</option><option>Win</option><option>Win half</option><option>Push</option><option>Lose half</option></select></div><div class="f"><label>Away</label><select class="box"><option>Win</option><option>Win half</option><option>Push</option><option>Lose half</option><option>Lose</option></select></div></div><div class="form"><label class="f full"><span>Basis</span><input class="box full" type="text" value="Official corner count 6–5; home did not cover −1.5."></label></div><div class="settlement-line-actions"><button class="btn pri" type="button">Submit rollback</button><a class="btn" href="#s1">Cancel</a> <span class="n">4</span></div></div></td></tr></tbody>
+</table>
+</div>
+  </main>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>同畫面 1 的頁面，只節錄角球讓分這組。Graded 或 Void 的盤口線按 Rollback，在盤口線下方展開；Void 的盤口線目前評定為 Refund，同樣逐項輸入新評定；同時只開一個編輯區。回滾必須附上更正後的評定，覆核通過後才有評定可重新結算（R07-19）。</span></li>
+  <li><span class="n">2</span><span>原定開賽後 72 小時內可因官方或來源的更動回滾；之後只能更正 InSports 自身的錯誤，依據須說明錯誤所在（R07-20）。</span></li>
+  <li><span class="n">3</span><span>上方列出目前的評定；下方逐項選擇更正後的評定，預設帶入目前的評定，選項只限該盤口線可能的結果（R07-01、R07-04、R07-19）。</span></li>
+  <li><span class="n">4</span><span>新評定須與目前不同且填寫依據後才能送出。送出即回滾：範圍內的注單回到未結算並標記已回滾，錢包不動、不可提前兌現；盤口線改為 Awaiting · Rollback in review，等待另一人覆核。核准後以新評定重新結算，只入帳或扣回差額，依據列為 Manual；駁回後以原評定重新結算，差額 0（R04-19、R07-19、R08-01）。</span></li>
+</ol>
+<h3 class="example">範例 2：回滾整個玩法</h3>
+<div lang="en" class="frame">
+  <header class="top"><nav aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="../layout.html">Matches</a> › <a href="settlement.html#s1">Settlement</a> › Match Settlement</nav><span>Language: English ▾ · ops.user ▾</span></header>
+  <main class="main settlement-workspace">
+<div class="page-head"><div><a href="settlement.html#s1">‹ Back to Settlement</a><h3>Match Settlement</h3><div class="sub">One grade per offered line of the match.</div></div><div class="source-heading"><a class="btn" href="match-detail.html#s1">Detail</a><a class="btn" href="match-commentary-history.html#s1">Commentary</a><a class="btn" href="match-result.html#s1">Result</a><a class="btn" href="match-odds.html#s1">Odds</a><a class="btn" href="match-odds-history.html#s1">Odds History</a><span class="btn pri" aria-current="page">Settlement</span></div></div>
+<div class="match-context settlement-context"><div><div class="match-team"><b>Pohang Steelers</b><span class="ids">C-10644</span></div><div class="match-team"><b>Gamba Osaka</b><span class="ids">C-7338</span></div><div class="l2">AFC Champions League Elite · M-270101 · Kickoff 2026-11-30 18:00 · Ended</div></div></div>
+<div class="fixture-scroll" tabindex="0" role="region" aria-label="Markets and lines">
+<table class="grid result-bordered settlement-grid settlement-market-lines">
+<thead><tr><th scope="col">Line</th><th scope="col">Outcomes</th><th scope="col">Grading</th><th scope="col">Lines</th><th scope="col" class="ta-right">Bets</th><th scope="col">Last graded</th><th scope="col">Actions</th></tr></thead>
+<tbody><tr class="result-band"><th scope="rowgroup" colspan="2"><button type="button" class="settlement-market-toggle" aria-expanded="true"><b>Handicap</b></button></th><td>2–1</td><td>2 / 2</td><td class="ta-right"><b>24 / 24</b></td><td><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">19:58</time></td><td><div class="settlement-line-actions"><button type="button" class="btn" aria-expanded="true">Rollback</button></div></td></tr>
+<tr class="editor-row"><td colspan="7"><div class="grade-editor"><div><b>Rollback market — Handicap (all lines)</b> <span class="n">1</span></div><dl class="settlement-metrics"><div><dt>Lines</dt><dd>2</dd></div><div><dt>Bets to roll back</dt><dd>24</dd></div><div><dt>Corrections until</dt><dd><time datetime="2026-12-03T18:00Z">2026-12-03 18:00</time></dd></div></dl><table class="grid result-bordered settlement-grid"><thead><tr><th scope="col">Line</th><th scope="col">Current</th><th scope="col">New grade <span class="n">2</span></th></tr></thead><tbody><tr><td>−0.75</td><td><div class="grade-pane"><span class="grade-token">Home <b>Win half</b></span><span class="grade-token">Away <b>Lose half</b></span></div></td><td><div class="filters settlement-filters"><div class="f"><label>Home</label><select class="box"><option>Lose</option><option>Win</option><option>Win half</option><option>Push</option><option>Lose half</option></select></div><div class="f"><label>Away</label><select class="box"><option>Win</option><option>Win half</option><option>Push</option><option>Lose half</option><option>Lose</option></select></div></div></td></tr><tr><td>−0.25</td><td><div class="grade-pane"><span class="grade-token">Home <b>Win</b></span><span class="grade-token">Away <b>Lose</b></span></div></td><td><div class="filters settlement-filters"><div class="f"><label>Home</label><select class="box"><option>Lose half</option><option>Win</option><option>Win half</option><option>Push</option><option>Lose</option></select></div><div class="f"><label>Away</label><select class="box"><option>Win half</option><option>Win</option><option>Push</option><option>Lose half</option><option>Lose</option></select></div></div></td></tr></tbody></table><div class="form"><label class="f full"><span>Basis</span><input class="box full" type="text" value="Home goal at 88' disallowed in the official report; FT 1–1."></label></div><div class="settlement-line-actions"><button class="btn pri" type="button">Submit rollback</button><a class="btn" href="#s1">Cancel</a> <span class="n">3</span></div></div></td></tr>
+<tr><td>−0.75</td><td><div class="grade-pane"><span class="grade-token">Home <b>Win half</b></span><span class="grade-token">Away <b>Lose half</b></span></div></td><td>2–1</td><td>Graded</td><td class="ta-right">16 / 16</td><td><a href="#s4" title="Open history"><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">19:58</time></a></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+<tr><td>−0.25</td><td><div class="grade-pane"><span class="grade-token">Home <b>Win</b></span><span class="grade-token">Away <b>Lose</b></span></div></td><td>2–1</td><td>Graded</td><td class="ta-right">8 / 8</td><td><a href="#s4" title="Open history"><time datetime="2026-11-30T19:58Z" title="2026-11-30 19:58">19:58</time></a></td><td><div class="settlement-line-actions"><a class="btn" href="#s7">Rollback</a></div></td></tr>
+</tbody>
+</table>
+</div>
+  </main>
+</div>
+<ol class="notes">
+  <li><span class="n">1</span><span>玩法列的 Rollback 只在組內全部 Graded 或全部 Void 且依據相同時提供，範圍是該玩法全部盤口線，在玩法列下方展開（R07-19）。</span></li>
+  <li><span class="n">2</span><span>逐條盤口線列出目前的評定，並逐項選擇更正後的評定，預設帶入目前的評定。本例更正為 1–1：讓 0.75 主隊改為 Lose，讓 0.25 主隊改為 Lose half（R07-01、R07-04、R07-19）。</span></li>
+  <li><span class="n">3</span><span>至少一條盤口線的新評定與目前不同、且填寫依據後才能送出；送出後組內每條盤口線都改為 Awaiting · Rollback in review，以玩法為單位覆核（畫面 6 範例 3），其餘同範例 1（R04-19、R07-19）。</span></li>
+</ol>
+</div>
+</body>
+</html>

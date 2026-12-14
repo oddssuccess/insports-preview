@@ -3,8 +3,6 @@
 .top nav a:hover, .top nav a:focus-visible { text-decoration: underline; }
 
 .odds-workspace :is(select, button, input) { font-family: inherit; }
-.odds-workspace button.btn { line-height: inherit; }
-.odds-workspace :where(button.btn:enabled) { color: inherit; }
 .odds-workspace .box:is(select, input) { font-size: inherit; }
 .odds-workspace .box:is(select, input):enabled { color: inherit; }
 [data-odds-board] input.box.wide { width: 200px; }
@@ -14,7 +12,6 @@
 .odds-workspace .bar .f label { margin-bottom: 0; }
 .odds-workspace :is(button:enabled, a.btn) { cursor: pointer; }
 .odds-workspace [type="checkbox"] { accent-color: var(--mark); }
-.odds-workspace .btn:disabled { color: var(--off); border-color: var(--line); }
 
 .odds-workspace .f, .odds-workspace .f .box { max-width: 100%; }
 .odds-workspace .fixture-scroll { border: 0; }
@@ -51,7 +48,6 @@
 .odds-generation-dialog [data-selected-line] th { border-left: 3px solid var(--mark); }
 .odds-generation-dialog [data-detail-panel] > p { margin: 6px 0 12px; }
 .odds-generation-dialog [data-detail-panel] > :last-child { margin-bottom: 0; }
-.odds-generation-dialog .btn:disabled { color: var(--off); border-color: var(--line); }
 .odds-generation-dialog [data-detail-panel] h4 {
   margin: 16px 0 6px; font-size: 12px; font-weight: 600; color: var(--muted);
   text-transform: uppercase; letter-spacing: .04em;
